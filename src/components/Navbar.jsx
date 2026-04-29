@@ -42,6 +42,7 @@ const Navbar = () => {
     { key: 'solutions', id: 'solutions' },
     { key: 'creative', id: 'creative' },
     { key: 'infrastructure', id: 'infrastructure' },
+    { key: 'products', id: 'products' },
     { key: 'about', id: 'about' },
     { key: 'contact', id: 'contact' },
   ];
@@ -50,7 +51,7 @@ const Navbar = () => {
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
-          ? 'bg-charcoal-900/95 backdrop-blur-md shadow-xl'
+          ? 'bg-background/95 backdrop-blur-md shadow-xl'
           : 'bg-transparent'
       }`}
     >
@@ -59,7 +60,7 @@ const Navbar = () => {
           {/* Logo */}
           <button
             onClick={() => scrollToSection('top')}
-            className="text-2xl font-serif font-bold text-white"
+            className="text-2xl font-serif font-bold text-text-primary"
           >
             AGENCY
           </button>
@@ -70,7 +71,7 @@ const Navbar = () => {
               <button
                 key={item.key}
                 onClick={() => scrollToSection(item.id)}
-                className="px-3 py-2 text-sm text-gray-300 uppercase tracking-wider hover:text-white transition"
+                className="px-3 py-2 text-sm text-text-secondary uppercase tracking-wider hover:text-text-primary transition"
               >
                 {t(`nav.${item.key}`)}
               </button>
@@ -78,7 +79,7 @@ const Navbar = () => {
 
             <button
               onClick={toggleLanguage}
-              className="ml-6 px-4 py-2 text-sm text-white border border-white/30 rounded hover:border-white/60 transition"
+              className="ml-6 px-4 py-2 text-sm text-text-primary border border-accent/30 rounded hover:border-accent/60 transition"
             >
               {language === 'de' ? 'EN' : 'DE'}
             </button>
@@ -87,7 +88,7 @@ const Navbar = () => {
           {/* Mobile Toggle */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden text-white"
+            className="lg:hidden text-text-primary"
           >
             {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -96,13 +97,13 @@ const Navbar = () => {
 
       {/* Mobile Menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-charcoal-900 border-t border-white/10">
+        <div className="lg:hidden bg-background border-t border-accent/10">
           <div className="px-6 py-6 space-y-4">
             {navItems.map((item) => (
               <button
                 key={item.key}
                 onClick={() => scrollToSection(item.id)}
-                className="block w-full text-left text-gray-300 hover:text-white uppercase tracking-wider transition"
+                className="block w-full text-left text-text-secondary hover:text-text-primary uppercase tracking-wider transition"
               >
                 {t(`nav.${item.key}`)}
               </button>
@@ -113,7 +114,7 @@ const Navbar = () => {
                 toggleLanguage();
                 setMobileMenuOpen(false);
               }}
-              className="w-full mt-4 px-4 py-2 text-white border border-white/30 rounded"
+              className="w-full mt-4 px-4 py-2 text-text-primary border border-accent/30 rounded"
             >
               {language === 'de' ? 'EN' : 'DE'}
             </button>

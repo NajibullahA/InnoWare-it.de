@@ -6,34 +6,34 @@ const Footer = () => {
   const { t } = useLanguage();
 
   return (
-    <footer className="bg-gallery-50 border-t border-white/5">
+    <footer className="bg-surface border-t border-primary/5">
       <div className="max-w-7xl mx-auto px-6 lg:px-12 py-12">
         <div className="flex flex-col md:flex-row justify-between items-center space-y-6 md:space-y-0">
 
           {/* Company name */}
-          <div className="text-2xl font-serif font-bold text-black">
+          <div className="text-2xl font-serif font-bold text-primary">
             InnoWare IT Services
           </div>
 
           {/* Footer links */}
-          <div className="flex space-x-6 text-sm text-gray-500">
+          <div className="flex space-x-6 text-sm text-primary/60">
             <Link
               to="/impressum"
-              className="hover:text-black transition-colors"
+              className="hover:text-primary transition-colors"
             >
               {t('footer.impressum')}
             </Link>
 
             <Link
-              to="/privacy"
-              className="hover:text-black transition-colors"
+              to="/datenschutz"
+              className="hover:text-primary transition-colors"
             >
               {t('footer.privacy')}
             </Link>
           </div>
 
           {/* Copyright */}
-          <div className="text-sm text-gray-400">
+          <div className="text-sm text-primary/50">
             © {new Date().getFullYear()} InnoWare IT Services. {t('footer.rights')}.
           </div>
         </div>

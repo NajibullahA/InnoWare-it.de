@@ -4,6 +4,7 @@ export const translations = {
       solutions: 'Lösungen',
       creative: 'Kreativstudio',
       infrastructure: 'Infrastruktur',
+      products: 'Produkte',
       about: 'Über uns',
       contact: 'Kontakt',
     },
@@ -156,6 +157,188 @@ export const translations = {
       },
     },
 
+    products: {
+      title: 'Unsere Produkte',
+      featuresTitle: 'Funktionen & Highlights',
+      priceTitle: 'Preis',
+      pricePlaceholder: 'Preis auf Anfrage',
+      badge: 'Premium SaaS Produkt',
+      backToHome: 'Zurück zur Startseite',
+
+      cta: {
+        liveDemo: 'Live Demo',
+        viewPricing: 'Preise ansehen',
+        contactUs: 'Kontakt aufnehmen',
+      },
+
+      video: {
+        kicker: 'Produktvideo',
+        title: 'Ein kurzer Überblick',
+        subtitle: 'Platzhalter für ein späteres YouTube- oder Vimeo-Embed.',
+        placeholderTitle: 'Video-Platzhalter',
+        placeholderHint: 'Hier kann später ein YouTube/Vimeo iframe eingebettet werden.',
+      },
+
+      gallery: {
+        kicker: 'Galerie',
+        title: 'Screenshots & Einblicke',
+        subtitle: 'Platzhalter-Galerie für UI-Screenshots, Konfigurator-Ansichten oder Dashboards.',
+        placeholderCaption: 'Vorschau',
+      },
+
+      longDescription: {
+        kicker: 'Details',
+        title: 'Mehr als nur ein Tool',
+        overviewTitle: 'Produktübersicht',
+        benefitsTitle: 'Vorteile',
+        useCasesTitle: 'Use Cases',
+        detailsTitle: 'Detaillierte Erklärung',
+      },
+
+      features: {
+        kicker: 'Features',
+        title: 'Alles, was Sie brauchen',
+        subtitle: 'Eine Auswahl an Funktionen, die den Alltag spürbar einfacher machen.',
+      },
+
+      pricing: {
+        kicker: 'Pricing',
+        title: 'Preise, die mit Ihnen wachsen',
+        subtitle: 'Wählen Sie das passende Modell – flexibel, transparent und skalierbar.',
+        featuredBadge: 'Beliebt',
+        plans: [
+          {
+            name: 'Starter',
+            description: 'Für kleine Teams und erste Schritte.',
+            price: '€—',
+            billingNote: 'monatlich · kündbar',
+            features: ['Basis-Setup', 'E-Mail Support', 'Standard-Features'],
+            cta: 'Angebot anfragen',
+            featured: false,
+          },
+          {
+            name: 'Business',
+            description: 'Für wachsende Teams und höhere Ansprüche.',
+            price: '€—',
+            billingNote: 'monatlich · skalierbar',
+            features: ['Alles aus Starter', 'Priorisierter Support', 'Erweiterte Features'],
+            cta: 'Beratung anfragen',
+            featured: true,
+          },
+          {
+            name: 'Enterprise',
+            description: 'Für Organisationen mit individuellen Anforderungen.',
+            price: 'Auf Anfrage',
+            billingNote: 'individuelles Angebot',
+            features: ['SLA & Customization', 'Security & Compliance', 'Integrationen'],
+            cta: 'Enterprise kontaktieren',
+            featured: false,
+          },
+        ],
+      },
+
+      liveDemo: {
+        kicker: 'Live Demo',
+        title: 'Jetzt ausprobieren',
+        subtitle: 'Starten Sie eine Demo und erleben Sie den Workflow in wenigen Minuten.',
+        cta: 'Try Live Demo',
+      },
+
+      contactCta: {
+        title: 'Bereit loszulegen?',
+        subtitle: 'Lassen Sie uns über Ihre Anforderungen sprechen – wir beraten Sie gerne.',
+        cta: 'Kontakt',
+      },
+
+      lettercraft3d: {
+        name: 'LetterCraft 3D',
+        tagline: 'Konfigurieren. Visualisieren. Bestellen.',
+        description: 'Konfigurator für 3D-Leuchtbuchstaben mit Online-Shop.',
+        features: [
+          '3D-Produktkonfigurator',
+          'Online-Shop & Bestellprozess',
+          'Material- und Größenoptionen',
+          'Echtzeit-Vorschau',
+        ],
+        gallery: ['1', '2', '3', '4', '5', '6'],
+        featureGrid: [
+          { title: 'Echtzeit-Konfiguration', description: 'Änderungen sofort in der Vorschau sehen – schnell und intuitiv.' },
+          { title: 'Shop & Checkout', description: 'Integrierter Bestellprozess für eine nahtlose Conversion.' },
+          { title: 'Optionen & Varianten', description: 'Materialien, Größen und Ausführungen flexibel auswählbar.' },
+          { title: 'Sauberer Workflow', description: 'Vom Entwurf bis zur Bestellung in einem klaren Flow.' },
+          { title: 'Skalierbar', description: 'Optimiert für viele Produkte, Varianten und zukünftige Erweiterungen.' },
+          { title: 'Premium UX', description: 'Design, das sich hochwertig anfühlt und Vertrauen schafft.' },
+        ],
+        longDescription: {
+          summary: 'LetterCraft 3D kombiniert Produktkonfiguration und E-Commerce in einem hochwertigen, modernen Erlebnis.',
+          overview: [
+            'LetterCraft 3D ist ein Konfigurator für 3D-Leuchtbuchstaben, der eine elegante Produktdarstellung mit einem klaren Bestellprozess verbindet.',
+            'Ziel ist eine hochwertige, conversion-optimierte Experience – von der ersten Idee bis zur finalen Bestellung.',
+          ],
+          benefits: [
+            'Schnellere Angebote durch klaren Konfigurationsflow',
+            'Höhere Conversion durch Premium UX und Vertrauen',
+            'Weniger Rückfragen dank eindeutiger Varianten',
+            'Bessere Datenqualität für Produktion und Fulfillment',
+          ],
+          useCases: [
+            'Leuchtwerbung & Beschilderung',
+            'Innen- und Außenbranding',
+            'Agenturen mit Produktkatalog',
+            'B2B Bestellungen mit Varianten',
+          ],
+          details: [
+            'Die Architektur ist so gedacht, dass neue Varianten, Materialien und Zusatzoptionen ohne UI-Brüche ergänzt werden können.',
+            'Der Fokus liegt auf Klarheit, Performance und einem Design, das sich premium anfühlt.',
+          ],
+        },
+      },
+
+      ett: {
+        name: 'ETT – Mitarbeiter Zeiterfassung',
+        tagline: 'Zeiten erfassen. Auswerten. Transparenz schaffen.',
+        description: 'System zur digitalen Zeiterfassung für Mitarbeiter.',
+        features: [
+          'Arbeitszeiten digital erfassen',
+          'Auswertungen & Reports',
+          'Rollen & Berechtigungen',
+          'Export- und Integrationsmöglichkeiten',
+        ],
+        gallery: ['1', '2', '3', '4', '5', '6'],
+        featureGrid: [
+          { title: 'Schnelle Erfassung', description: 'Arbeitszeiten in Sekunden erfassen – einfach und zuverlässig.' },
+          { title: 'Übersichten & Reports', description: 'Transparente Auswertungen für Teams, Projekte und Zeiträume.' },
+          { title: 'Rollen & Rechte', description: 'Zugriffskontrolle passend zu Ihrer Organisation.' },
+          { title: 'Export & Integrationen', description: 'Datenexporte und Anbindungsmöglichkeiten für bestehende Systeme.' },
+          { title: 'Compliance-ready', description: 'Strukturen für nachvollziehbare Zeiterfassung und Prozesse.' },
+          { title: 'Skalierbar', description: 'Funktioniert vom kleinen Team bis zur wachsenden Organisation.' },
+        ],
+        longDescription: {
+          summary: 'ETT ist ein digitales Zeiterfassungssystem, das Teams produktiver macht und Transparenz schafft.',
+          overview: [
+            'ETT ermöglicht die digitale Erfassung von Arbeitszeiten und schafft eine klare Grundlage für Auswertungen, Reports und Abrechnungen.',
+            'Der Fokus liegt auf einfacher Nutzung, klaren Rollen und einem zuverlässigen Reporting.',
+          ],
+          benefits: [
+            'Mehr Transparenz über Zeiten und Projekte',
+            'Weniger manueller Aufwand und Fehler',
+            'Bessere Entscheidungsgrundlage durch Reports',
+            'Skalierbar für wachsende Teams',
+          ],
+          useCases: [
+            'Agenturen & Dienstleister',
+            'Projektteams',
+            'Teams mit Schichtmodellen',
+            'Reporting für Management',
+          ],
+          details: [
+            'ETT ist so konzipiert, dass es mit Ihrer Organisation wächst – von einfachen Workflows bis zu erweiterten Rollen und Auswertungen.',
+            'Durch saubere Struktur und klare UI wird Zeiterfassung zur Routine statt zum Stressfaktor.',
+          ],
+        },
+      },
+    },
+
     about: {
       title: 'Über uns',
       description: 'Wir sind eine Full-Service-Digitalagentur mit Leidenschaft für Exzellenz.',
@@ -194,6 +377,7 @@ footer: {
       solutions: 'Solutions',
       creative: 'Creative Studio',
       infrastructure: 'Infrastructure',
+      products: 'Products',
       about: 'About Us',
       contact: 'Contact',
     },
@@ -343,6 +527,188 @@ footer: {
           'System Monitoring',
         ],
         process: 'Our Support Process',
+      },
+    },
+
+    products: {
+      title: 'Our Products',
+      featuresTitle: 'Features & Highlights',
+      priceTitle: 'Price',
+      pricePlaceholder: 'Price on request',
+      badge: 'Premium SaaS Product',
+      backToHome: 'Back to Home',
+
+      cta: {
+        liveDemo: 'Live Demo',
+        viewPricing: 'View Pricing',
+        contactUs: 'Contact Us',
+      },
+
+      video: {
+        kicker: 'Product Video',
+        title: 'A quick overview',
+        subtitle: 'Placeholder for a future YouTube or Vimeo embed.',
+        placeholderTitle: 'Video placeholder',
+        placeholderHint: 'Embed a YouTube/Vimeo iframe here later.',
+      },
+
+      gallery: {
+        kicker: 'Gallery',
+        title: 'Screenshots & previews',
+        subtitle: 'Placeholder gallery for UI screens, configurator views, or dashboards.',
+        placeholderCaption: 'Preview',
+      },
+
+      longDescription: {
+        kicker: 'Details',
+        title: 'More than just a tool',
+        overviewTitle: 'Product overview',
+        benefitsTitle: 'Benefits',
+        useCasesTitle: 'Use cases',
+        detailsTitle: 'Detailed explanation',
+      },
+
+      features: {
+        kicker: 'Features',
+        title: 'Everything you need',
+        subtitle: 'A curated set of features designed to remove friction and drive results.',
+      },
+
+      pricing: {
+        kicker: 'Pricing',
+        title: 'Pricing that scales with you',
+        subtitle: 'Choose the right plan — flexible, transparent, and scalable.',
+        featuredBadge: 'Popular',
+        plans: [
+          {
+            name: 'Starter',
+            description: 'For small teams and early-stage needs.',
+            price: '€—',
+            billingNote: 'monthly · cancel anytime',
+            features: ['Base setup', 'Email support', 'Standard features'],
+            cta: 'Request a quote',
+            featured: false,
+          },
+          {
+            name: 'Business',
+            description: 'For growing teams and higher demands.',
+            price: '€—',
+            billingNote: 'monthly · scalable',
+            features: ['Everything in Starter', 'Priority support', 'Advanced features'],
+            cta: 'Talk to sales',
+            featured: true,
+          },
+          {
+            name: 'Enterprise',
+            description: 'For organizations with custom requirements.',
+            price: 'On request',
+            billingNote: 'custom proposal',
+            features: ['SLA & customization', 'Security & compliance', 'Integrations'],
+            cta: 'Contact enterprise',
+            featured: false,
+          },
+        ],
+      },
+
+      liveDemo: {
+        kicker: 'Live Demo',
+        title: 'Try it now',
+        subtitle: 'Launch a demo and experience the workflow in minutes.',
+        cta: 'Try Live Demo',
+      },
+
+      contactCta: {
+        title: 'Ready to get started?',
+        subtitle: 'Tell us what you need — we’ll help you choose the right approach.',
+        cta: 'Contact',
+      },
+
+      lettercraft3d: {
+        name: 'LetterCraft 3D',
+        tagline: 'Configure. Visualize. Order.',
+        description: '3D illuminated letter configurator and online shop.',
+        features: [
+          '3D product configurator',
+          'Online shop & checkout flow',
+          'Material and sizing options',
+          'Real-time preview',
+        ],
+        gallery: ['1', '2', '3', '4', '5', '6'],
+        featureGrid: [
+          { title: 'Real-time configuration', description: 'See changes instantly in a smooth, intuitive preview.' },
+          { title: 'Shop & checkout', description: 'Built-in ordering flow designed for conversion.' },
+          { title: 'Options & variants', description: 'Flexible materials, sizing, and add-ons.' },
+          { title: 'Clean workflow', description: 'From first idea to order in one clear path.' },
+          { title: 'Scalable', description: 'Designed for many products, variants, and future expansion.' },
+          { title: 'Premium UX', description: 'A high-end look and feel that builds trust.' },
+        ],
+        longDescription: {
+          summary: 'LetterCraft 3D combines product configuration and e-commerce into a refined, modern experience.',
+          overview: [
+            'LetterCraft 3D is a 3D illuminated letter configurator that pairs elegant product visualization with a clear checkout flow.',
+            'It’s built for a premium, conversion-oriented experience — from inspiration to purchase.',
+          ],
+          benefits: [
+            'Faster quoting through a clear configuration flow',
+            'Higher conversion with premium UX and trust signals',
+            'Fewer back-and-forth questions thanks to clear variants',
+            'Better data quality for production and fulfillment',
+          ],
+          useCases: [
+            'Signage & illuminated advertising',
+            'Indoor and outdoor branding',
+            'Agencies with product catalogs',
+            'B2B ordering with variants',
+          ],
+          details: [
+            'The architecture is built to add new variants, materials, and add-ons without UI friction.',
+            'The focus is clarity, performance, and a premium feel.',
+          ],
+        },
+      },
+
+      ett: {
+        name: 'ETT – Employee Time Tracker',
+        tagline: 'Track time. Report. Build clarity.',
+        description: 'Digital employee time tracking system.',
+        features: [
+          'Digital time tracking',
+          'Analytics & reporting',
+          'Roles & permissions',
+          'Exports and integrations',
+        ],
+        gallery: ['1', '2', '3', '4', '5', '6'],
+        featureGrid: [
+          { title: 'Fast tracking', description: 'Log work time in seconds — simple and reliable.' },
+          { title: 'Dashboards & reports', description: 'Clear analytics for teams, projects, and time ranges.' },
+          { title: 'Roles & access', description: 'Permissions that match how your organization works.' },
+          { title: 'Exports & integrations', description: 'Export data and integrate with existing systems.' },
+          { title: 'Compliance-ready', description: 'Structures designed for traceable time tracking processes.' },
+          { title: 'Scalable', description: 'Works for small teams and grows with your organization.' },
+        ],
+        longDescription: {
+          summary: 'ETT is a digital time tracking system that improves productivity and delivers transparency.',
+          overview: [
+            'ETT enables digital time tracking and provides a reliable base for reports, analytics, and billing workflows.',
+            'It’s built around ease of use, clear roles, and dependable reporting.',
+          ],
+          benefits: [
+            'More transparency across time and projects',
+            'Less manual work and fewer errors',
+            'Better decisions with structured reporting',
+            'Scales with growing teams',
+          ],
+          useCases: [
+            'Agencies & service providers',
+            'Project teams',
+            'Shift-based teams',
+            'Management reporting',
+          ],
+          details: [
+            'ETT is designed to grow with your organization — from simple workflows to more advanced roles and analytics.',
+            'With a clean structure and clear UI, time tracking becomes routine instead of friction.',
+          ],
+        },
       },
     },
 

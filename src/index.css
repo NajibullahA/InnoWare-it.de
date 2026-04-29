@@ -14,12 +14,26 @@ html {
   scroll-behavior: smooth;
 }
 
+:root {
+  /*
+    Theme bridge (Tailwind -> CSS variables).
+    If you ever need theme colors in JS/canvas/inline styles, use these variables.
+    Adjust globally in `tailwind.config.js` under THEME COLORS.
+  */
+  --theme-primary: theme('colors.primary');
+  --theme-secondary: theme('colors.secondary');
+  --theme-accent: theme('colors.accent');
+  --theme-background: theme('colors.background');
+  --theme-surface: theme('colors.surface');
+  --theme-text-primary: theme('colors.text-primary');
+  --theme-text-secondary: theme('colors.text-secondary');
+}
+
 body {
   font-family: 'Inter', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: #0a0a0a;
-  color: #ffffff;
+  @apply bg-background text-text-primary;
 }
 
 @layer utilities {
