@@ -11,20 +11,21 @@ export default {
         // THEME COLORS (edit these to re-theme the whole website)
         // Dark-hero-first theme: background + default text are dark-mode.
         // ============================================================
-        primary: '#0a0a0a',
-        secondary: '#1a1a1a',
+        primary: '#000c38',
+        secondary: '#000c38',
         accent: '#ffffff',
-        background: '#0a0a0a',
+        background: '#000c38',
         surface: '#fafafa',
         'text-primary': '#ffffff',
         'text-secondary': '#d1d5db',
+        black: '#000c38',
         // ============================================================
 
         charcoal: {
-          900: '#0a0a0a',
-          800: '#1a1a1a',
-          700: '#2a2a2a',
-          600: '#3a3a3a',
+          900: '#000c38',
+          800: '#000c38',
+          700: '#000c38',
+          600: '#000c38',
         },
         gallery: {
           50: '#fafafa',

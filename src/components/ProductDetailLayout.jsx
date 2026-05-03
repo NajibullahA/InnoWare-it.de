@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
   BadgeCheck,
@@ -35,18 +35,17 @@ function scrollToId(id) {
   window.scrollTo({ top: y, behavior: 'smooth' });
 }
 
-function scrollToHomeContact() {
-  const scroll = () => scrollToId('contact');
-  window.location.hash = '#/';
-  setTimeout(scroll, 150);
-}
-
 export default function ProductDetailLayout({ productKey, liveDemoUrl }) {
   const { t } = useLanguage();
+  const navigate = useNavigate();
 
   const featureItems = t(`products.${productKey}.featureGrid`);
   const galleryItems = t(`products.${productKey}.gallery`);
   const hasLiveDemo = Boolean(liveDemoUrl);
+  const scrollToHomeContact = () => {
+    navigate('/contact');
+    setTimeout(() => scrollToId('contact'), 150);
+  };
 
   return (
     <div className="pt-20">
@@ -138,7 +137,7 @@ export default function ProductDetailLayout({ productKey, liveDemoUrl }) {
               </div>
             </div>
 
-            <div className="mt-10 rounded-xl bg-secondary border border-accent/5 overflow-hidden shadow-2xl shadow-black/10">
+            <div className="mt-10 rounded-xl bg-secondary border border-accent/5 overflow-hidden shadow-2xl shadow-primary/10">
               <div className="aspect-video w-full flex items-center justify-center bg-[radial-gradient(120%_120%_at_50%_30%,rgba(255,255,255,0.10)_0%,rgba(255,255,255,0)_60%)]">
                 <div className="text-center px-8">
                   <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-accent/10 border border-accent/20 mb-4">
@@ -179,11 +178,11 @@ export default function ProductDetailLayout({ productKey, liveDemoUrl }) {
               {(Array.isArray(galleryItems) ? galleryItems : Array.from({ length: 6 })).map((_, idx) => (
                 <div
                   key={idx}
-                  className="group relative rounded-xl bg-secondary border border-accent/5 overflow-hidden shadow-2xl shadow-black/10 hover:-translate-y-0.5 transition-all duration-500"
+                  className="group relative rounded-xl bg-secondary border border-accent/5 overflow-hidden shadow-2xl shadow-primary/10 hover:-translate-y-0.5 transition-all duration-500"
                 >
                   <div className="aspect-[4/3] bg-[linear-gradient(135deg,rgba(255,255,255,0.10),rgba(255,255,255,0.02),rgba(255,255,255,0.08))]" />
                   <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-primary/40 via-transparent to-transparent" />
                     <div className="absolute bottom-4 left-4 right-4 text-sm text-text-primary/90">
                       {t('products.gallery.placeholderCaption')} {idx + 1}
                     </div>
@@ -215,7 +214,7 @@ export default function ProductDetailLayout({ productKey, liveDemoUrl }) {
               </div>
 
               <div className="lg:col-span-7">
-                <div className="rounded-xl bg-secondary border border-accent/5 p-8 md:p-10 shadow-2xl shadow-black/10 space-y-10">
+                <div className="rounded-xl bg-secondary border border-accent/5 p-8 md:p-10 shadow-2xl shadow-primary/10 space-y-10">
                   <div>
                     <h3 className="font-serif text-2xl font-bold text-text-primary">
                       {t('products.longDescription.overviewTitle')}
@@ -300,7 +299,7 @@ export default function ProductDetailLayout({ productKey, liveDemoUrl }) {
                 return (
                   <div
                     key={idx}
-                    className="group rounded-xl bg-secondary border border-accent/5 p-8 shadow-2xl shadow-black/10 hover:-translate-y-0.5 transition-all duration-500"
+                    className="group rounded-xl bg-secondary border border-accent/5 p-8 shadow-2xl shadow-primary/10 hover:-translate-y-0.5 transition-all duration-500"
                   >
                     <div className="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-accent/10 border border-accent/20 mb-6">
                       <Icon className="w-5 h-5 text-text-primary" />
@@ -416,7 +415,7 @@ export default function ProductDetailLayout({ productKey, liveDemoUrl }) {
           <section className="relative py-24 bg-surface text-primary overflow-hidden">
             <div className="max-w-6xl mx-auto px-6 lg:px-12">
               <RevealOnScroll>
-                <div className="rounded-xl bg-secondary border border-accent/5 p-10 md:p-12 shadow-2xl shadow-black/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+                <div className="rounded-xl bg-secondary border border-accent/5 p-10 md:p-12 shadow-2xl shadow-primary/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
                   <div>
                     <div className="text-sm font-sans uppercase tracking-wider text-text-secondary/80">
                       {t('products.liveDemo.kicker')}
@@ -482,4 +481,3 @@ export default function ProductDetailLayout({ productKey, liveDemoUrl }) {
     </div>
   );
 }
-

@@ -16,7 +16,28 @@ const Footer = () => {
           </div>
 
           {/* Footer links */}
-          <div className="flex space-x-6 text-sm text-primary/60">
+          <div className="flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm text-primary/60">
+            <Link
+              to="/services"
+              className="hover:text-primary transition-colors"
+            >
+              {t('footer.services')}
+            </Link>
+
+            <Link
+              to="/products"
+              className="hover:text-primary transition-colors"
+            >
+              {t('footer.products')}
+            </Link>
+
+            <Link
+              to="/contact"
+              className="hover:text-primary transition-colors"
+            >
+              {t('footer.contact')}
+            </Link>
+
             <Link
               to="/impressum"
               className="hover:text-primary transition-colors"

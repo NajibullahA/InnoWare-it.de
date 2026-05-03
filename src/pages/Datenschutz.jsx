@@ -15,7 +15,16 @@ const Datenschutz = () => {
           <p>{t('privacy.intro')}</p>
           <p>{t('privacy.hosting')}</p>
           <p>{t('privacy.data')}</p>
-          <p>{t('privacy.contact')}</p>
+          <p>{t('privacy.tracking')}</p>
+          <p>
+            {t('privacy.contact')}{' '}
+            <a
+              className="text-primary hover:text-primary/90 underline underline-offset-4"
+              href={`mailto:${t('privacy.email')}`}
+            >
+              {t('privacy.email')}
+            </a>
+          </p>
         </div>
       </div>
     </div>

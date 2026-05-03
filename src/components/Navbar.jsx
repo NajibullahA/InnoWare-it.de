@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
-import { useNavigate, useLocation } from 'react-router-dom';
-
+import { Link, useNavigate, useLocation } from 'react-router-dom';
+import logo from "../assets/logo.png";
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -10,6 +10,8 @@ const Navbar = () => {
 
   const navigate = useNavigate();
   const location = useLocation();
+  const isServicePage = location.pathname.startsWith('/services/');
+  const useLightHeader = isServicePage;
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
@@ -17,7 +19,7 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const scrollToSection = (id) => {
+  const scrollToSection = (id, path = '/') => {
     const scroll = () => {
       const el = document.getElementById(id);
       if (el) {
@@ -28,8 +30,8 @@ const Navbar = () => {
       }
     };
 
-    if (location.pathname !== '/') {
-      navigate('/');
+    if (location.pathname !== path) {
+      navigate(path);
       setTimeout(scroll, 150);
     } else {
       scroll();
@@ -39,47 +41,73 @@ const Navbar = () => {
   };
 
   const navItems = [
-    { key: 'solutions', id: 'solutions' },
-    { key: 'creative', id: 'creative' },
-    { key: 'infrastructure', id: 'infrastructure' },
-    { key: 'products', id: 'products' },
-    { key: 'about', id: 'about' },
-    { key: 'contact', id: 'contact' },
+    { key: 'solutions', id: 'solutions', path: '/services' },
+    { key: 'creative', id: 'creative', path: '/creative' },
+    { key: 'infrastructure', id: 'infrastructure', path: '/infrastructure' },
+    { key: 'products', id: 'products', path: '/products' },
+    { key: 'about', id: 'about', path: '/about' },
+    { key: 'contact', id: 'contact', path: '/contact' },
   ];
 
   return (
-    <nav
+    <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled
+        useLightHeader
+          ? 'bg-surface/95 text-primary border-b border-primary/10 shadow-sm backdrop-blur-md'
+          : scrolled
           ? 'bg-background/95 backdrop-blur-md shadow-xl'
           : 'bg-transparent'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 lg:px-12">
+      <nav className="max-w-7xl mx-auto px-6 lg:px-12" aria-label={t('seo.primaryNavigation')}>
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
-          <button
-            onClick={() => scrollToSection('top')}
-            className="text-2xl font-serif font-bold text-text-primary"
+          <Link
+            to="/"
+            onClick={() => scrollToSection('top', '/')}
+            className={`flex items-center gap-3 focus:outline-none focus-visible:ring-2 rounded ${
+              useLightHeader
+                ? 'text-primary focus-visible:ring-primary/30'
+                : 'text-text-primary focus-visible:ring-accent/40'
+            }`}
+            aria-label="InnoWare Home"
           >
-            AGENCY
-          </button>
+            <img
+              src={logo}
+              alt="InnoWare Logo"
+              className="h-14 md:h-16 w-auto"
+              width="64"
+              height="64"
+            />
+          </Link>
 
           {/* Desktop Nav */}
           <div className="hidden lg:flex items-center space-x-2">
             {navItems.map((item) => (
-              <button
+              <Link
                 key={item.key}
-                onClick={() => scrollToSection(item.id)}
-                className="px-3 py-2 text-sm text-text-secondary uppercase tracking-wider hover:text-text-primary transition"
+                to={item.path}
+                onClick={(event) => {
+                  event.preventDefault();
+                  scrollToSection(item.id, item.path);
+                }}
+                className={`px-3 py-2 text-sm uppercase tracking-wider transition ${
+                  useLightHeader
+                    ? 'text-primary/60 hover:text-primary'
+                    : 'text-text-secondary hover:text-text-primary'
+                }`}
               >
                 {t(`nav.${item.key}`)}
-              </button>
+              </Link>
             ))}
 
             <button
               onClick={toggleLanguage}
-              className="ml-6 px-4 py-2 text-sm text-text-primary border border-accent/30 rounded hover:border-accent/60 transition"
+              className={`ml-6 px-4 py-2 text-sm rounded transition ${
+                useLightHeader
+                  ? 'text-primary border border-primary/20 hover:border-primary/50'
+                  : 'text-text-primary border border-accent/30 hover:border-accent/60'
+              }`}
             >
               {language === 'de' ? 'EN' : 'DE'}
             </button>
@@ -88,25 +116,39 @@ const Navbar = () => {
           {/* Mobile Toggle */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden text-text-primary"
+            className={`lg:hidden ${useLightHeader ? 'text-primary' : 'text-text-primary'}`}
           >
             {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
-      </div>
+      </nav>
 
       {/* Mobile Menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-background border-t border-accent/10">
+        <div
+          className={`lg:hidden border-t ${
+            useLightHeader
+              ? 'bg-surface border-primary/10'
+              : 'bg-background border-accent/10'
+          }`}
+        >
           <div className="px-6 py-6 space-y-4">
             {navItems.map((item) => (
-              <button
+              <Link
                 key={item.key}
-                onClick={() => scrollToSection(item.id)}
-                className="block w-full text-left text-text-secondary hover:text-text-primary uppercase tracking-wider transition"
+                to={item.path}
+                onClick={(event) => {
+                  event.preventDefault();
+                  scrollToSection(item.id, item.path);
+                }}
+                className={`block w-full text-left uppercase tracking-wider transition ${
+                  useLightHeader
+                    ? 'text-primary/60 hover:text-primary'
+                    : 'text-text-secondary hover:text-text-primary'
+                }`}
               >
                 {t(`nav.${item.key}`)}
-              </button>
+              </Link>
             ))}
 
             <button
@@ -114,14 +156,18 @@ const Navbar = () => {
                 toggleLanguage();
                 setMobileMenuOpen(false);
               }}
-              className="w-full mt-4 px-4 py-2 text-text-primary border border-accent/30 rounded"
+              className={`w-full mt-4 px-4 py-2 rounded ${
+                useLightHeader
+                  ? 'text-primary border border-primary/20'
+                  : 'text-text-primary border border-accent/30'
+              }`}
             >
               {language === 'de' ? 'EN' : 'DE'}
             </button>
           </div>
         </div>
       )}
-    </nav>
+    </header>
   );
 };
 

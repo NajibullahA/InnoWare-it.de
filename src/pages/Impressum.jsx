@@ -12,10 +12,31 @@ const Impressum = () => {
         </h1>
 
         <div className="space-y-6 text-primary/70 leading-relaxed">
-          <p>{t('impressum.company')}</p>
+          <p className="text-primary/80">{t('impressum.company')}</p>
+          <p>{t('impressum.owner')}</p>
+          <p>{t('impressum.legalForm')}</p>
           <p>{t('impressum.address')}</p>
-          <p>{t('impressum.contact')}</p>
+          <p>
+            {t('impressum.labels.email')}
+            {': '}
+            <a
+              className="text-primary hover:text-primary/90 underline underline-offset-4"
+              href={`mailto:${t('impressum.email')}`}
+            >
+              {t('impressum.email')}
+            </a>
+            {' · '}
+            {t('impressum.labels.phone')}
+            {': '}
+            <a
+              className="text-primary hover:text-primary/90 underline underline-offset-4"
+              href={`tel:${String(t('impressum.phone')).replace(/\s/g, '')}`}
+            >
+              {t('impressum.phone')}
+            </a>
+          </p>
           <p>{t('impressum.vat')}</p>
+          <p>{t('impressum.responsible')}</p>
         </div>
       </div>
     </div>

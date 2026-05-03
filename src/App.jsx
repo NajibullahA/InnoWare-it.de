@@ -1,5 +1,5 @@
 import React from 'react';
-import { HashRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { LanguageProvider } from './contexts/LanguageContext';
 import Layout from './components/Layout';
 import Home from './pages/Home';
@@ -16,11 +16,18 @@ function App() {
         <Routes>
           <Route element={<Layout />}>
             <Route path="/" element={<Home />} />
+            <Route path="/services" element={<Home />} />
+            <Route path="/creative" element={<Home />} />
+            <Route path="/infrastructure" element={<Home />} />
+            <Route path="/products" element={<Home />} />
+            <Route path="/about" element={<Home />} />
+            <Route path="/contact" element={<Home />} />
             <Route path="/services/:serviceId" element={<ServiceDetail />} />
             <Route path="/products/lettercraft-3d" element={<LetterCraft3D />} />
             <Route path="/products/ett" element={<ETT />} />
             <Route path="/impressum" element={<Impressum />} />
             <Route path="/datenschutz" element={<Datenschutz />} />
+            <Route path="*" element={<Home />} />
           </Route>
         </Routes>
       </Router>
