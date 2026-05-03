@@ -447,12 +447,12 @@ const Home = () => {
       <section id="about" className="relative py-32 bg-surface text-primary overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute -top-24 -left-24 w-80 h-80 bg-primary/5 rounded-full blur-3xl" />
-          <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
+          <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
         </div>
 
         <div className="max-w-7xl mx-auto px-6 lg:px-12 relative">
           <RevealOnScroll>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-[1.03fr_0.97fr] gap-12 lg:gap-16 items-center">
               <div>
                 <div className="inline-flex items-center space-x-3 mb-6">
                   <Sparkles className="w-5 h-5 text-primary/60" />
@@ -463,32 +463,63 @@ const Home = () => {
                   {t('about.title')}
                 </h2>
 
-                <p className="mt-6 text-lg md:text-xl text-primary/60 leading-relaxed max-w-2xl">
+                <p className="mt-6 text-lg md:text-xl text-primary/65 leading-relaxed max-w-3xl">
                   {t('about.description')}
                 </p>
 
-                <ul className="mt-10 space-y-4 max-w-2xl">
-                  {(t('about.highlights') || []).map((item, idx) => (
-                    <li key={idx} className="flex items-start gap-3">
-                      <span className="mt-0.5 inline-flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 ring-1 ring-primary/15">
-                        <Check className="h-4 w-4 text-primary/70" />
-                      </span>
-                      <span className="text-primary/75 leading-relaxed">{item}</span>
-                    </li>
+                <div className="mt-10 grid grid-cols-3 gap-3 max-w-2xl">
+                  {(t('about.stats') || []).map((stat) => (
+                    <div key={stat.label} className="rounded-2xl border border-primary/10 bg-white/80 p-4 shadow-sm">
+                      <div className="font-serif text-2xl md:text-3xl font-bold text-primary">
+                        {stat.value}
+                      </div>
+                      <div className="mt-1 text-xs md:text-sm text-primary/55">
+                        {stat.label}
+                      </div>
+                    </div>
                   ))}
-                </ul>
+                </div>
+
+                <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {(t('about.strengths') || []).map((item) => (
+                    <div
+                      key={item.title}
+                      className="group rounded-2xl border border-primary/10 bg-white p-5 shadow-lg shadow-primary/5 transition-all duration-300 hover:-translate-y-1 hover:border-primary/20 hover:shadow-2xl"
+                    >
+                      <div className="mb-4 inline-flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 ring-1 ring-primary/15">
+                        <Check className="h-4 w-4 text-primary" />
+                      </div>
+                      <h3 className="font-serif text-xl font-bold text-primary">
+                        {item.title}
+                      </h3>
+                      <p className="mt-2 text-primary/65 leading-relaxed">
+                        {item.description}
+                      </p>
+                    </div>
+                  ))}
+                </div>
               </div>
 
               <div className="relative">
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-accent/5 to-transparent blur-2xl" />
-                <div className="relative rounded-2xl border border-primary/10 bg-background/40 backdrop-blur-md p-8 md:p-10 shadow-2xl">
-                  <div className="rounded-xl bg-gradient-to-br from-primary/10 via-accent/10 to-transparent p-10 md:p-14 border border-primary/10">
-                    <div className="h-40 md:h-56 w-full rounded-lg bg-gradient-to-r from-transparent via-primary/10 to-transparent" />
-                    {/* <img
-                      src={aboutImage}
-                      alt="About InnoWare"
-                      className="w-full h-auto rounded-lg"
-                    /> */}
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/15 via-primary/5 to-transparent blur-2xl" />
+                <div className="relative rounded-3xl border border-primary/10 bg-white/65 backdrop-blur-md p-4 shadow-2xl shadow-primary/10">
+                  <div className="overflow-hidden rounded-2xl border border-primary/10 bg-primary/5">
+                    <img
+                      src="/about-image.png"
+                      alt={t('about.imageAlt')}
+                      className="w-full h-auto rounded-xl object-cover"
+                      loading="lazy"
+                      width="1200"
+                      height="900"
+                    />
+                  </div>
+                  <div className="absolute -bottom-6 left-6 right-6 rounded-2xl border border-primary/10 bg-white/90 p-5 shadow-xl shadow-primary/10 backdrop-blur">
+                    <p className="text-sm font-semibold uppercase tracking-wider text-primary/50">
+                      {t('about.visualBadge')}
+                    </p>
+                    <p className="mt-2 text-primary/75 leading-relaxed">
+                      {t('about.visualText')}
+                    </p>
                   </div>
                 </div>
               </div>

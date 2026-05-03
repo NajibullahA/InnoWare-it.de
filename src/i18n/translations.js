@@ -581,10 +581,129 @@ export const translations = {
 
       ett: {
         name: 'ETT – Mitarbeiter Zeiterfassung',
-        tagline: 'Zeiten erfassen. Auswerten. Transparenz schaffen.',
-        description: 'System zur digitalen Zeiterfassung für Mitarbeiter.',
-        homepageHighlights: ['Zeiterfassung', 'Reports', 'Rollen & Rechte'],
-        seoKeywords: ['Zeiterfassung Software', 'Mitarbeiter Zeiterfassung', 'Arbeitszeiten erfassen', 'Reporting', 'SaaS Tool'],
+        tagline: 'Workforce Management für mehrere Standorte.',
+        description: 'All-in-One System für Zeiterfassung, HR und Reporting – ohne Hardware, App oder Installationskosten.',
+        homepageHighlights: ['QR + PIN', 'Multi-Standort', 'HR & Reports'],
+        seoKeywords: ['employee time tracking system Germany', 'workforce management software NRW', 'attendance tracking software', 'HR management system for businesses', 'time tracking for multiple locations'],
+        landing: {
+          cta: {
+            requestDemo: 'Demo anfragen',
+            contactUs: 'Kontakt aufnehmen',
+            whatsapp: 'WhatsApp',
+            getStarted: 'Jetzt starten',
+          },
+          hero: {
+            badge: 'All-in-One Workforce & HR Management System',
+            title: 'Mitarbeiter-Zeiterfassung ohne Hardware, ohne Aufwand',
+            subtitle: 'Erfassen Sie Anwesenheit in allen Filialen per QR-Code und PIN. Ideal für Franchises, Einzelhandel und Teams mit mehreren Standorten.',
+            supporting: 'Sparen Sie Zeit, vermeiden Sie Fehler und steuern Sie Ihre Mitarbeiter zentral über ein Dashboard. Einfach. Schnell. Zuverlässig.',
+            dashboardLabel: 'Live Workforce Dashboard',
+            dashboardTitle: 'Alle Standorte im Blick',
+            liveStatus: 'Live Anwesenheit & Export bereit',
+            stats: [
+              { value: '0€', label: 'Hardwarekosten' },
+              { value: '15-200+', label: 'Mitarbeiter skalierbar' },
+              { value: 'QR + PIN', label: 'Keine App nötig' },
+              { value: 'Multi', label: 'Filialfähig' },
+            ],
+          },
+          howItWorks: {
+            kicker: 'So funktioniert ETT',
+            title: 'Von der Filiale zum Dashboard in Sekunden',
+            subtitle: 'ETT ist bewusst einfach aufgebaut: keine Geräte, keine App-Pflicht, keine komplizierte Einrichtung. Jeder Standort bekommt seinen QR-Code und Ihr Team kann sofort starten.',
+            steps: [
+              { title: 'QR-Code pro Filiale drucken', description: 'Jeder Standort erhält einen eindeutigen QR-Code. Sie drucken ihn aus und platzieren ihn dort, wo Mitarbeiter starten.' },
+              { title: 'Mitarbeiter scannt QR & gibt PIN ein', description: 'Der Check-in läuft über ein vorhandenes Smartphone oder Tablet. Kein App-Download, keine zusätzliche Hardware.' },
+              { title: 'Sofort ein- und ausstempeln', description: 'Arbeitsbeginn und Arbeitsende werden direkt erfasst. Fehler durch manuelle Listen werden deutlich reduziert.' },
+              { title: 'Manager prüfen & exportieren Daten', description: 'Verantwortliche sehen Live-Daten, Abwesenheiten und Reports zentral und exportieren Informationen für Lohnabrechnung oder HR.' },
+            ],
+          },
+          audience: {
+            kicker: 'Für wen ist ETT?',
+            title: 'Gebaut für Unternehmen mit mehreren Teams und Standorten',
+            subtitle: 'ETT ist besonders stark, wenn Mitarbeiter verteilt arbeiten und trotzdem klare Anwesenheitsdaten, HR-Prozesse und Reports gebraucht werden.',
+            statement: 'Ideal für Unternehmen mit 15 bis 200+ Mitarbeitern an mehreren Standorten.',
+            items: [
+              'Franchise-Unternehmen',
+              'Einzelhandelsketten & Supermärkte',
+              'Bauunternehmen',
+              'Wettbüros, Kioske & Filialbetriebe',
+              'Restaurants & Hospitality',
+              'Logistik & Außendienst-Teams',
+            ],
+          },
+          features: {
+            kicker: 'Funktionen',
+            title: 'Zeiterfassung, HR und Reporting in einem System',
+            subtitle: 'ETT ersetzt verstreute Listen, manuelle Prüfungen und getrennte Tools durch eine zentrale Workforce Management Software für NRW, Deutschland und wachsende Filialstrukturen.',
+            items: [
+              { title: 'Multi-Branch Management', description: 'Verwalten Sie mehrere Filialen, Teams und Standorte zentral in einer klaren Struktur.' },
+              { title: 'Employee Management', description: 'Mitarbeiter, PINs, Rollen und Stammdaten bleiben sauber organisiert und schnell auffindbar.' },
+              { title: 'Smart Attendance Tracking', description: 'Anwesenheiten werden per QR und PIN erfasst – schnell, nachvollziehbar und ohne zusätzliche Geräte.' },
+              { title: 'Manager Controls', description: 'Filialleiter und Manager erhalten passende Rechte, um Daten zu prüfen und Teams zu steuern.' },
+              { title: 'Live Dashboard', description: 'Sehen Sie, wer eingestempelt ist, wo Abweichungen entstehen und welche Standorte Aufmerksamkeit brauchen.' },
+              { title: 'Payroll Exports', description: 'Exportieren Sie strukturierte Daten für Abrechnung, Reporting und interne Auswertungen.' },
+              { title: 'HR Management', description: 'Urlaub, Krankheit, Abwesenheiten und Mitarbeiterhistorie lassen sich direkt im System abbilden.' },
+              { title: 'Security', description: 'Rollen, Zugriffskontrolle und nachvollziehbare Datenstrukturen schützen sensible Mitarbeiterinformationen.' },
+            ],
+          },
+          differentiators: {
+            kicker: 'Warum ETT',
+            title: 'Einfach genug für den Alltag, stark genug für Wachstum',
+            items: [
+              { title: 'Keine Hardware nötig', description: 'Keine Terminals, keine Installationskosten, keine Wartung. QR-Code und PIN reichen aus.' },
+              { title: 'Für Multi-Branch Wachstum gebaut', description: 'ETT wächst mit Ihren Filialen, Teams und Prozessen – von 15 bis 200+ Mitarbeitern.' },
+              { title: 'Smartes Fehler- & HR-Handling', description: 'Abweichungen, Abwesenheiten und Mitarbeiterdaten werden sichtbar, bevor daraus Chaos entsteht.' },
+              { title: 'All-in-One Workforce Platform', description: 'Attendance Tracking Software, HR Management System und Reporting laufen in einer Plattform zusammen.' },
+              { title: 'Branchenflexibel', description: 'Ob Retail, Gastronomie, Bau, Kiosk oder Logistik: ETT passt sich dem operativen Alltag an.' },
+            ],
+          },
+          hr: {
+            kicker: 'HR & Workforce Management',
+            title: 'Mehr als Zeiterfassung: ein System für Ihre Belegschaft',
+            subtitle: 'ETT wird zur zentralen HR-Schaltstelle für Unternehmen, die mehrere Standorte, Abwesenheiten und Monatsauswertungen ohne Tool-Wildwuchs verwalten wollen.',
+            statement: 'Ersetzen Sie mehrere Tools durch ein System.',
+            items: ['Urlaubsverwaltung', 'Krankmeldungen', 'Abwesenheiten', 'Monatsberichte', 'Mitarbeiterhistorie'],
+          },
+          pricing: {
+            kicker: 'Preise',
+            title: 'Klar kalkulierbar. Bereit für Wachstum.',
+            subtitle: 'Starten Sie klein und skalieren Sie ETT, wenn Teams, Standorte und Anforderungen wachsen.',
+            plans: [
+              {
+                name: 'Starter',
+                price: '€28.99',
+                description: 'Bestens für kleine Teams, die ohne Hardware professionell starten wollen.',
+                badge: 'Best for small teams',
+                features: ['Bis zu 25 Mitarbeiter', 'Kernfunktionen', 'QR + PIN Zeiterfassung', 'Basis-Reports'],
+                cta: 'Demo anfragen',
+                featured: false,
+              },
+              {
+                name: 'Business',
+                price: '€59.99',
+                description: 'Für wachsende Betriebe mit HR-Funktionen und mehreren Standorten.',
+                badge: 'Beliebt',
+                features: ['Bis zu 45 Mitarbeiter', 'HR-Funktionen', 'Multi-Branch Management', 'Erweiterte Reports'],
+                cta: 'Jetzt starten',
+                featured: true,
+              },
+              {
+                name: 'Enterprise',
+                price: 'Custom',
+                description: 'Für größere Organisationen mit individuellen Anforderungen und Priorität.',
+                badge: 'Full system',
+                features: ['Unbegrenzte Mitarbeiter', 'Unbegrenzte Standorte', 'Vollständiges System', 'Priority Support'],
+                cta: 'Demo anfragen',
+                featured: false,
+              },
+            ],
+          },
+          finalCta: {
+            title: 'Bereit, Ihr Workforce Management zu vereinfachen?',
+            subtitle: 'ETT ist der einfache und smarte Weg, Mitarbeiter über mehrere Standorte hinweg zu verwalten.',
+          },
+        },
         features: [
           'Arbeitszeiten digital erfassen',
           'Auswertungen & Reports',
@@ -601,7 +720,7 @@ export const translations = {
           { title: 'Skalierbar', description: 'Funktioniert vom kleinen Team bis zur wachsenden Organisation.' },
         ],
         longDescription: {
-          summary: 'ETT ist ein digitales Zeiterfassungssystem, das Teams produktiver macht und Transparenz schafft.',
+          summary: 'ETT ist ein All-in-One Workforce & HR Management System für Filialbetriebe, Franchises und Unternehmen mit mehreren Standorten – inklusive Zeiterfassung per QR und PIN, HR-Funktionen und Reporting ohne Hardware.',
           overview: [
             'ETT ermöglicht die digitale Erfassung von Arbeitszeiten und schafft eine klare Grundlage für Auswertungen, Reports und Abrechnungen.',
             'Der Fokus liegt auf einfacher Nutzung, klaren Rollen und einem zuverlässigen Reporting.',
@@ -627,9 +746,35 @@ export const translations = {
     },
 
     about: {
-      title: 'Über uns',
+      title: 'Digitale Lösungen, die mit Ihrem Unternehmen wachsen',
       description:
-        'Wir entwickeln digitale Produkte und IT-Lösungen mit einem kompromisslosen Anspruch an Qualität, Sicherheit und Performance.',
+        'InnoWare IT Services entwickelt in NRW moderne Software, KI-Lösungen und digitale Plattformen für Unternehmen, die Prozesse beschleunigen, Kosten senken und nachhaltige Effizienz gewinnen wollen. Wir verbinden strategische Beratung, saubere Entwicklung und zuverlässigen IT-Support zu Lösungen, die im echten B2B-Alltag funktionieren und mit Ihrem Wachstum skalieren.',
+      imageAlt: 'Digitale Lösungen von InnoWare',
+      visualBadge: 'Strategie, Code & Betrieb',
+      visualText: 'Von der Idee bis zum laufenden System: Wir bauen digitale Infrastruktur, die messbar entlastet und Vertrauen schafft.',
+      stats: [
+        { value: '100+', label: 'digitale Lösungen' },
+        { value: '10+', label: 'Branchen' },
+        { value: '24/7', label: 'Support-Fokus' },
+      ],
+      strengths: [
+        {
+          title: 'Skalierbare Lösungen',
+          description: 'Wir entwickeln Systeme, die nicht nur heute funktionieren, sondern mit Teams, Standorten und Geschäftsmodellen wachsen.',
+        },
+        {
+          title: 'KI & Automatisierung',
+          description: 'Wir nutzen AI dort, wo sie Abläufe wirklich beschleunigt, Entscheidungen verbessert und manuelle Arbeit reduziert.',
+        },
+        {
+          title: 'Individuelle Entwicklung',
+          description: 'Keine Standard-Schablonen: Jede Webanwendung und Softwarelösung wird passend zu Ihren Prozessen geplant.',
+        },
+        {
+          title: 'Zuverlässiger Support',
+          description: 'Wir bleiben auch nach dem Launch an Ihrer Seite und sorgen für Stabilität, Sicherheit und klare Weiterentwicklung.',
+        },
+      ],
       highlights: [
         'Innovation mit Substanz – von Strategie bis Umsetzung',
         'Premium-Qualität in Design, Code und Delivery',
@@ -1297,10 +1442,129 @@ footer: {
 
       ett: {
         name: 'ETT – Employee Time Tracker',
-        tagline: 'Track time. Report. Build clarity.',
-        description: 'Digital employee time tracking system.',
-        homepageHighlights: ['Time tracking', 'Reports', 'Roles & access'],
-        seoKeywords: ['time tracking software', 'employee time tracking', 'track working hours', 'reporting', 'SaaS tool'],
+        tagline: 'Workforce management for multiple locations.',
+        description: 'All-in-one attendance, HR, and reporting system with no hardware, no app, and no installation costs.',
+        homepageHighlights: ['QR + PIN', 'Multi-location', 'HR & reports'],
+        seoKeywords: ['employee time tracking system Germany', 'workforce management software NRW', 'attendance tracking software', 'HR management system for businesses', 'time tracking for multiple locations'],
+        landing: {
+          cta: {
+            requestDemo: 'Request Demo',
+            contactUs: 'Contact Us',
+            whatsapp: 'WhatsApp',
+            getStarted: 'Get Started',
+          },
+          hero: {
+            badge: 'All-in-One Workforce & HR Management System',
+            title: 'Effortless Employee Time Tracking — No Hardware, No Hassle',
+            subtitle: 'Track attendance across all your branches with a simple QR scan and PIN. Perfect for franchises, retail shops, and multi-location teams.',
+            supporting: 'Save time, eliminate errors, and manage your workforce from one dashboard. Simple. Fast. Reliable.',
+            dashboardLabel: 'Live Workforce Dashboard',
+            dashboardTitle: 'All branches in one view',
+            liveStatus: 'Live attendance & export ready',
+            stats: [
+              { value: '€0', label: 'Hardware cost' },
+              { value: '15-200+', label: 'Employees scalable' },
+              { value: 'QR + PIN', label: 'No app needed' },
+              { value: 'Multi', label: 'Branch ready' },
+            ],
+          },
+          howItWorks: {
+            kicker: 'How it works',
+            title: 'From branch to dashboard in seconds',
+            subtitle: 'ETT is intentionally simple: no terminals, no mandatory app, no complex setup. Each branch gets its QR code and your team can start immediately.',
+            steps: [
+              { title: 'Print QR Code per Branch', description: 'Each location receives a unique QR code. Print it and place it where employees begin their shift.' },
+              { title: 'Employee scans QR & enters PIN', description: 'Check-in works from an existing phone or tablet. No app download and no extra hardware required.' },
+              { title: 'Clock In / Clock Out instantly', description: 'Work start and end times are captured immediately. Manual lists and avoidable errors disappear.' },
+              { title: 'Managers monitor & export data', description: 'Managers review live attendance, absences, and reports from one dashboard and export data for payroll or HR.' },
+            ],
+          },
+          audience: {
+            kicker: 'Who it is for',
+            title: 'Built for businesses with distributed teams and branches',
+            subtitle: 'ETT is strongest when employees work across locations and you still need clear attendance data, HR workflows, and reporting.',
+            statement: 'Ideal for companies managing 15 to 200+ employees across multiple branches.',
+            items: [
+              'Franchise owners',
+              'Retail chains & supermarkets',
+              'Construction companies',
+              'Betting shops, kiosks & branch operations',
+              'Restaurants & hospitality',
+              'Logistics & field workforce',
+            ],
+          },
+          features: {
+            kicker: 'Features',
+            title: 'Attendance, HR, and reporting in one system',
+            subtitle: 'ETT replaces scattered spreadsheets, manual checks, and disconnected tools with workforce management software built for NRW, Germany, and growing multi-location businesses.',
+            items: [
+              { title: 'Multi-Branch Management', description: 'Manage branches, teams, and locations centrally with a clean structure.' },
+              { title: 'Employee Management', description: 'Keep employees, PINs, roles, and profile data organized and easy to find.' },
+              { title: 'Smart Attendance Tracking', description: 'Capture attendance through QR and PIN: fast, traceable, and hardware-free.' },
+              { title: 'Manager Controls', description: 'Give branch managers and supervisors the right permissions to review data and manage teams.' },
+              { title: 'Live Dashboard', description: 'See who is clocked in, where exceptions happen, and which branches need attention.' },
+              { title: 'Payroll Exports', description: 'Export structured data for payroll, reporting, and internal analysis.' },
+              { title: 'HR Management', description: 'Handle leave, sick days, absences, and employee history directly in the system.' },
+              { title: 'Security', description: 'Roles, access control, and traceable data structures protect sensitive workforce information.' },
+            ],
+          },
+          differentiators: {
+            kicker: 'Why ETT',
+            title: 'Simple enough for daily work, strong enough for growth',
+            items: [
+              { title: 'No Hardware Needed', description: 'No terminals, no installation costs, no maintenance. A QR code and PIN are enough.' },
+              { title: 'Built for Multi-Branch Growth', description: 'ETT scales with your locations, teams, and workflows from 15 to 200+ employees.' },
+              { title: 'Smart Error & HR Handling', description: 'Exceptions, absences, and employee records become visible before they turn into operational noise.' },
+              { title: 'All-in-One Workforce Platform', description: 'Attendance tracking software, HR management, and reporting come together in one platform.' },
+              { title: 'Industry-Flexible', description: 'Retail, restaurants, construction, kiosks, logistics, and field teams can all work with the same simple flow.' },
+            ],
+          },
+          hr: {
+            kicker: 'HR & Workforce Management',
+            title: 'More than time tracking: one system for your workforce',
+            subtitle: 'ETT becomes the central HR layer for businesses that need to manage branches, absences, and monthly reports without switching between tools.',
+            statement: 'Replace multiple tools with one system.',
+            items: ['Leave management', 'Sick leave tracking', 'Absence tracking', 'Monthly reports', 'Employee history'],
+          },
+          pricing: {
+            kicker: 'Pricing',
+            title: 'Clear pricing. Ready to scale.',
+            subtitle: 'Start small and expand ETT as teams, branches, and HR needs grow.',
+            plans: [
+              {
+                name: 'Starter',
+                price: '€28.99',
+                description: 'Best for small teams that want professional attendance tracking without hardware.',
+                badge: 'Best for small teams',
+                features: ['Up to 25 employees', 'Core features', 'QR + PIN tracking', 'Basic reports'],
+                cta: 'Request Demo',
+                featured: false,
+              },
+              {
+                name: 'Business',
+                price: '€59.99',
+                description: 'For growing businesses that need HR features and multi-branch control.',
+                badge: 'Most popular',
+                features: ['Up to 45 employees', 'HR features', 'Multi-branch', 'Advanced reports'],
+                cta: 'Get Started',
+                featured: true,
+              },
+              {
+                name: 'Enterprise',
+                price: 'Custom',
+                description: 'For larger organizations with unlimited scale and priority support.',
+                badge: 'Full system',
+                features: ['Unlimited employees', 'Unlimited branches', 'Full system', 'Priority support'],
+                cta: 'Request Demo',
+                featured: false,
+              },
+            ],
+          },
+          finalCta: {
+            title: 'Ready to simplify your workforce management?',
+            subtitle: 'ETT is the simplest and smartest way to manage employees across multiple locations.',
+          },
+        },
         features: [
           'Digital time tracking',
           'Analytics & reporting',
@@ -1317,7 +1581,7 @@ footer: {
           { title: 'Scalable', description: 'Works for small teams and grows with your organization.' },
         ],
         longDescription: {
-          summary: 'ETT is a digital time tracking system that improves productivity and delivers transparency.',
+          summary: 'ETT is an all-in-one workforce and HR management system for branch-based businesses, franchises, and multi-location teams, combining QR and PIN attendance tracking, HR features, and reporting with no hardware required.',
           overview: [
             'ETT enables digital time tracking and provides a reliable base for reports, analytics, and billing workflows.',
             'It’s built around ease of use, clear roles, and dependable reporting.',
@@ -1343,9 +1607,35 @@ footer: {
     },
 
     about: {
-      title: 'About Us',
+      title: 'Building Digital Solutions That Scale With Your Business',
       description:
-        'We build digital products and IT solutions with an uncompromising focus on quality, security, and performance.',
+        'InnoWare IT Services builds modern software, AI solutions, and digital platforms for B2B companies in Germany and NRW that want faster processes, lower operational friction, and measurable business efficiency. We combine strategic consulting, clean software development, and reliable IT support into systems that perform in real operations and scale with your growth.',
+      imageAlt: 'Digital Solutions by InnoWare',
+      visualBadge: 'Strategy, code & operations',
+      visualText: 'From first idea to running system: we build digital infrastructure that reduces friction and earns trust.',
+      stats: [
+        { value: '100+', label: 'digital solutions' },
+        { value: '10+', label: 'industries' },
+        { value: '24/7', label: 'support focus' },
+      ],
+      strengths: [
+        {
+          title: 'Scalable Solutions',
+          description: 'We build systems designed to grow with your teams, branches, workflows, and business model.',
+        },
+        {
+          title: 'AI & Automation',
+          description: 'We apply AI where it creates real leverage: faster processes, better decisions, and less manual work.',
+        },
+        {
+          title: 'Tailored Development',
+          description: 'No generic templates: every web application and software solution is shaped around your processes.',
+        },
+        {
+          title: 'Reliable Support',
+          description: 'We stay close after launch to keep your systems stable, secure, and ready for the next step.',
+        },
+      ],
       highlights: [
         'Meaningful innovation — from strategy to delivery',
         'Premium quality across design, code, and execution',

@@ -11,6 +11,7 @@ const Navbar = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const isServicePage = location.pathname.startsWith('/services/');
+  const forceDarkHeader = location.pathname === '/products/ett';
   const useLightHeader = isServicePage;
 
   useEffect(() => {
@@ -54,6 +55,8 @@ const Navbar = () => {
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         useLightHeader
           ? 'bg-surface/95 text-primary border-b border-primary/10 shadow-sm backdrop-blur-md'
+          : forceDarkHeader
+          ? 'bg-background/95 backdrop-blur-md shadow-xl'
           : scrolled
           ? 'bg-background/95 backdrop-blur-md shadow-xl'
           : 'bg-transparent'

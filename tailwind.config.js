@@ -15,7 +15,7 @@ export default {
         secondary: '#000c38',
         accent: '#ffffff',
         background: '#000c38',
-        surface: '#fafafa',
+        surface: '#ffffff',
         'text-primary': '#ffffff',
         'text-secondary': '#d1d5db',
         black: '#000c38',
@@ -28,9 +28,9 @@ export default {
           600: '#000c38',
         },
         gallery: {
-          50: '#fafafa',
-          100: '#f5f5f5',
-          200: '#eeeeee',
+          50: '#ffffff',
+          100: '#fbfdff',
+          200: '#f3f7ff',
         },
       },
       fontFamily: {
