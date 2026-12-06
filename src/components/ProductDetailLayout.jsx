@@ -118,7 +118,7 @@ function ETTLanding({ t, scrollToHomeContact }) {
                       {landing.hero.dashboardTitle}
                     </div>
                   </div>
-                  <div className="rounded-2xl bg-primary p-3 text-text-primary">
+                  <div className="rounded-2xl bg-accent p-3 text-primary">
                     <QrCode className="h-7 w-7" />
                   </div>
                 </div>
@@ -134,7 +134,7 @@ function ETTLanding({ t, scrollToHomeContact }) {
 
                 <div className="mt-5 rounded-2xl bg-primary p-5 text-text-primary">
                   <div className="flex items-center gap-3">
-                    <Clock3 className="h-5 w-5" />
+                    <Clock3 className="h-5 w-5 text-accent" />
                     <span className="font-semibold">{landing.hero.liveStatus}</span>
                   </div>
                   <div className="mt-4 h-2 rounded-full bg-accent/20">
@@ -164,7 +164,7 @@ function ETTLanding({ t, scrollToHomeContact }) {
                 <RevealOnScroll key={step.title} delay={index * 80}>
                   <div className="group h-full rounded-2xl border border-primary/10 bg-white p-6 shadow-lg shadow-primary/5 transition-all hover:-translate-y-1 hover:shadow-2xl">
                     <div className="mb-6 flex items-center justify-between">
-                      <div className="rounded-2xl bg-primary p-3 text-text-primary">
+                      <div className="rounded-2xl bg-accent p-3 text-primary">
                         <Icon className="h-6 w-6" />
                       </div>
                       <span className="text-sm font-bold text-primary/30">0{index + 1}</span>
@@ -197,7 +197,7 @@ function ETTLanding({ t, scrollToHomeContact }) {
                   const Icon = ettAudienceIcons[index % ettAudienceIcons.length];
                   return (
                     <div key={item} className="flex items-center gap-4 rounded-2xl border border-primary/10 bg-surface p-5">
-                      <span className="rounded-xl bg-primary p-2.5 text-text-primary">
+                      <span className="rounded-xl bg-accent p-2.5 text-primary">
                         <Icon className="h-5 w-5" />
                       </span>
                       <span className="font-semibold">{item}</span>
@@ -226,7 +226,7 @@ function ETTLanding({ t, scrollToHomeContact }) {
               return (
                 <RevealOnScroll key={item.title} delay={index * 50}>
                   <div className="h-full rounded-2xl border border-primary/10 bg-white p-6 shadow-lg shadow-primary/5 transition-all hover:-translate-y-1 hover:shadow-2xl">
-                    <div className="mb-5 inline-flex rounded-2xl bg-primary p-3 text-text-primary">
+                    <div className="mb-5 inline-flex rounded-2xl bg-accent p-3 text-primary">
                       <Icon className="h-5 w-5" />
                     </div>
                     <h3 className="font-serif text-xl font-bold">{item.title}</h3>
@@ -284,7 +284,7 @@ function ETTLanding({ t, scrollToHomeContact }) {
               return (
                 <RevealOnScroll key={item} delay={index * 70}>
                   <div className="flex items-center gap-4 rounded-2xl border border-primary/10 bg-surface p-5 shadow-sm">
-                    <span className="rounded-xl bg-primary p-2.5 text-text-primary">
+                      <span className="rounded-xl bg-accent p-2.5 text-primary">
                       <Icon className="h-5 w-5" />
                     </span>
                     <span className="font-semibold">{item}</span>
@@ -355,7 +355,7 @@ function ETTLanding({ t, scrollToHomeContact }) {
               <button type="button" onClick={scrollToHomeContact} className="rounded-xl border border-accent/25 px-8 py-4 text-sm font-semibold uppercase tracking-wider">
                 {landing.cta.contactUs}
               </button>
-              <a href={whatsappUrl} target="_blank" rel="noreferrer" className="rounded-xl border border-emerald-300/40 bg-emerald-400/10 px-8 py-4 text-sm font-semibold uppercase tracking-wider text-emerald-100">
+              <a href={whatsappUrl} target="_blank" rel="noreferrer" className="rounded-xl border border-accent/50 bg-accent/10 px-8 py-4 text-sm font-semibold uppercase tracking-wider text-text-primary transition-colors hover:bg-accent/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
                 {landing.cta.whatsapp}
               </a>
             </div>
@@ -700,7 +700,7 @@ export default function ProductDetailLayout({ productKey, liveDemoUrl }) {
                       <p className="mt-2 text-text-secondary/80">{plan.description}</p>
                     </div>
                     <div className="inline-flex items-center justify-center w-10 h-10 rounded-lg bg-accent/10 border border-accent/20">
-                      <CreditCard className="w-5 h-5 text-text-primary" />
+                      <CreditCard className="w-5 h-5 text-accent" />
                     </div>
                   </div>
 
@@ -717,7 +717,7 @@ export default function ProductDetailLayout({ productKey, liveDemoUrl }) {
                     {plan.features.map((f, i) => (
                       <li key={i} className="flex items-start space-x-3">
                         <div className="mt-0.5 flex-shrink-0 w-6 h-6 rounded-full bg-accent/10 flex items-center justify-center">
-                          <BadgeCheck className="w-4 h-4 text-text-primary" />
+                          <BadgeCheck className="w-4 h-4 text-accent" />
                         </div>
                         <span className="text-text-secondary">{f}</span>
                       </li>

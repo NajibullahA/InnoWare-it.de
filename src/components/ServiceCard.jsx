@@ -1,64 +1,86 @@
 import React from 'react';
+import { ArrowRight, ChevronDown } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 
-const ServiceCard = ({ serviceKey, icon: Icon, featured = false }) => {
+const ServiceCard = ({ serviceKey, icon: Icon, isSelected, onSelect, variant = 'card' }) => {
   const { t } = useLanguage();
-  const highlights = t(`services.${serviceKey}.cardHighlights`);
+  const isAccordion = variant === 'accordion';
+  const panelId = `service-preview-${serviceKey}`;
+
+  if (isAccordion) {
+    const details = t(`services.${serviceKey}.detail`);
+
+    return (
+      <article>
+        <button
+          type="button"
+          aria-expanded={isSelected}
+          aria-controls={panelId}
+          onClick={onSelect}
+          className={`flex min-h-16 w-full items-center gap-3 border-l-4 px-4 py-3 text-left text-primary transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent ${isSelected ? 'border-accent bg-pale-blue' : 'border-transparent bg-white hover:bg-pale-blue/60'}`}
+        >
+          <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-accent/15 text-primary">
+            <Icon className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
+          </span>
+          <span className="min-w-0 flex-1 text-base font-semibold leading-snug">
+            {t(`services.${serviceKey}.name`)}
+          </span>
+          <ChevronDown
+            className={`h-5 w-5 shrink-0 text-accent transition-transform duration-200 ${isSelected ? 'rotate-180' : ''}`}
+            aria-hidden="true"
+          />
+        </button>
+
+        <div
+          id={panelId}
+          aria-hidden={!isSelected}
+          className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out ${isSelected ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
+        >
+          <div className="overflow-hidden">
+            <div className="border-t border-accent/20 bg-white px-4 pb-4 pt-3 pl-16">
+              <h3 className="text-sm font-bold text-primary">{details.introTitle}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-primary/70">{details.intro}</p>
+              <Link
+                to={`/services/${serviceKey}`}
+                tabIndex={isSelected ? 0 : -1}
+                className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-md bg-accent px-4 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-accent/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              >
+                <span>{t('services.viewDetails')}</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </article>
+    );
+  }
 
   return (
-    <article
-      className={`group relative h-full overflow-hidden rounded-2xl border border-primary/10 bg-white p-7 shadow-lg shadow-primary/5 transition-all duration-500 hover:-translate-y-1 hover:border-primary/20 hover:shadow-2xl hover:shadow-primary/10 ${
-        featured ? 'md:col-span-2 lg:col-span-1' : ''
+    <button
+      type="button"
+      aria-pressed={isSelected}
+      onClick={onSelect}
+      onFocus={onSelect}
+      onPointerEnter={(event) => {
+        if (event.pointerType === 'mouse') onSelect();
+      }}
+      className={`group relative flex h-full min-h-44 w-full flex-col items-start rounded-lg border p-4 text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${
+        isSelected
+          ? 'border-accent bg-primary text-text-primary shadow-md'
+          : 'border-primary/10 bg-white text-primary hover:-translate-y-0.5 hover:border-accent hover:bg-primary hover:text-text-primary hover:shadow-md'
       }`}
     >
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary via-primary/40 to-transparent opacity-70" />
-      <div className="pointer-events-none absolute -right-20 -top-20 h-44 w-44 rounded-full bg-primary/5 blur-3xl transition-opacity duration-500 group-hover:opacity-100" />
-
-      <div className="relative z-10">
-        <div className="mb-7 flex items-start justify-between gap-5">
-          <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-primary text-text-primary shadow-lg shadow-primary/10 transition-all duration-300 group-hover:-rotate-3 group-hover:scale-105">
-            <Icon
-              className="h-7 w-7"
-              strokeWidth={1.6}
-            />
-          </div>
-          <span className="rounded-full border border-primary/10 bg-surface px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary/55">
-            {featured ? t('services.cardBadgeFeatured') : t('services.cardBadge')}
-          </span>
-        </div>
-
-        <h3 className="font-serif mb-4 text-2xl md:text-3xl font-bold text-primary transition-colors duration-300 group-hover:text-primary">
+      <span className={`mb-4 inline-flex h-10 w-10 items-center justify-center rounded-md ${isSelected ? 'bg-accent/15 text-accent' : 'bg-pale-blue text-secondary group-hover:bg-white/10 group-hover:text-accent'}`}>
+        <Icon className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
+      </span>
+      <span className="text-base font-bold leading-snug">
           {t(`services.${serviceKey}.name`)}
-        </h3>
-
-        <p className="mb-6 text-primary/65 leading-relaxed">
-          {t(`services.${serviceKey}.summary`)}
-        </p>
-
-        {Array.isArray(highlights) && (
-          <div className="mb-7 flex flex-wrap gap-2">
-            {highlights.slice(0, 3).map((highlight) => (
-              <span
-                key={highlight}
-                className="rounded-full bg-primary/5 px-3 py-1.5 text-xs font-medium text-primary/70 ring-1 ring-primary/10"
-              >
-                {highlight}
-              </span>
-            ))}
-          </div>
-        )}
-
-        <Link
-          to={`/services/${serviceKey}`}
-          className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold uppercase tracking-wider text-text-primary transition-all duration-300 hover:gap-4 hover:shadow-xl hover:shadow-primary/15 focus:outline-none focus:ring-4 focus:ring-primary/15"
-        >
-          <span>{t('services.viewDetails')}</span>
-          <ArrowRight className="h-4 w-4" />
-        </Link>
-      </div>
-    </article>
+      </span>
+      <span className={`mt-2 text-sm leading-relaxed ${isSelected ? 'text-text-secondary' : 'text-primary/65 group-hover:text-text-secondary'}`}>
+        {t(`services.${serviceKey}.summary`)}
+      </span>
+    </button>
   );
 };
 

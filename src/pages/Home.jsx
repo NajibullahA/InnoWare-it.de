@@ -15,20 +15,17 @@ import {
   CheckCircle2,
   LineChart,
   Mail,
-  Megaphone,
   MessageCircle,
-  Palette,
   Phone,
-  Camera,
   Send,
   Server,
   Sparkles,
 } from 'lucide-react';
-// import aboutImage from '../assets/logo.png';
 
 const Home = () => {
   const { t } = useLanguage();
   const location = useLocation();
+  const [selectedService, setSelectedService] = useState('saas');
   const [form, setForm] = useState({
     name: '',
     email: '',
@@ -47,8 +44,6 @@ const Home = () => {
   useEffect(() => {
     const sectionByPath = {
       '/services': 'solutions',
-      '/creative': 'creative',
-      '/infrastructure': 'infrastructure',
       '/products': 'products',
       '/about': 'about',
       '/contact': 'contact',
@@ -148,22 +143,14 @@ const Home = () => {
     }
   };
 
-  const services = {
-    solutions: [
-      { key: 'saas', icon: Cloud, featured: true },
-      { key: 'webdev', icon: Code, featured: true },
-      { key: 'ai', icon: Brain, featured: false },
-      { key: 'consulting', icon: LineChart, featured: false },
-    ],
-    creative: [
-      { key: 'marketing', icon: Megaphone, featured: true },
-      { key: 'design', icon: Palette, featured: false },
-    ],
-    infrastructure: [
-      { key: 'storytelling', icon: Camera, featured: false },
-      { key: 'infrastructure', icon: Server, featured: false },
-    ],
-  };
+  const services = [
+    { key: 'saas', icon: Cloud },
+    { key: 'infrastructure', icon: Server },
+    { key: 'webdev', icon: Code },
+    { key: 'ai', icon: Brain },
+    { key: 'consulting', icon: LineChart },
+  ];
+  const selectedServiceDetails = t(`services.${selectedService}.detail`);
 
   return (
     <div id="top">
@@ -211,121 +198,105 @@ const Home = () => {
 
       <div className="h-1 bg-gradient-to-r from-transparent via-accent/20 to-transparent" />
 
-      <section id="solutions" className="relative py-32 bg-surface text-primary overflow-hidden">
+      <section id="solutions" className="relative py-16 bg-surface text-primary overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-1/2 h-px bg-gradient-to-r from-transparent via-primary/10 to-transparent" />
         </div>
 
         <div className="max-w-7xl mx-auto px-6 lg:px-12 relative">
           <RevealOnScroll>
-            <div className="text-center mb-20">
+            <div className="text-center mb-9">
               <div className="inline-flex items-center justify-center space-x-2 mb-4">
                 <div className="h-px w-8 bg-gradient-to-r from-transparent to-primary/30" />
                 <span className="text-sm font-sans text-primary uppercase tracking-wider">{t('nav.solutions')}</span>
                 <div className="h-px w-8 bg-gradient-to-l from-transparent to-primary/30" />
               </div>
-              <h2 className="font-serif text-4xl md:text-5xl font-bold text-primary mb-4">
-                {t('nav.solutions')}
+              <h2 className="font-serif text-3xl md:text-4xl font-bold text-primary mb-3">
+                {t('services.title')}
               </h2>
-              <p className="text-xl text-primary/60 font-light">
+              <p className="text-lg text-primary/65">
                 {t('services.subtitle')}
               </p>
             </div>
           </RevealOnScroll>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
-            {services.solutions.map((service, index) => (
-              <RevealOnScroll key={service.key} delay={index * 100}>
+          <ul className="divide-y divide-primary/10 overflow-hidden rounded-lg border border-primary/10 bg-white md:hidden" aria-label={t('services.title')}>
+            {services.map((service) => (
+              <li key={service.key}>
                 <ServiceCard
                   serviceKey={service.key}
                   icon={service.icon}
-                  featured={service.featured}
+                  variant="accordion"
+                  isSelected={selectedService === service.key}
+                  onSelect={() => setSelectedService((current) => current === service.key ? null : service.key)}
                 />
-              </RevealOnScroll>
+              </li>
             ))}
-          </div>
-        </div>
-      </section>
+          </ul>
 
-      <div className="h-1 bg-gradient-to-r from-transparent via-accent/20 to-transparent" />
-
-      <section id="creative" className="relative py-32 bg-surface text-primary overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-1/3 right-0 w-96 h-96 bg-primary/3 rounded-full blur-3xl" />
-        </div>
-
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 relative">
-          <RevealOnScroll>
-            <div className="text-center mb-20">
-              <div className="inline-flex items-center justify-center space-x-2 mb-4">
-                <div className="h-px w-8 bg-gradient-to-r from-transparent to-primary/30" />
-                <span className="text-sm font-sans text-primary uppercase tracking-wider">{t('nav.creative')}</span>
-                <div className="h-px w-8 bg-gradient-to-l from-transparent to-primary/30" />
+          <div className="hidden grid-cols-1 gap-3 md:grid md:grid-cols-2 lg:grid-cols-5">
+            {services.map((service) => (
+              <div key={service.key}>
+                <ServiceCard
+                  serviceKey={service.key}
+                  icon={service.icon}
+                  isSelected={selectedService === service.key}
+                  onSelect={() => setSelectedService(service.key)}
+                />
               </div>
-              <h2 className="font-serif text-4xl md:text-5xl font-bold text-primary mb-4">
-                {t('nav.creative')}
-              </h2>
-              <p className="text-xl text-primary/60 font-light">
-                {t('services.subtitle')}
-              </p>
-            </div>
-          </RevealOnScroll>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {services.creative.map((service, index) => (
-              <RevealOnScroll key={service.key} delay={index * 100}>
-                <ServiceCard
-                  serviceKey={service.key}
-                  icon={service.icon}
-                  featured={service.featured}
-                />
-              </RevealOnScroll>
             ))}
           </div>
-        </div>
-      </section>
 
-      <div className="h-1 bg-gradient-to-r from-transparent via-accent/20 to-transparent" />
-
-      <section id="infrastructure" className="relative py-32 bg-surface text-primary overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-1/3 left-0 w-96 h-96 bg-primary/3 rounded-full blur-3xl" />
-        </div>
-
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 relative">
-          <RevealOnScroll>
-            <div className="text-center mb-20">
-              <div className="inline-flex items-center justify-center space-x-2 mb-4">
-                <div className="h-px w-8 bg-gradient-to-r from-transparent to-primary/30" />
-                <span className="text-sm font-sans text-primary/60 uppercase tracking-wider">{t('nav.infrastructure')}</span>
-                <div className="h-px w-8 bg-gradient-to-l from-transparent to-primary/30" />
+          <section
+            className="mt-5 hidden rounded-xl border border-primary/10 bg-primary/[0.035] p-5 md:block md:p-7"
+            aria-labelledby="service-preview-title"
+            aria-live="polite"
+          >
+            {selectedServiceDetails && <>
+              <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
+              <div>
+                <p className="text-sm font-semibold uppercase text-primary/55">
+                  {t(`services.${selectedService}.name`)}
+                </p>
+                <h3 id="service-preview-title" className="mt-2 text-xl font-bold text-primary md:text-2xl">
+                  {selectedServiceDetails.introTitle}
+                </h3>
+                <p className="mt-3 max-w-3xl leading-relaxed text-primary/70">
+                  {selectedServiceDetails.intro}
+                </p>
               </div>
-              <h2 className="font-serif text-4xl md:text-5xl font-bold text-primary mb-4">
-                {t('nav.infrastructure')}
-              </h2>
-              <p className="text-xl text-primary/60 font-light">
-                {t('services.subtitle')}
-              </p>
-            </div>
-          </RevealOnScroll>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {services.infrastructure.map((service, index) => (
-              <RevealOnScroll key={service.key} delay={index * 100}>
-                <ServiceCard
-                  serviceKey={service.key}
-                  icon={service.icon}
-                  featured={service.featured}
-                />
-              </RevealOnScroll>
-            ))}
-          </div>
+              <div className="grid gap-5 sm:grid-cols-2">
+                <div>
+                  <h4 className="font-semibold text-primary">{t('services.previewProblems')}</h4>
+                  <p className="mt-2 text-sm leading-relaxed text-primary/70">
+                    {selectedServiceDetails.problems}
+                  </p>
+                </div>
+                <div>
+                  <h4 className="font-semibold text-primary">{t('services.previewExamples')}</h4>
+                  <p className="mt-2 text-sm leading-relaxed text-primary/70">
+                    {selectedServiceDetails.examples}
+                  </p>
+                </div>
+              </div>
+              </div>
+
+              <Link
+                to={`/services/${selectedService}`}
+                className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-md bg-primary px-5 py-3 text-sm font-semibold text-text-primary transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              >
+                <span>{t('services.viewDetails')}</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </>}
+          </section>
         </div>
       </section>
 
       <div className="h-1 bg-gradient-to-r from-transparent via-accent/20 to-transparent" />
 
-      <section id="products" className="relative py-32 bg-surface text-primary overflow-hidden">
+      <section id="products" className="relative py-20 md:py-24 bg-surface text-primary overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-1/3 right-0 w-96 h-96 bg-primary/3 rounded-full blur-3xl" />
         </div>
@@ -355,7 +326,7 @@ const Home = () => {
 
                 <div className="relative z-10">
                   <div className="mb-7 flex items-start justify-between gap-5">
-                    <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-primary text-text-primary shadow-lg shadow-primary/10 transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105">
+                    <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-accent text-primary shadow-sm transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105">
                       <Sparkles className="h-7 w-7" aria-hidden="true" />
                     </div>
                     <span className="rounded-full border border-primary/10 bg-surface px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary/55">
@@ -384,7 +355,7 @@ const Home = () => {
                     ))}
                   </div>
 
-                  <div className="mt-8 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold uppercase tracking-wider text-text-primary transition-all duration-300 group-hover:gap-4 group-hover:shadow-xl group-hover:shadow-primary/15">
+                  <div className="mt-8 inline-flex items-center gap-2 rounded-md bg-accent px-5 py-3 text-sm font-semibold uppercase tracking-wider text-primary transition-all duration-300 group-hover:gap-4 group-hover:bg-primary group-hover:text-white">
                     <span>{t('products.homepageCta')}</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </div>
@@ -402,7 +373,7 @@ const Home = () => {
 
                 <div className="relative z-10">
                   <div className="mb-7 flex items-start justify-between gap-5">
-                    <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-primary text-text-primary shadow-lg shadow-primary/10 transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105">
+                    <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-accent text-primary shadow-sm transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105">
                       <LineChart className="h-7 w-7" aria-hidden="true" />
                     </div>
                     <span className="rounded-full border border-primary/10 bg-surface px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary/55">
@@ -431,7 +402,7 @@ const Home = () => {
                     ))}
                   </div>
 
-                  <div className="mt-8 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold uppercase tracking-wider text-text-primary transition-all duration-300 group-hover:gap-4 group-hover:shadow-xl group-hover:shadow-primary/15">
+                  <div className="mt-8 inline-flex items-center gap-2 rounded-md bg-accent px-5 py-3 text-sm font-semibold uppercase tracking-wider text-primary transition-all duration-300 group-hover:gap-4 group-hover:bg-primary group-hover:text-white">
                     <span>{t('products.homepageCta')}</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </div>
@@ -444,7 +415,7 @@ const Home = () => {
 
       <div className="h-1 bg-gradient-to-r from-transparent via-accent/20 to-transparent" />
 
-      <section id="about" className="relative py-32 bg-surface text-primary overflow-hidden">
+      <section id="about" className="relative py-20 md:py-24 bg-surface text-primary overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute -top-24 -left-24 w-80 h-80 bg-primary/5 rounded-full blur-3xl" />
           <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
@@ -455,7 +426,7 @@ const Home = () => {
             <div className="grid grid-cols-1 lg:grid-cols-[1.03fr_0.97fr] gap-12 lg:gap-16 items-center">
               <div>
                 <div className="inline-flex items-center space-x-3 mb-6">
-                  <Sparkles className="w-5 h-5 text-primary/60" />
+                  <Sparkles className="w-5 h-5 text-accent" />
                   <div className="h-px w-16 bg-gradient-to-r from-primary/30 to-transparent" />
                 </div>
 
@@ -467,27 +438,14 @@ const Home = () => {
                   {t('about.description')}
                 </p>
 
-                <div className="mt-10 grid grid-cols-3 gap-3 max-w-2xl">
-                  {(t('about.stats') || []).map((stat) => (
-                    <div key={stat.label} className="rounded-2xl border border-primary/10 bg-white/80 p-4 shadow-sm">
-                      <div className="font-serif text-2xl md:text-3xl font-bold text-primary">
-                        {stat.value}
-                      </div>
-                      <div className="mt-1 text-xs md:text-sm text-primary/55">
-                        {stat.label}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
                 <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {(t('about.strengths') || []).map((item) => (
                     <div
                       key={item.title}
-                      className="group rounded-2xl border border-primary/10 bg-white p-5 shadow-lg shadow-primary/5 transition-all duration-300 hover:-translate-y-1 hover:border-primary/20 hover:shadow-2xl"
+                      className="group rounded-lg border border-primary/10 bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/60 hover:shadow-md"
                     >
-                      <div className="mb-4 inline-flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 ring-1 ring-primary/15">
-                        <Check className="h-4 w-4 text-primary" />
+                      <div className="mb-4 inline-flex h-9 w-9 items-center justify-center rounded-md bg-pale-blue">
+                        <Check className="h-4 w-4 text-accent" />
                       </div>
                       <h3 className="font-serif text-xl font-bold text-primary">
                         {item.title}
@@ -530,7 +488,7 @@ const Home = () => {
 
       <div className="h-1 bg-gradient-to-r from-transparent via-accent/20 to-transparent" />
 
-      <section id="contact" className="relative py-32 bg-background overflow-hidden">
+      <section id="contact" className="relative py-20 md:py-24 bg-background overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-0 left-1/4 w-96 h-96 bg-accent/3 rounded-full blur-3xl" />
           <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-accent/3 rounded-full blur-3xl" />
@@ -597,13 +555,13 @@ const Home = () => {
                     href={whatsappUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="group flex items-center gap-4 rounded-xl border border-emerald-400/20 bg-emerald-400/10 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-300/40 hover:bg-emerald-400/15 focus:outline-none focus:ring-2 focus:ring-emerald-300/50"
+                    className="group flex items-center gap-4 rounded-xl border border-accent/25 bg-accent/10 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/50 hover:bg-accent/15 focus:outline-none focus:ring-2 focus:ring-accent/50"
                   >
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-emerald-400 text-primary transition-transform duration-300 group-hover:scale-105">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent text-primary transition-transform duration-300 group-hover:scale-105">
                       <MessageCircle className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <span>
-                      <span className="block text-sm text-emerald-100/80">{t('contact.info.whatsapp')}</span>
+                      <span className="block text-sm text-accent">{t('contact.info.whatsapp')}</span>
                       <span className="block font-medium text-text-primary">{t('contact.whatsappCta')}</span>
                     </span>
                   </a>
@@ -724,7 +682,7 @@ const Home = () => {
                   <div
                     className={`mt-6 flex items-start gap-3 rounded-xl border p-4 text-sm ${
                       status.type === 'success'
-                        ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+                        ? 'border-accent/30 bg-pale-blue text-primary'
                         : 'border-red-200 bg-red-50 text-red-700'
                     }`}
                     role="status"
@@ -743,7 +701,7 @@ const Home = () => {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="group relative inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-7 py-4 text-sm font-semibold uppercase tracking-wider text-text-primary shadow-xl shadow-primary/15 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-2xl focus:outline-none focus:ring-4 focus:ring-primary/20 disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0"
+                    className="group relative inline-flex items-center justify-center gap-2 rounded-md bg-accent px-7 py-4 text-sm font-semibold uppercase tracking-wider text-primary shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-white focus:outline-none focus:ring-4 focus:ring-accent/25 disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0"
                   >
                     <Send className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
                     <span>{isSubmitting ? t('contact.form.sending') : t('contact.form.submit')}</span>
@@ -753,7 +711,7 @@ const Home = () => {
                     href={whatsappUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-50 px-7 py-4 text-sm font-semibold uppercase tracking-wider text-emerald-700 transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-500/50 hover:bg-emerald-100 focus:outline-none focus:ring-4 focus:ring-emerald-500/20"
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-primary/20 bg-white px-7 py-4 text-sm font-semibold uppercase tracking-wider text-primary transition-all duration-300 hover:-translate-y-0.5 hover:border-accent hover:bg-pale-blue focus:outline-none focus:ring-4 focus:ring-accent/25"
                   >
                     <MessageCircle className="h-4 w-4" aria-hidden="true" />
                     <span>{t('contact.whatsappCta')}</span>

@@ -43,8 +43,6 @@ const Navbar = () => {
 
   const navItems = [
     { key: 'solutions', id: 'solutions', path: '/services' },
-    { key: 'creative', id: 'creative', path: '/creative' },
-    { key: 'infrastructure', id: 'infrastructure', path: '/infrastructure' },
     { key: 'products', id: 'products', path: '/products' },
     { key: 'about', id: 'about', path: '/about' },
     { key: 'contact', id: 'contact', path: '/contact' },
@@ -98,7 +96,7 @@ const Navbar = () => {
                   useLightHeader
                     ? 'text-primary/60 hover:text-primary'
                     : 'text-text-secondary hover:text-text-primary'
-                }`}
+                } rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current`}
               >
                 {t(`nav.${item.key}`)}
               </Link>
@@ -110,7 +108,8 @@ const Navbar = () => {
                 useLightHeader
                   ? 'text-primary border border-primary/20 hover:border-primary/50'
                   : 'text-text-primary border border-accent/30 hover:border-accent/60'
-              }`}
+              } focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current`}
+              aria-label={language === 'de' ? t('nav.switchToEnglish') : t('nav.switchToGerman')}
             >
               {language === 'de' ? 'EN' : 'DE'}
             </button>
@@ -119,7 +118,10 @@ const Navbar = () => {
           {/* Mobile Toggle */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className={`lg:hidden ${useLightHeader ? 'text-primary' : 'text-text-primary'}`}
+            className={`lg:hidden rounded p-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current ${useLightHeader ? 'text-primary' : 'text-text-primary'}`}
+            aria-label={mobileMenuOpen ? t('nav.closeMenu') : t('nav.openMenu')}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-menu"
           >
             {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -129,6 +131,7 @@ const Navbar = () => {
       {/* Mobile Menu */}
       {mobileMenuOpen && (
         <div
+          id="mobile-menu"
           className={`lg:hidden border-t ${
             useLightHeader
               ? 'bg-surface border-primary/10'
@@ -148,7 +151,7 @@ const Navbar = () => {
                   useLightHeader
                     ? 'text-primary/60 hover:text-primary'
                     : 'text-text-secondary hover:text-text-primary'
-                }`}
+                } rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current`}
               >
                 {t(`nav.${item.key}`)}
               </Link>
@@ -163,7 +166,8 @@ const Navbar = () => {
                 useLightHeader
                   ? 'text-primary border border-primary/20'
                   : 'text-text-primary border border-accent/30'
-              }`}
+              } focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current`}
+              aria-label={language === 'de' ? t('nav.switchToEnglish') : t('nav.switchToGerman')}
             >
               {language === 'de' ? 'EN' : 'DE'}
             </button>

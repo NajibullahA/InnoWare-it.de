@@ -9,32 +9,33 @@ export default {
       colors: {
         // ============================================================
         // THEME COLORS (edit these to re-theme the whole website)
-        // Dark-hero-first theme: background + default text are dark-mode.
+        // InnoWare brand palette.
         // ============================================================
-        primary: '#000c38',
-        secondary: '#000c38',
-        accent: '#ffffff',
-        background: '#000c38',
-        surface: '#ffffff',
+        primary: '#101D35',
+        secondary: '#2457A7',
+        accent: '#0c5ed3',
+        background: '#101D35',
+        surface: '#FFFFFF',
+        'pale-blue': '#EAF2FA',
         'text-primary': '#ffffff',
-        'text-secondary': '#d1d5db',
-        black: '#000c38',
+        'text-secondary': '#EAF2FA',
+        black: '#101D35',
         // ============================================================
 
         charcoal: {
-          900: '#000c38',
-          800: '#000c38',
-          700: '#000c38',
-          600: '#000c38',
+          900: '#101D35',
+          800: '#101D35',
+          700: '#101D35',
+          600: '#101D35',
         },
         gallery: {
-          50: '#ffffff',
-          100: '#fbfdff',
-          200: '#f3f7ff',
+          50: '#FFFFFF',
+          100: '#EAF2FA',
+          200: '#EAF2FA',
         },
       },
       fontFamily: {
-        serif: ['Playfair Display', 'Georgia', 'serif'],
+        serif: ['Inter', 'system-ui', 'sans-serif'],
         sans: ['Inter', 'system-ui', 'sans-serif'],
       },
     },

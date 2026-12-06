@@ -1,22 +1,24 @@
 export const translations = {
   de: {
     nav: {
-      solutions: 'Lösungen',
-      creative: 'Kreativstudio',
-      infrastructure: 'Infrastruktur',
+      solutions: 'Leistungen',
       products: 'Produkte',
       about: 'Über uns',
       contact: 'Kontakt',
+      openMenu: 'Menü öffnen',
+      closeMenu: 'Menü schließen',
+      switchToEnglish: 'Zur englischen Version wechseln',
+      switchToGerman: 'Zur deutschen Version wechseln',
     },
 
     hero: {
-      headline: 'Digitale Lösungen, die Wachstum sichtbar machen',
-      subheadline: 'Webentwicklung, KI-Automatisierung und IT-Services für Unternehmen, die schneller, klarer und moderner arbeiten wollen',
-      cta: 'Projekt starten',
+      headline: 'IT, die Ihren Arbeitsalltag einfacher macht',
+      subheadline: 'Individuelle Software, zuverlässiger IT-Support und passende digitale Lösungen für Unternehmen und Selbstständige.',
+      cta: 'Projekt besprechen',
     },
 
     seo: {
-      defaultTitle: 'InnoWare IT Services | Webentwicklung, KI-Automatisierung & digitale Lösungen',
+      defaultTitle: 'InnoWare IT Services | Webentwicklung, IT-Support & Software',
       defaultDescription:
         'InnoWare IT Services entwickelt moderne Websites, individuelle Software, KI-Automatisierung und zuverlässige IT-Services für Unternehmen in Deutschland.',
       defaultKeywords: ['InnoWare IT Services', 'Webentwicklung', 'digitale Lösungen', 'IT Services', 'KI Automatisierung', 'Softwareentwicklung'],
@@ -34,24 +36,14 @@ export const translations = {
       },
       pages: {
         '/': {
-          title: 'InnoWare IT Services | Webentwicklung, KI-Automatisierung & IT-Services',
-          description: 'Premium digitale Lösungen für Unternehmen: moderne Webentwicklung, individuelle Software, KI-Automatisierung, Design, Marketing und zuverlässiger IT-Support.',
-          keywords: ['Webentwicklung Hagen', 'IT Services Deutschland', 'digitale Lösungen', 'KI Automatisierung', 'Softwareentwicklung'],
+          title: 'InnoWare IT Services | Webentwicklung, IT-Support & Software',
+          description: 'InnoWare entwickelt Websites und Online-Software, unterstützt Unternehmen bei IT-Fragen und setzt passende KI-Lösungen um.',
+          keywords: ['Webentwicklung', 'IT-Support', 'Online-Software', 'KI-Lösungen', 'IT-Beratung'],
         },
         '/services': {
-          title: 'Digitale Services | Webentwicklung, SaaS, KI & IT-Beratung',
-          description: 'Entdecken Sie digitale Services von InnoWare: skalierbare Webentwicklung, SaaS-Plattformen, KI-Automatisierung und strategische IT-Beratung.',
-          keywords: ['digitale Services', 'Webentwicklung', 'SaaS Entwicklung', 'IT-Beratung', 'KI Automatisierung'],
-        },
-        '/creative': {
-          title: 'Kreativstudio | Design, Branding & digitales Marketing',
-          description: 'Modernes Design, starke Markenauftritte und datengetriebenes Marketing für mehr Sichtbarkeit, Vertrauen und Conversion.',
-          keywords: ['Webdesign', 'Brand Design', 'digitales Marketing', 'Social Media Marketing', 'Conversion Optimierung'],
-        },
-        '/infrastructure': {
-          title: 'IT-Infrastruktur & Support | Sicherheit, Hardware & Betrieb',
-          description: 'Zuverlässiger IT-Support, moderne Hardware, sichere Infrastruktur und responsive Betreuung für stabile Geschäftsprozesse.',
-          keywords: ['IT Support', 'IT Infrastruktur', 'Hardware Beschaffung', 'IT Sicherheit', 'System Monitoring'],
+          title: 'IT-Leistungen | Software, IT-Support, KI & Beratung',
+          description: 'Entdecken Sie fünf IT-Leistungen von InnoWare: Online-Software, IT-Support und Hardware, Webentwicklung, KI-Lösungen und IT-Beratung.',
+          keywords: ['IT-Leistungen', 'Softwareentwicklung', 'IT-Support', 'Webentwicklung', 'KI-Beratung'],
         },
         '/products': {
           title: 'Digitale Produkte | SaaS Tools von InnoWare',
@@ -59,8 +51,8 @@ export const translations = {
           keywords: ['SaaS Produkte', 'digitale Produkte', 'Produktkonfigurator', 'Zeiterfassung Software'],
         },
         '/about': {
-          title: 'Über InnoWare | Premium IT Services & digitale Produktentwicklung',
-          description: 'InnoWare verbindet Strategie, Design und Entwicklung zu hochwertigen digitalen Lösungen für Unternehmen mit Wachstumsanspruch.',
+          title: 'Über InnoWare IT Services | Software & IT-Support',
+          description: 'Erfahren Sie mehr über InnoWare IT Services und die Unterstützung bei Software, IT-Support und digitalen Vorhaben.',
           keywords: ['InnoWare', 'IT Agentur', 'digitale Produktentwicklung', 'Software Agentur'],
         },
         '/contact': {
@@ -83,359 +75,260 @@ export const translations = {
 
     services: {
       title: 'Unsere Leistungen',
-      subtitle: 'Exzellenz in jedem Detail',
-      viewDetails: 'Details ansehen',
-      cardBadge: 'Service',
-      cardBadgeFeatured: 'Fokus',
+      subtitle: 'Praktische IT- und Digitallösungen für Ihren Geschäftsalltag.',
+      viewDetails: 'Mehr erfahren',
+      previewProblems: 'Was wir lösen',
+      previewExamples: 'Mögliche Leistungen',
 
       saas: {
-        name: 'SaaS Development',
-        summary: 'Skalierbare Cloud-Lösungen und Subscription-Modelle für nachhaltiges Wachstum',
-        cardHighlights: ['Cloud-native', 'Subscription UX', 'Skalierbar'],
-        seoKeywords: ['SaaS Entwicklung', 'skalierbare Systeme', 'Cloud Software', 'Subscription Plattform', 'Software as a Service'],
-        hero: 'Software as a Service Excellence',
-        description:
-          'Wir entwickeln hochmoderne SaaS-Plattformen, die Skalierbarkeit, Sicherheit und außergewöhnliche User Experience vereinen.',
+        name: 'Individuelle Online-Software',
+        summary: 'Webbasierte Software, die zu Ihren Abläufen passt und online ohne klassische Installation genutzt wird.',
+        seoTitle: 'SaaS-Entwicklung & Online-Software | InnoWare IT Services',
+        seoDescription: 'InnoWare entwickelt individuelle SaaS-Lösungen und webbasierte Software, die Unternehmen online nutzen und an ihre Abläufe anpassen können.',
+        seoKeywords: ['SaaS Entwicklung', 'individuelle Online-Software', 'webbasierte Software', 'Softwareentwicklung für Unternehmen'],
+        hero: 'Individuelle Online-Software für Ihr Unternehmen',
+        description: 'Wir entwickeln webbasierte Anwendungen, die über den Browser erreichbar sind. Ihre Mitarbeitenden oder Kunden können die Software online nutzen, ohne ein klassisches Desktop-Programm installieren zu müssen.',
+        detail: {
+          introTitle: 'Software, die zu Ihren Abläufen passt',
+          intro: 'Wir konzipieren und entwickeln Online-Software für konkrete Geschäftsanforderungen. Dazu gehören Zugänge für unterschiedliche Nutzer, passende Funktionen und eine Grundlage, die bei Bedarf erweitert werden kann.',
+          problems: 'Manuelle Arbeit, getrennte Werkzeuge oder Standardsoftware, die nicht zu Ihren Abläufen passt, kosten Zeit und erschweren den Überblick.',
+          examples: 'Kunden- und Buchungsportale, interne Arbeitswerkzeuge sowie webbasierte Plattformen mit Benutzerkonten und optionalen Abonnements.',
+        },
         features: [
-          'Multi-Tenant-Architektur',
-          'Cloud-native Infrastruktur',
-          'Automatisierte Skalierung',
-          'Subscription Management',
-          'API-first Development',
-          'Echtzeit-Analytics',
+          'Benutzerkonten und Zugriffsrechte',
+          'Online-Nutzung über den Browser',
+          'Funktionen passend zu Ihren Abläufen',
+          'Optionale Abonnements und Bezahlmodelle',
+          'Anbindung an geeignete bestehende Systeme',
+          'Übersichten und Auswertungen',
         ],
         process: 'Unser Entwicklungsprozess',
         processIntro:
-          'Eine SaaS-Plattform muss mehr können als nur funktionieren. Wir entwickeln skalierbare Systeme, die saubere Architektur, Performance und moderne digitale Lösungen zu einem Produkt verbinden, das mit Ihrem Geschäftsmodell wächst.',
+          'Wir planen die Anwendung anhand Ihrer Ziele und setzen sie in nachvollziehbaren Schritten um. So entsteht Online-Software, die zu Ihrem Geschäftsmodell und den Aufgaben Ihrer Nutzer passt.',
         processSteps: [
           {
-            title: 'Produktlogik verstehen',
-            description: 'Wir analysieren Nutzer, Rollen, Workflows und Subscription-Modelle. Daraus entsteht ein klares Fundament für ein SaaS-Produkt mit echtem Business-Fit.',
+            title: 'Bedarf und Nutzer klären',
+            description: 'Wir besprechen, wer die Software nutzen soll und welche Aufgaben sie unterstützen muss.',
           },
           {
-            title: 'Skalierbare Architektur',
-            description: 'Wir planen Mandantenfähigkeit, APIs, Datenstrukturen und Cloud-Infrastruktur auf Wachstum. So bleibt Ihre Plattform stabil, auch wenn Nutzerzahlen und Anforderungen steigen.',
+            title: 'Funktionen und Zugänge planen',
+            description: 'Wir legen fest, welche Bereiche und Nutzerzugänge gebraucht werden und wie die Anwendung online erreichbar ist.',
           },
           {
-            title: 'Agile Umsetzung',
-            description: 'Wir entwickeln in fokussierten Etappen und liefern früh nutzbare Produktstände. Feedback fließt schnell ein, ohne die technische Richtung zu verwässern.',
+            title: 'Schrittweise entwickeln',
+            description: 'Wir setzen die vereinbarten Funktionen in überschaubaren Etappen um und beziehen Ihr Feedback ein.',
           },
           {
-            title: 'Performance & Sicherheit',
-            description: 'Geschwindigkeit, Zugriffsschutz und zuverlässige Datenverarbeitung werden von Beginn an mitgedacht. Das Ergebnis ist eine SaaS-Lösung, die Vertrauen schafft.',
+            title: 'Prüfen und absichern',
+            description: 'Wir testen die Anwendung auf verschiedenen Geräten, prüfen Zugriffsrechte und achten auf den sorgfältigen Umgang mit Daten.',
           },
           {
-            title: 'Launch & Wachstum',
-            description: 'Nach dem Go-live begleiten wir Optimierung, neue Features und Skalierung. Ihre Plattform bleibt ein aktiver Motor für nachhaltiges Business Growth.',
+            title: 'Veröffentlichen und weiterentwickeln',
+            description: 'Wir stellen die Software online bereit und besprechen gewünschte Anpassungen und neue Funktionen.',
           },
         ],
       },
 
       webdev: {
-        name: 'Web & Software Development',
-        summary: 'Maßgeschneiderte Enterprise-Anwendungen und High-Performance Web-Plattformen',
-        cardHighlights: ['Custom Code', 'Performance', 'Modern Web'],
-        seoKeywords: ['Webentwicklung', 'Softwareentwicklung', 'moderne Webanwendungen', 'Custom Development', 'React Entwicklung'],
-        hero: 'Custom Web & Software Solutions',
-        description:
-          'Von komplexen Enterprise-Anwendungen bis zu eleganten Web-Plattformen – wir realisieren digitale Visionen mit höchstem Qualitätsanspruch.',
+        name: 'Websites & individuelle Software',
+        summary: 'Moderne Websites und maßgeschneiderte Webanwendungen für Ihre Kunden und internen Abläufe.',
+        seoTitle: 'Webentwicklung & individuelle Software | InnoWare IT Services',
+        seoDescription: 'InnoWare erstellt professionelle Websites und individuelle Webanwendungen für Unternehmen, abgestimmt auf Zielgruppe und Arbeitsabläufe.',
+        seoKeywords: ['Webentwicklung für Unternehmen', 'individuelle Software', 'Webanwendungen', 'Website erstellen lassen'],
+        hero: 'Websites und Software nach Maß',
+        description: 'Wir erstellen Websites und webbasierte Anwendungen, die Informationen verständlich vermitteln und konkrete Aufgaben erleichtern. Umfang und Funktionen richten sich nach Ihren Zielen und den Menschen, die die Lösung nutzen.',
+        detail: {
+          introTitle: 'Ein klarer digitaler Auftritt und passende Werkzeuge',
+          intro: 'Von der Unternehmenswebsite bis zur individuellen Webanwendung planen und entwickeln wir digitale Lösungen, die sich an Ihren Anforderungen orientieren.',
+          problems: 'Veraltete Websites, umständliche Abläufe oder fehlende digitale Werkzeuge machen es Kunden und Teams unnötig schwer.',
+          examples: 'Unternehmenswebsites, individuelle Webanwendungen, Kundenportale und digitale Werkzeuge für wiederkehrende Aufgaben.',
+        },
         features: [
-          'Full-Stack Development',
-          'Progressive Web Apps',
-          'Microservices-Architektur',
-          'Performance-Optimierung',
-          'Security-First Approach',
-          'CI/CD Integration',
+          'Unternehmenswebsites',
+          'Webanwendungen für konkrete Aufgaben',
+          'Kunden- und Serviceportale',
+          'Optimierung für Mobilgeräte',
+          'Sichere Formulare und Nutzerbereiche',
+          'Weiterentwicklung und technische Pflege',
         ],
         process: 'Unser Entwicklungsprozess',
         processIntro:
-          'Custom Development beginnt mit Klarheit: Was soll die Anwendung leisten, für wen und mit welchem geschäftlichen Effekt? Wir bauen moderne Webanwendungen, die Nutzer begeistern, Prozesse vereinfachen und technische Substanz mit hochwertigem Design verbinden.',
+          'Zu Beginn klären wir, welche Aufgaben die Website oder Anwendung erfüllen soll. Danach planen, entwickeln und prüfen wir die Lösung gemeinsam mit Ihnen.',
         processSteps: [
           {
             title: 'Anforderungen schärfen',
             description: 'Wir übersetzen Ziele, Abläufe und Nutzerbedürfnisse in eine klare Produktstruktur. So entsteht Software, die nicht nur gut aussieht, sondern echte Arbeit erleichtert.',
           },
           {
-            title: 'Technisches Konzept',
-            description: 'Wir definieren Stack, Schnittstellen, Datenflüsse und Systemlogik. Die Architektur bleibt robust, wartbar und bereit für spätere Erweiterungen.',
+            title: 'Aufbau und Funktionen festlegen',
+            description: 'Wir planen die benötigten Seiten, Funktionen und Verbindungen zu bestehenden Werkzeugen.',
           },
           {
-            title: 'Iterative Entwicklung',
-            description: 'Wir setzen die Anwendung Schritt für Schritt um und machen Fortschritt früh sichtbar. Das reduziert Risiko und bringt Entscheidungen schneller auf den Punkt.',
+            title: 'Schrittweise umsetzen',
+            description: 'Wir entwickeln die vereinbarten Funktionen in Etappen und zeigen Ihnen regelmäßig den aktuellen Stand.',
           },
           {
-            title: 'UX & Performance Feinschliff',
-            description: 'Interaktionen, Ladezeiten und responsive Details werden gezielt optimiert. Ihre moderne Webanwendung fühlt sich schnell, klar und premium an.',
+            title: 'Bedienung und Darstellung prüfen',
+            description: 'Wir prüfen die Anwendung auf Computer und Smartphone und verbessern Verständlichkeit, Bedienung und Ladezeiten.',
           },
           {
-            title: 'Deployment & Weiterentwicklung',
-            description: 'Wir bringen die Lösung sauber live und begleiten nächste Ausbaustufen. Aus einem Projekt wird ein belastbares digitales System für Wachstum.',
+            title: 'Veröffentlichen und pflegen',
+            description: 'Wir stellen die Website oder Anwendung bereit und besprechen, welche Anpassungen als Nächstes sinnvoll sind.',
           },
         ],
       },
 
       ai: {
-        name: 'AI & Chatbots',
-        summary: 'KI-basierte Anwendungen und intelligente Automatisierungslösungen',
-        cardHighlights: ['Automation', 'Chatbots', 'Smart Workflows'],
-        seoKeywords: ['KI Automatisierung', 'AI Chatbots', 'intelligente Automatisierung', 'Machine Learning', 'digitale Workflows'],
-        hero: 'Künstliche Intelligenz & Automatisierung',
-        description:
-          'Nutzen Sie die Kraft von KI und maschinellem Lernen für intelligente Automatisierung und datengetriebene Entscheidungen.',
+        name: 'KI-Lösungen & Chatbots',
+        summary: 'Sinnvoll eingesetzte KI kann häufige Anfragen beantworten und wiederkehrende Aufgaben unterstützen.',
+        seoTitle: 'KI-Lösungen & Chatbots für Unternehmen | InnoWare IT Services',
+        seoDescription: 'InnoWare entwickelt KI-gestützte Chatbots und Automatisierungen, die in passende Geschäftsabläufe eingebunden werden.',
+        seoKeywords: ['KI-Lösungen für Unternehmen', 'Chatbot Entwicklung', 'KI-Automatisierung', 'digitale Prozessautomatisierung'],
+        hero: 'KI-Lösungen und Chatbots für Unternehmen',
+        description: 'Wir prüfen gemeinsam, wo künstliche Intelligenz in Ihrem Arbeitsalltag hilfreich sein kann. Dazu können Chatbots und die Unterstützung wiederkehrender Aufgaben gehören.',
+        detail: {
+          introTitle: 'Wiederkehrende Aufgaben gezielt unterstützen',
+          intro: 'Wir entwickeln KI-gestützte Funktionen und Chatbots passend zu einem klar abgegrenzten Anwendungsfall und stimmen ihre Einbindung auf Ihre bestehenden Abläufe ab.',
+          problems: 'Häufige Standardanfragen und wiederkehrende manuelle Schritte binden Zeit, die an anderer Stelle fehlt.',
+          examples: 'Chatbots für häufige Fragen, Unterstützung bei der Suche nach Informationen und Automatisierung klar definierter Arbeitsschritte.',
+        },
         features: [
-          'Custom ChatBot-Entwicklung',
-          'Natural Language Processing',
-          'Machine Learning Modelle',
-          'Intelligente Automatisierung',
-          'Predictive Analytics',
-          'Integration bestehender Systeme',
+          'Chatbots für häufige Fragen',
+          'KI-gestützte Suche nach Informationen',
+          'Unterstützung wiederkehrender Aufgaben',
+          'Automatisierung klarer Arbeitsschritte',
+          'Einbindung in bestehende Abläufe',
+          'Prüfung und Verbesserung der Ergebnisse',
         ],
         process: 'Unser Entwicklungsprozess',
         processIntro:
-          'KI-Projekte entfalten ihren Wert erst, wenn sie sinnvoll in echte Prozesse eingebettet sind. Wir entwickeln intelligente digitale Lösungen, die Automatisierung, Daten und Nutzererlebnis so verbinden, dass aus Technologie messbarer Mehrwert entsteht.',
+          'Wir beginnen mit einer konkreten Aufgabe und prüfen, ob KI dabei tatsächlich helfen kann. Anschließend testen wir eine passende Lösung und stimmen ihre Einbindung mit Ihnen ab.',
         processSteps: [
           {
-            title: 'Use Case Klarheit',
-            description: 'Wir identifizieren, wo KI wirklich entlastet, beschleunigt oder bessere Entscheidungen ermöglicht. Der Fokus liegt auf Wirkung statt auf Technologie um der Technologie willen.',
+            title: 'Aufgabe auswählen',
+            description: 'Wir klären, welche wiederkehrende Aufgabe oder häufige Frage unterstützt werden soll und woran ein hilfreiches Ergebnis erkennbar ist.',
           },
           {
-            title: 'Daten & Systemanalyse',
-            description: 'Wir prüfen Datenquellen, bestehende Tools und Integrationspunkte. Dadurch entsteht eine realistische Grundlage für stabile, nutzbare KI-Anwendungen.',
+            title: 'Vorhandene Informationen prüfen',
+            description: 'Wir prüfen, welche Informationen und Programme bereits vorhanden sind und was für die geplante Lösung benötigt wird.',
           },
           {
-            title: 'Prototyping',
-            description: 'Wir entwickeln schnell testbare Chatbots, Automationen oder KI-Workflows. So wird früh sichtbar, was funktioniert und wo der größte Hebel liegt.',
+            title: 'Erste Version testen',
+            description: 'Wir erstellen eine einfache Version des Chatbots oder Ablaufs, damit Sie früh prüfen können, ob die Lösung hilfreich ist.',
           },
           {
-            title: 'Integration',
-            description: 'Wir verbinden KI-Funktionen mit Ihren bestehenden Systemen und Prozessen. Das Ergebnis ist ein Workflow, der sich natürlich in den Arbeitsalltag einfügt.',
+            title: 'In den Arbeitsalltag einbinden',
+            description: 'Wenn der Test überzeugt, stimmen wir ab, wie die Funktion in Ihre vorhandenen Programme und Abläufe eingebunden werden kann.',
           },
           {
-            title: 'Optimierung & Kontrolle',
-            description: 'Wir verbessern Antworten, Automationslogik und Sicherheitsmechanismen kontinuierlich. Ihre KI-Lösung bleibt zuverlässig, nachvollziehbar und geschäftsrelevant.',
+            title: 'Ergebnisse prüfen und verbessern',
+            description: 'Wir prüfen die Ergebnisse gemeinsam und passen Antworten oder Abläufe bei Bedarf an.',
           },
         ],
       },
 
       consulting: {
         name: 'IT-Beratung',
-        summary: 'Strategische Beratung für digitale Transformation und IT-Modernisierung',
-        cardHighlights: ['Strategie', 'Roadmaps', 'Transformation'],
-        seoKeywords: ['IT-Beratung', 'digitale Transformation', 'IT Strategie', 'Technology Assessment', 'Prozessoptimierung'],
-        hero: 'Strategische IT-Beratung',
-        description:
-          'Wir begleiten Ihr Unternehmen auf dem Weg der digitalen Transformation mit fundierter Expertise und praxisnahen Strategien.',
+        summary: 'Verständliche Orientierung zu IT, Software und den nächsten sinnvollen Schritten.',
+        seoTitle: 'IT-Beratung für Unternehmen | InnoWare IT Services',
+        seoDescription: 'InnoWare berät Unternehmen zu IT-Strategie, geeigneter Software und digitalen Abläufen und hilft, Maßnahmen sinnvoll zu priorisieren.',
+        seoKeywords: ['IT-Beratung für Unternehmen', 'IT-Strategie', 'Digitalisierung Beratung', 'IT-Prozessoptimierung'],
+        hero: 'IT-Beratung mit klarem nächsten Schritt',
+        description: 'Wir helfen Ihnen, Ihre IT-Situation einzuordnen, Optionen verständlich abzuwägen und Maßnahmen passend zu Ihren Zielen zu planen.',
+        detail: {
+          introTitle: 'Technische Entscheidungen verständlich treffen',
+          intro: 'Gemeinsam betrachten wir Ihre Ziele, vorhandenen Werkzeuge und Arbeitsabläufe. Daraus leiten wir konkrete, nachvollziehbare nächste Schritte ab.',
+          problems: 'Unklare Prioritäten, gewachsene Systeme und viele technische Optionen erschweren Entscheidungen und kosten Zeit.',
+          examples: 'Bestandsaufnahme, Beratung bei Software- und Systemauswahl, Priorisierung von Digitalisierungsvorhaben und Begleitung bei der Umsetzung.',
+        },
         features: [
-          'Digitale Transformation',
-          'IT-Strategie & Roadmap',
-          'Architektur-Beratung',
-          'Technology Assessment',
-          'Change Management',
-          'Prozessoptimierung',
+          'Überblick über Ihre aktuelle IT',
+          'Planung sinnvoller nächster Schritte',
+          'Beratung zur Softwareauswahl',
+          'Bewertung bestehender Systeme',
+          'Begleitung bei Veränderungen',
+          'Vereinfachung digitaler Abläufe',
         ],
         process: 'Unser Beratungsprozess',
         processIntro:
-          'Gute IT-Beratung macht aus Komplexität klare Entscheidungen. Wir analysieren Systeme, Prozesse und Potenziale und entwickeln daraus eine realistische Transformationsstrategie mit messbarem Geschäftswert.',
+          'Wir verschaffen uns einen Überblick über Ihre IT und Ihre Ziele. Daraus entwickeln wir verständliche Empfehlungen, die sich nach Bedarf und Priorität ordnen lassen.',
         processSteps: [
           {
-            title: 'Business & Tech Analyse',
-            description: 'Wir prüfen Tools, Workflows, Infrastruktur und digitale Reife. Dadurch wird sichtbar, wo Technologie bremst und wo sie Wachstum ermöglichen kann.',
+            title: 'Ausgangslage verstehen',
+            description: 'Wir besprechen Ihre Arbeitsabläufe, vorhandenen Programme und aktuellen Herausforderungen.',
           },
           {
-            title: 'Strategische Roadmap',
-            description: 'Aus den Erkenntnissen entsteht ein klar priorisierter Plan. Jede Empfehlung zahlt auf Effizienz, Skalierbarkeit oder geschäftlichen Mehrwert ein.',
+            title: 'Nächste Schritte festlegen',
+            description: 'Wir ordnen mögliche Maßnahmen nach Nutzen, Aufwand und Dringlichkeit und halten die nächsten Schritte fest.',
           },
           {
-            title: 'Architekturberatung',
-            description: 'Wir definieren passende Systeme, Integrationen und Plattformen für Ihre Ziele. Im Fokus stehen skalierbare Strukturen, die langfristig tragen.',
+            title: 'Passende Lösungen auswählen',
+            description: 'Wir vergleichen geeignete Programme und Systeme und prüfen, wie sie zu Ihren Anforderungen passen.',
           },
           {
-            title: 'Umsetzungsbegleitung',
-            description: 'Wir unterstützen Teams mit konkreter technischer Orientierung. So bleibt Strategie nicht theoretisch, sondern wird Schritt für Schritt realisiert.',
+            title: 'Bei der Umsetzung unterstützen',
+            description: 'Bei Bedarf unterstützen wir Sie dabei, die vereinbarten Maßnahmen in den Arbeitsalltag zu übernehmen.',
           },
           {
-            title: 'Wirkungscheck',
-            description: 'Wir bewerten Ergebnisse, schärfen Prioritäten und identifizieren den nächsten Hebel. Ihre digitale Transformation wird greifbar, steuerbar und skalierbar.',
-          },
-        ],
-      },
-
-      marketing: {
-        name: 'Marketing & Social Media',
-        summary: 'Datengetriebenes Wachstum und Premium-Markenpositionierung',
-        cardHighlights: ['Growth', 'Branding', 'Conversion'],
-        seoKeywords: ['digitales Marketing', 'Social Media Marketing', 'Performance Marketing', 'Brand Positioning', 'Business Growth'],
-        hero: 'Digital Marketing Excellence',
-        description:
-          'Strategische Markenkommunikation und datengetriebene Kampagnen für nachhaltigen Erfolg in der digitalen Welt.',
-        features: [
-          'Social Media Strategy',
-          'Performance Marketing',
-          'Content Marketing',
-          'Brand Positioning',
-          'Influencer Marketing',
-          'Analytics & Reporting',
-        ],
-        process: 'Unser Marketing-Prozess',
-        processIntro:
-          'Modernes Marketing ist kein Lärm, sondern ein fokussiertes Wachstumssystem. Wir verbinden klare Markenpositionierung, Conversion-Strategie und datenbasierte Entscheidungen, damit die richtigen Menschen ins Handeln kommen.',
-        processSteps: [
-          {
-            title: 'Positionierung',
-            description: 'Wir schärfen, was Ihr Angebot relevant, glaubwürdig und unterscheidbar macht. So entsteht die Grundlage für Kampagnen, die präzise statt beliebig wirken.',
-          },
-          {
-            title: 'Zielgruppenverständnis',
-            description: 'Wir definieren, wen Sie erreichen wollen und was diese Menschen wirklich bewegt. Ihre Botschaften werden klarer, menschlicher und überzeugender.',
-          },
-          {
-            title: 'Kampagnenstrategie',
-            description: 'Wir entwickeln Kanäle, Inhalte und Maßnahmen mit Fokus auf Business Growth statt reiner Reichweite. Jeder Kontaktpunkt bekommt eine klare Aufgabe.',
-          },
-          {
-            title: 'Creative Umsetzung',
-            description: 'Wir gestalten Visuals, Texte und Kampagnenassets, die Ihre Marke hochwertig positionieren. Das Ergebnis ist Marketing mit Stil, Substanz und Wirkung.',
-          },
-          {
-            title: 'Optimierung',
-            description: 'Wir messen Performance, analysieren Verhalten und verbessern Kampagnen laufend. Daten werden zum kreativen Vorteil, nicht nur zur Statistik.',
-          },
-        ],
-      },
-
-      design: {
-        name: 'Web- & Grafikdesign',
-        summary: 'Maßgeschneidertes UI/UX und visuelle Markenidentität',
-        cardHighlights: ['UX/UI', 'Brand Design', 'Premium Look'],
-        seoKeywords: ['Webdesign', 'UI UX Design', 'Grafikdesign', 'Brand Identity', 'Designsysteme'],
-        hero: 'Design & Visuelle Identität',
-        description:
-          'Wir schaffen einzigartige visuelle Erlebnisse, die Ihre Marke zum Leben erwecken und Ihre Zielgruppe begeistern.',
-        features: [
-          'UI/UX Design',
-          'Brand Identity',
-          'Visual Design Systems',
-          'Responsive Design',
-          'Design Thinking',
-          'Prototyping & Testing',
-        ],
-        process: 'Unser Design-Prozess',
-        processIntro:
-          'Premium Design ist mehr als eine schöne Oberfläche. Wir entwickeln UX/UI-Systeme und Markenauftritte, die Nutzer intuitiv führen, Vertrauen aufbauen und digitale Lösungen mühelos wirken lassen.',
-        processSteps: [
-          {
-            title: 'Experience Strategie',
-            description: 'Wir definieren, was Nutzer verstehen, fühlen und tun sollen. So wird Design zu einem strategischen Werkzeug für Klarheit und Conversion.',
-          },
-          {
-            title: 'UX Struktur',
-            description: 'Wir planen Nutzerwege, Inhaltslogik und Interaktionen. Das Ergebnis ist ein digitales Erlebnis, das sich vom ersten Klick an natürlich anfühlt.',
-          },
-          {
-            title: 'Visuelle Identität',
-            description: 'Wir übersetzen Ihre Marke in eine hochwertige Designsprache. Typografie, Farben, Abstände und Bewegung schaffen Wiedererkennung und Vertrauen.',
-          },
-          {
-            title: 'Interface Design',
-            description: 'Wir gestalten moderne Webanwendungen und Interfaces mit Präzision und Charakter. Jede Komponente wirkt klar, konsistent und professionell.',
-          },
-          {
-            title: 'Design Übergabe',
-            description: 'Wir bereiten Designsysteme und Assets sauber für die Umsetzung vor. Dadurch wird die Entwicklung schneller, klarer und näher an der gewünschten Markenwirkung.',
-          },
-        ],
-      },
-
-      storytelling: {
-        name: 'Visual Storytelling',
-        summary: 'Kinoreife Videos, Produkt- und Event-Fotografie',
-        cardHighlights: ['Video', 'Foto', 'Emotion'],
-        seoKeywords: ['Visual Storytelling', 'Videoproduktion', 'Produktfotografie', 'Eventfotografie', 'Corporate Video'],
-        hero: 'Visual Content Excellence',
-        description:
-          'Fesselnde visuelle Geschichten, die Emotionen wecken und Ihre Botschaft unvergesslich machen.',
-        features: [
-          'Produkt-Fotografie',
-          'Event-Dokumentation',
-          'Corporate Videos',
-          'Motion Graphics',
-          'Drone Cinematography',
-          'Post-Production',
-        ],
-        process: 'Unser Produktionsprozess',
-        processIntro:
-          'Starkes visuelles Storytelling macht Marken spürbar und erinnerbar. Wir entwickeln filmische Inhalte, Fotografie und Motion Assets, die Produkte, Events und Ideen in emotionale Markenmomente verwandeln.',
-        processSteps: [
-          {
-            title: 'Story Konzept',
-            description: 'Wir entwickeln Botschaft, Stimmung und visuelle Richtung vor der Produktion. So bekommt jede Szene eine klare Aufgabe und jedes Asset einen echten Zweck.',
-          },
-          {
-            title: 'Creative Planung',
-            description: 'Wir planen Shots, Locations, Timing und Produktionsdetails präzise. Dadurch entsteht ein reibungsloser Ablauf mit Raum für kreative Qualität.',
-          },
-          {
-            title: 'Cinematic Capture',
-            description: 'Wir produzieren Bilder mit Fokus auf Licht, Komposition, Bewegung und Emotion. Ihre Marke erhält Content, der hochwertig, lebendig und bewusst inszeniert wirkt.',
-          },
-          {
-            title: 'Postproduktion',
-            description: 'Wir veredeln Farbe, Ton, Rhythmus und Schnitt zu einer starken finalen Geschichte. Jede Bearbeitung ist darauf ausgerichtet, Aufmerksamkeit zu halten und Markenwirkung zu steigern.',
-          },
-          {
-            title: 'Content Delivery',
-            description: 'Wir bereiten Inhalte für Website, Social Media, Kampagnen und Präsentationen auf. Ihre Visuals sind bereit für alle relevanten digitalen Kanäle.',
+            title: 'Ergebnis gemeinsam prüfen',
+            description: 'Wir prüfen, was sich verbessert hat und welche weiteren Schritte für Ihr Unternehmen sinnvoll sind.',
           },
         ],
       },
 
       infrastructure: {
         name: 'IT-Support & Hardware',
-        summary: 'Professioneller IT-Support und moderne Hardware-Architektur',
-        cardHighlights: ['Security', 'Uptime', 'Support'],
-        seoKeywords: ['IT Support', 'IT Infrastruktur', 'Hardware', 'IT Sicherheit', 'Backup', 'System Monitoring'],
-        hero: 'Executive IT Infrastructure',
-        description:
-          'Zuverlässige IT-Infrastruktur und erstklassiger Support für reibungslose Geschäftsprozesse.',
+        summary: 'Praktische Hilfe bei IT-Problemen sowie Unterstützung bei Auswahl und Einrichtung von Hardware.',
+        seoTitle: 'IT-Support & Hardware für Unternehmen | InnoWare IT Services',
+        seoDescription: 'InnoWare unterstützt Unternehmen bei IT-Problemen, Hardware-Auswahl und Einrichtung sowie bei der Pflege ihrer IT-Umgebung.',
+        seoKeywords: ['IT-Support für Unternehmen', 'IT Hilfe', 'Hardware für Unternehmen', 'IT Einrichtung', 'IT Infrastruktur'],
+        hero: 'IT-Support und Hardware für den Arbeitsalltag',
+        description: 'Wir unterstützen Unternehmen bei alltäglichen IT-Fragen, der Auswahl passender Hardware und der Einrichtung ihrer Arbeitsumgebung. Umfang und Vorgehen stimmen wir mit Ihnen ab.',
+        detail: {
+          introTitle: 'IT, auf die Ihr Team im Alltag angewiesen ist',
+          intro: 'Wir helfen dabei, Arbeitsplätze und IT-Systeme passend zum Bedarf Ihres Unternehmens einzurichten und bei konkreten Problemen den nächsten Schritt zu finden.',
+          problems: 'IT-Störungen unterbrechen die Arbeit. Unpassende oder schlecht eingerichtete Geräte erschweren alltägliche Aufgaben.',
+          examples: 'Unterstützung bei IT-Problemen, Beratung zur Hardware-Auswahl, Einrichtung von Arbeitsplätzen sowie Hilfe bei Netzwerk und Datensicherung.',
+        },
         features: [
-          '24/7 Support',
-          'Hardware-Beschaffung',
-          'Netzwerk-Architektur',
-          'Cloud-Migration',
-          'Security & Backup',
-          'System-Monitoring',
+          'IT-Unterstützung nach Vereinbarung',
+          'Beratung zur Hardware-Auswahl',
+          'Einrichtung von Arbeitsplätzen',
+          'Unterstützung bei Netzwerken',
+          'Hilfe bei Datensicherung',
+          'Pflege und Prüfung Ihrer IT-Umgebung',
         ],
         process: 'Unser Support-Prozess',
         processIntro:
-          'Zuverlässige Infrastruktur ist der leise Motor hinter stabilem Wachstum. Wir entwickeln und betreuen sichere IT-Umgebungen, die Ausfälle reduzieren, Abläufe vereinfachen und Teams arbeitsfähig halten.',
+          'Wir prüfen gemeinsam, welche Geräte und Programme Ihr Team nutzt und wo Unterstützung gebraucht wird. Danach stimmen wir passende Maßnahmen für Einrichtung und laufende Betreuung ab.',
         processSteps: [
           {
-            title: 'Infrastruktur Analyse',
-            description: 'Wir prüfen Hardware, Netzwerk, Cloud-Setup, Sicherheit und Supportbedarf. So entsteht ein klares Bild von Risiken, Lücken und Verbesserungspotenzialen.',
+            title: 'Vorhandene IT prüfen',
+            description: 'Wir sehen uns Ihre Geräte, Netzwerke und Programme an und besprechen, wobei Ihr Team Unterstützung benötigt.',
           },
           {
-            title: 'Stabilitätsplan',
-            description: 'Wir definieren Systeme, Prozesse und Schutzmaßnahmen für einen zuverlässigen Betrieb. Ziel sind weniger Unterbrechungen und eine deutlich stärkere technische Basis.',
+            title: 'Bedarf und Vorgehen abstimmen',
+            description: 'Gemeinsam legen wir fest, welche Geräte eingerichtet oder ersetzt werden sollen und welche Unterstützung gebraucht wird.',
           },
           {
-            title: 'Sichere Umsetzung',
-            description: 'Wir konfigurieren Infrastruktur mit Blick auf Sicherheit, Zugriffe, Backups und Skalierbarkeit. Ihre IT wird sauberer, sicherer und leichter zu verwalten.',
+            title: 'Geräte und Zugänge einrichten',
+            description: 'Wir richten Arbeitsplätze und Zugänge ein und berücksichtigen dabei Datenschutz und Datensicherung.',
           },
           {
-            title: 'Schneller Support',
-            description: 'Wir unterstützen Ihr Team schnell und lösungsorientiert, wenn Hilfe gebraucht wird. Probleme werden klar bearbeitet, damit Produktivität nicht stehen bleibt.',
+            title: 'Bei Problemen helfen',
+            description: 'Wenn ein IT-Problem auftritt, unterstützen wir Sie bei der Suche nach der Ursache und einer passenden Lösung.',
           },
           {
-            title: 'Laufendes Monitoring',
-            description: 'Wir behalten Performance, Sicherheit und Systemzustand im Blick. Kleine Probleme werden früh erkannt, bevor daraus teure Ausfälle entstehen.',
+            title: 'IT regelmäßig überprüfen',
+            description: 'Bei vereinbarter Betreuung prüfen wir den Zustand Ihrer IT und besprechen erkennbare Probleme und mögliche Verbesserungen.',
           },
         ],
       },
     },
 
     serviceDetail: {
-      featuresTitle: 'Features & Leistungen',
-      processPlaceholder: 'Wir stimmen Strategie, Design und Umsetzung auf Ihr Ziel ab. Der detaillierte Prozess wird im persönlichen Gespräch passend zu Ihrem Projekt konkretisiert.',
+      featuresTitle: 'Das können wir für Sie tun',
+      processPlaceholder: 'Wir stimmen die nächsten Schritte auf Ihre Anforderungen und Ihr Projekt ab.',
     },
 
     products: {
@@ -443,13 +336,13 @@ export const translations = {
       featuresTitle: 'Funktionen & Highlights',
       priceTitle: 'Preis',
       pricePlaceholder: 'Preis auf Anfrage',
-      badge: 'Premium SaaS Produkt',
+      badge: 'Premium-Softwareprodukt',
       homepageBadge: 'Produkt',
       homepageCta: 'Produkt ansehen',
       backToHome: 'Zurück zur Startseite',
 
       cta: {
-        liveDemo: 'Live Demo',
+        liveDemo: 'Live-Demo',
         viewPricing: 'Preise ansehen',
         contactUs: 'Kontakt aufnehmen',
       },
@@ -474,18 +367,18 @@ export const translations = {
         title: 'Mehr als nur ein Tool',
         overviewTitle: 'Produktübersicht',
         benefitsTitle: 'Vorteile',
-        useCasesTitle: 'Use Cases',
+        useCasesTitle: 'Anwendungsfälle',
         detailsTitle: 'Detaillierte Erklärung',
       },
 
       features: {
-        kicker: 'Features',
+        kicker: 'Funktionen',
         title: 'Alles, was Sie brauchen',
         subtitle: 'Eine Auswahl an Funktionen, die den Alltag spürbar einfacher machen.',
       },
 
       pricing: {
-        kicker: 'Pricing',
+        kicker: 'Preise',
         title: 'Preise, die mit Ihnen wachsen',
         subtitle: 'Wählen Sie das passende Modell – flexibel, transparent und skalierbar.',
         featuredBadge: 'Beliebt',
@@ -513,7 +406,7 @@ export const translations = {
             description: 'Für Organisationen mit individuellen Anforderungen.',
             price: 'Auf Anfrage',
             billingNote: 'individuelles Angebot',
-            features: ['SLA & Customization', 'Security & Compliance', 'Integrationen'],
+            features: ['Vereinbarte Serviceleistungen', 'Sicherheit & Datenschutz', 'Integrationen'],
             cta: 'Enterprise kontaktieren',
             featured: false,
           },
@@ -521,10 +414,10 @@ export const translations = {
       },
 
       liveDemo: {
-        kicker: 'Live Demo',
+        kicker: 'Live-Demo',
         title: 'Jetzt ausprobieren',
-        subtitle: 'Starten Sie eine Demo und erleben Sie den Workflow in wenigen Minuten.',
-        cta: 'Try Live Demo',
+        subtitle: 'Starten Sie die Demo und lernen Sie die wichtigsten Abläufe kennen.',
+        cta: 'Live-Demo starten',
       },
 
       contactCta: {
@@ -536,8 +429,8 @@ export const translations = {
       lettercraft3d: {
         name: 'LetterCraft 3D',
         tagline: 'Konfigurieren. Visualisieren. Bestellen.',
-        description: 'Konfigurator für 3D-Leuchtbuchstaben mit Online-Shop.',
-        homepageHighlights: ['3D-Konfigurator', 'Shop-Flow', 'Echtzeit-Vorschau'],
+        description: 'Online-Konfigurator und Shop für 3D-Leuchtbuchstaben.',
+        homepageHighlights: ['3D-Konfigurator', 'Online-Bestellung', 'Echtzeit-Vorschau'],
         seoKeywords: ['3D Produktkonfigurator', 'Leuchtbuchstaben Konfigurator', 'Online Shop', 'SaaS Produkt', 'Echtzeit Vorschau'],
         features: [
           '3D-Produktkonfigurator',
@@ -548,23 +441,23 @@ export const translations = {
         gallery: ['1', '2', '3', '4', '5', '6'],
         featureGrid: [
           { title: 'Echtzeit-Konfiguration', description: 'Änderungen sofort in der Vorschau sehen – schnell und intuitiv.' },
-          { title: 'Shop & Checkout', description: 'Integrierter Bestellprozess für eine nahtlose Conversion.' },
+          { title: 'Shop & Bestellung', description: 'Ein integrierter Bestellprozess vom Entwurf bis zur Anfrage.' },
           { title: 'Optionen & Varianten', description: 'Materialien, Größen und Ausführungen flexibel auswählbar.' },
-          { title: 'Sauberer Workflow', description: 'Vom Entwurf bis zur Bestellung in einem klaren Flow.' },
+          { title: 'Klarer Ablauf', description: 'Vom Entwurf bis zur Bestellung in wenigen nachvollziehbaren Schritten.' },
           { title: 'Skalierbar', description: 'Optimiert für viele Produkte, Varianten und zukünftige Erweiterungen.' },
-          { title: 'Premium UX', description: 'Design, das sich hochwertig anfühlt und Vertrauen schafft.' },
+          { title: 'Einfache Bedienung', description: 'Eine übersichtliche Oberfläche, die die Konfiguration verständlich macht.' },
         ],
         longDescription: {
-          summary: 'LetterCraft 3D kombiniert Produktkonfiguration und E-Commerce in einem hochwertigen, modernen Erlebnis.',
+          summary: 'LetterCraft 3D verbindet Produktkonfiguration und Online-Shop in einer modernen Anwendung.',
           overview: [
             'LetterCraft 3D ist ein Konfigurator für 3D-Leuchtbuchstaben, der eine elegante Produktdarstellung mit einem klaren Bestellprozess verbindet.',
-            'Ziel ist eine hochwertige, conversion-optimierte Experience – von der ersten Idee bis zur finalen Bestellung.',
+            'Der Konfigurator führt von der ersten Idee bis zur Bestellung durch einen klaren Ablauf.',
           ],
           benefits: [
-            'Schnellere Angebote durch klaren Konfigurationsflow',
-            'Höhere Conversion durch Premium UX und Vertrauen',
+            'Anfragen durch eine klare Konfiguration vorbereiten',
+            'Kunden mit einer verständlichen Vorschau bei der Auswahl unterstützen',
             'Weniger Rückfragen dank eindeutiger Varianten',
-            'Bessere Datenqualität für Produktion und Fulfillment',
+            'Übersichtlichere Angaben für die weitere Bearbeitung',
           ],
           useCases: [
             'Leuchtwerbung & Beschilderung',
@@ -581,10 +474,10 @@ export const translations = {
 
       ett: {
         name: 'ETT – Mitarbeiter Zeiterfassung',
-        tagline: 'Workforce Management für mehrere Standorte.',
-        description: 'All-in-One System für Zeiterfassung, HR und Reporting – ohne Hardware, App oder Installationskosten.',
-        homepageHighlights: ['QR + PIN', 'Multi-Standort', 'HR & Reports'],
-        seoKeywords: ['employee time tracking system Germany', 'workforce management software NRW', 'attendance tracking software', 'HR management system for businesses', 'time tracking for multiple locations'],
+        tagline: 'Arbeitszeiten und Teams an mehreren Standorten verwalten.',
+        description: 'Digitale Zeiterfassung und Personalverwaltung für mehrere Standorte – ohne zusätzliche Geräte oder App-Installation.',
+        homepageHighlights: ['QR-Code & PIN', 'Mehrere Standorte', 'Personalverwaltung'],
+        seoKeywords: ['Zeiterfassung für Unternehmen', 'Personalverwaltung Software', 'digitale Arbeitszeiterfassung', 'Zeiterfassung mehrere Standorte'],
         landing: {
           cta: {
             requestDemo: 'Demo anfragen',
@@ -593,35 +486,35 @@ export const translations = {
             getStarted: 'Jetzt starten',
           },
           hero: {
-            badge: 'All-in-One Workforce & HR Management System',
+            badge: 'System für Zeiterfassung und Personalverwaltung',
             title: 'Mitarbeiter-Zeiterfassung ohne Hardware, ohne Aufwand',
             subtitle: 'Erfassen Sie Anwesenheit in allen Filialen per QR-Code und PIN. Ideal für Franchises, Einzelhandel und Teams mit mehreren Standorten.',
-            supporting: 'Sparen Sie Zeit, vermeiden Sie Fehler und steuern Sie Ihre Mitarbeiter zentral über ein Dashboard. Einfach. Schnell. Zuverlässig.',
-            dashboardLabel: 'Live Workforce Dashboard',
+            supporting: 'Behalten Sie Arbeitszeiten und Teams zentral im Blick. Die Erfassung erfolgt ohne zusätzliche Geräte oder App-Installation.',
+            dashboardLabel: 'Zentrale Übersicht',
             dashboardTitle: 'Alle Standorte im Blick',
-            liveStatus: 'Live Anwesenheit & Export bereit',
+            liveStatus: 'Anwesenheit erfasst · Export verfügbar',
             stats: [
               { value: '0€', label: 'Hardwarekosten' },
-              { value: '15-200+', label: 'Mitarbeiter skalierbar' },
+              { value: '15-200+', label: 'Mitarbeitende' },
               { value: 'QR + PIN', label: 'Keine App nötig' },
-              { value: 'Multi', label: 'Filialfähig' },
+              { value: 'Multi', label: 'Für mehrere Filialen' },
             ],
           },
           howItWorks: {
             kicker: 'So funktioniert ETT',
-            title: 'Von der Filiale zum Dashboard in Sekunden',
+            title: 'Von der Filiale zur zentralen Übersicht',
             subtitle: 'ETT ist bewusst einfach aufgebaut: keine Geräte, keine App-Pflicht, keine komplizierte Einrichtung. Jeder Standort bekommt seinen QR-Code und Ihr Team kann sofort starten.',
             steps: [
               { title: 'QR-Code pro Filiale drucken', description: 'Jeder Standort erhält einen eindeutigen QR-Code. Sie drucken ihn aus und platzieren ihn dort, wo Mitarbeiter starten.' },
-              { title: 'Mitarbeiter scannt QR & gibt PIN ein', description: 'Der Check-in läuft über ein vorhandenes Smartphone oder Tablet. Kein App-Download, keine zusätzliche Hardware.' },
+              { title: 'Mitarbeitende scannen den Code und geben ihre PIN ein', description: 'Die Anmeldung erfolgt über ein vorhandenes Smartphone oder Tablet. Eine zusätzliche App oder Hardware ist nicht erforderlich.' },
               { title: 'Sofort ein- und ausstempeln', description: 'Arbeitsbeginn und Arbeitsende werden direkt erfasst. Fehler durch manuelle Listen werden deutlich reduziert.' },
-              { title: 'Manager prüfen & exportieren Daten', description: 'Verantwortliche sehen Live-Daten, Abwesenheiten und Reports zentral und exportieren Informationen für Lohnabrechnung oder HR.' },
+              { title: 'Verantwortliche prüfen und exportieren Daten', description: 'Berechtigte Personen sehen Arbeitszeiten, Abwesenheiten und Auswertungen zentral und können Daten für die Abrechnung exportieren.' },
             ],
           },
           audience: {
             kicker: 'Für wen ist ETT?',
-            title: 'Gebaut für Unternehmen mit mehreren Teams und Standorten',
-            subtitle: 'ETT ist besonders stark, wenn Mitarbeiter verteilt arbeiten und trotzdem klare Anwesenheitsdaten, HR-Prozesse und Reports gebraucht werden.',
+            title: 'Für Unternehmen mit mehreren Teams und Standorten',
+            subtitle: 'ETT bündelt Arbeitszeitdaten und Personalinformationen, wenn Mitarbeitende an verschiedenen Standorten arbeiten.',
             statement: 'Ideal für Unternehmen mit 15 bis 200+ Mitarbeitern an mehreren Standorten.',
             items: [
               'Franchise-Unternehmen',
@@ -634,17 +527,17 @@ export const translations = {
           },
           features: {
             kicker: 'Funktionen',
-            title: 'Zeiterfassung, HR und Reporting in einem System',
-            subtitle: 'ETT ersetzt verstreute Listen, manuelle Prüfungen und getrennte Tools durch eine zentrale Workforce Management Software für NRW, Deutschland und wachsende Filialstrukturen.',
+            title: 'Zeiterfassung, Personalverwaltung und Auswertungen in einem System',
+            subtitle: 'ETT bündelt Arbeitszeitdaten und Personalinformationen an einer Stelle und hilft, manuelle Listen und getrennte Werkzeuge zu reduzieren.',
             items: [
-              { title: 'Multi-Branch Management', description: 'Verwalten Sie mehrere Filialen, Teams und Standorte zentral in einer klaren Struktur.' },
-              { title: 'Employee Management', description: 'Mitarbeiter, PINs, Rollen und Stammdaten bleiben sauber organisiert und schnell auffindbar.' },
-              { title: 'Smart Attendance Tracking', description: 'Anwesenheiten werden per QR und PIN erfasst – schnell, nachvollziehbar und ohne zusätzliche Geräte.' },
-              { title: 'Manager Controls', description: 'Filialleiter und Manager erhalten passende Rechte, um Daten zu prüfen und Teams zu steuern.' },
-              { title: 'Live Dashboard', description: 'Sehen Sie, wer eingestempelt ist, wo Abweichungen entstehen und welche Standorte Aufmerksamkeit brauchen.' },
-              { title: 'Payroll Exports', description: 'Exportieren Sie strukturierte Daten für Abrechnung, Reporting und interne Auswertungen.' },
-              { title: 'HR Management', description: 'Urlaub, Krankheit, Abwesenheiten und Mitarbeiterhistorie lassen sich direkt im System abbilden.' },
-              { title: 'Security', description: 'Rollen, Zugriffskontrolle und nachvollziehbare Datenstrukturen schützen sensible Mitarbeiterinformationen.' },
+              { title: 'Mehrere Filialen verwalten', description: 'Organisieren Sie Standorte, Teams und Filialen zentral in einer klaren Übersicht.' },
+              { title: 'Mitarbeiterdaten verwalten', description: 'Mitarbeitende, PINs, Rollen und Stammdaten bleiben geordnet und auffindbar.' },
+              { title: 'Arbeitszeiten erfassen', description: 'Die Erfassung erfolgt per QR-Code und PIN – nachvollziehbar und ohne zusätzliche Geräte.' },
+              { title: 'Zugänge für Verantwortliche', description: 'Filialleitungen erhalten passende Berechtigungen, um Daten zu prüfen und Teams zu organisieren.' },
+              { title: 'Aktuelle Übersicht', description: 'Sehen Sie, wer eingestempelt ist und an welchen Standorten es Abweichungen gibt.' },
+              { title: 'Daten exportieren', description: 'Exportieren Sie strukturierte Angaben für Abrechnung und interne Auswertungen.' },
+              { title: 'Abwesenheiten verwalten', description: 'Urlaub, Krankheit und weitere Abwesenheiten lassen sich im System dokumentieren.' },
+              { title: 'Zugriffsschutz', description: 'Rollen und Zugriffsrechte helfen, sensible Mitarbeiterinformationen zu schützen.' },
             ],
           },
           differentiators: {
@@ -652,16 +545,16 @@ export const translations = {
             title: 'Einfach genug für den Alltag, stark genug für Wachstum',
             items: [
               { title: 'Keine Hardware nötig', description: 'Keine Terminals, keine Installationskosten, keine Wartung. QR-Code und PIN reichen aus.' },
-              { title: 'Für Multi-Branch Wachstum gebaut', description: 'ETT wächst mit Ihren Filialen, Teams und Prozessen – von 15 bis 200+ Mitarbeitern.' },
-              { title: 'Smartes Fehler- & HR-Handling', description: 'Abweichungen, Abwesenheiten und Mitarbeiterdaten werden sichtbar, bevor daraus Chaos entsteht.' },
-              { title: 'All-in-One Workforce Platform', description: 'Attendance Tracking Software, HR Management System und Reporting laufen in einer Plattform zusammen.' },
-              { title: 'Branchenflexibel', description: 'Ob Retail, Gastronomie, Bau, Kiosk oder Logistik: ETT passt sich dem operativen Alltag an.' },
+              { title: 'Für mehrere Filialen geeignet', description: 'ETT lässt sich für verschiedene Standorte, Teams und Abläufe nutzen.' },
+              { title: 'Abweichungen im Blick', description: 'Unstimmigkeiten, Abwesenheiten und Mitarbeiterdaten werden an einer Stelle sichtbar.' },
+              { title: 'Zentrale Plattform', description: 'Arbeitszeiterfassung, Personalverwaltung und Auswertungen sind in einem System gebündelt.' },
+              { title: 'Für verschiedene Branchen', description: 'Unternehmen aus Handel, Gastronomie, Bau, Kioskbetrieb und Logistik können ETT nutzen.' },
             ],
           },
           hr: {
-            kicker: 'HR & Workforce Management',
-            title: 'Mehr als Zeiterfassung: ein System für Ihre Belegschaft',
-            subtitle: 'ETT wird zur zentralen HR-Schaltstelle für Unternehmen, die mehrere Standorte, Abwesenheiten und Monatsauswertungen ohne Tool-Wildwuchs verwalten wollen.',
+            kicker: 'Personalverwaltung',
+            title: 'Mehr als Zeiterfassung: ein System für Ihr Team',
+            subtitle: 'Verwalten Sie mehrere Standorte, Abwesenheiten und Monatsauswertungen zentral, statt zwischen verschiedenen Werkzeugen zu wechseln.',
             statement: 'Ersetzen Sie mehrere Tools durch ein System.',
             items: ['Urlaubsverwaltung', 'Krankmeldungen', 'Abwesenheiten', 'Monatsberichte', 'Mitarbeiterhistorie'],
           },
@@ -674,8 +567,8 @@ export const translations = {
                 name: 'Starter',
                 price: '€28.99',
                 description: 'Bestens für kleine Teams, die ohne Hardware professionell starten wollen.',
-                badge: 'Best for small teams',
-                features: ['Bis zu 25 Mitarbeiter', 'Kernfunktionen', 'QR + PIN Zeiterfassung', 'Basis-Reports'],
+                badge: 'Für kleine Teams',
+                features: ['Bis zu 25 Mitarbeitende', 'Grundfunktionen', 'Zeiterfassung per QR-Code und PIN', 'Grundlegende Auswertungen'],
                 cta: 'Demo anfragen',
                 featured: false,
               },
@@ -684,51 +577,51 @@ export const translations = {
                 price: '€59.99',
                 description: 'Für wachsende Betriebe mit HR-Funktionen und mehreren Standorten.',
                 badge: 'Beliebt',
-                features: ['Bis zu 45 Mitarbeiter', 'HR-Funktionen', 'Multi-Branch Management', 'Erweiterte Reports'],
+                features: ['Bis zu 45 Mitarbeitende', 'Funktionen zur Personalverwaltung', 'Mehrere Filialen verwalten', 'Erweiterte Auswertungen'],
                 cta: 'Jetzt starten',
                 featured: true,
               },
               {
                 name: 'Enterprise',
-                price: 'Custom',
+                price: 'Individuell',
                 description: 'Für größere Organisationen mit individuellen Anforderungen und Priorität.',
-                badge: 'Full system',
-                features: ['Unbegrenzte Mitarbeiter', 'Unbegrenzte Standorte', 'Vollständiges System', 'Priority Support'],
+                badge: 'Komplettsystem',
+                features: ['Unbegrenzte Mitarbeitende', 'Unbegrenzte Standorte', 'Vollständiger Funktionsumfang', 'Priorisierte Unterstützung'],
                 cta: 'Demo anfragen',
                 featured: false,
               },
             ],
           },
           finalCta: {
-            title: 'Bereit, Ihr Workforce Management zu vereinfachen?',
-            subtitle: 'ETT ist der einfache und smarte Weg, Mitarbeiter über mehrere Standorte hinweg zu verwalten.',
+            title: 'Möchten Sie die Arbeitszeiterfassung vereinfachen?',
+            subtitle: 'Mit ETT erfassen und verwalten Sie Arbeitszeiten für Teams an mehreren Standorten zentral.',
           },
         },
         features: [
           'Arbeitszeiten digital erfassen',
-          'Auswertungen & Reports',
+          'Auswertungen und Berichte',
           'Rollen & Berechtigungen',
-          'Export- und Integrationsmöglichkeiten',
+          'Datenexport und Anbindungen',
         ],
         gallery: ['1', '2', '3', '4', '5', '6'],
         featureGrid: [
           { title: 'Schnelle Erfassung', description: 'Arbeitszeiten in Sekunden erfassen – einfach und zuverlässig.' },
-          { title: 'Übersichten & Reports', description: 'Transparente Auswertungen für Teams, Projekte und Zeiträume.' },
+          { title: 'Übersichten und Berichte', description: 'Nachvollziehbare Auswertungen für Teams, Projekte und Zeiträume.' },
           { title: 'Rollen & Rechte', description: 'Zugriffskontrolle passend zu Ihrer Organisation.' },
-          { title: 'Export & Integrationen', description: 'Datenexporte und Anbindungsmöglichkeiten für bestehende Systeme.' },
-          { title: 'Compliance-ready', description: 'Strukturen für nachvollziehbare Zeiterfassung und Prozesse.' },
+          { title: 'Datenexport und Anbindungen', description: 'Datenexporte und Anschlussmöglichkeiten für bestehende Systeme.' },
+          { title: 'Nachvollziehbare Erfassung', description: 'Strukturen für transparente Arbeitszeiten und Abläufe.' },
           { title: 'Skalierbar', description: 'Funktioniert vom kleinen Team bis zur wachsenden Organisation.' },
         ],
         longDescription: {
-          summary: 'ETT ist ein All-in-One Workforce & HR Management System für Filialbetriebe, Franchises und Unternehmen mit mehreren Standorten – inklusive Zeiterfassung per QR und PIN, HR-Funktionen und Reporting ohne Hardware.',
+          summary: 'ETT bündelt Arbeitszeiterfassung und Personalverwaltung für Unternehmen mit mehreren Filialen. Mitarbeitende erfassen ihre Zeiten per QR-Code und PIN, ohne zusätzliche Geräte.',
           overview: [
-            'ETT ermöglicht die digitale Erfassung von Arbeitszeiten und schafft eine klare Grundlage für Auswertungen, Reports und Abrechnungen.',
-            'Der Fokus liegt auf einfacher Nutzung, klaren Rollen und einem zuverlässigen Reporting.',
+            'ETT erfasst Arbeitszeiten digital und stellt die Daten für Auswertungen und Abrechnungen bereit.',
+            'Die Bedienung ist auf eine einfache Erfassung, nachvollziehbare Zugriffsrechte und übersichtliche Berichte ausgelegt.',
           ],
           benefits: [
             'Mehr Transparenz über Zeiten und Projekte',
             'Weniger manueller Aufwand und Fehler',
-            'Bessere Entscheidungsgrundlage durch Reports',
+            'Bessere Entscheidungsgrundlage durch Auswertungen',
             'Skalierbar für wachsende Teams',
           ],
           useCases: [
@@ -739,40 +632,35 @@ export const translations = {
           ],
           details: [
             'ETT ist so konzipiert, dass es mit Ihrer Organisation wächst – von einfachen Workflows bis zu erweiterten Rollen und Auswertungen.',
-            'Durch saubere Struktur und klare UI wird Zeiterfassung zur Routine statt zum Stressfaktor.',
+            'Eine übersichtliche Oberfläche hilft dabei, die Zeiterfassung in den Arbeitsalltag einzubinden.',
           ],
         },
       },
     },
 
     about: {
-      title: 'Digitale Lösungen, die mit Ihrem Unternehmen wachsen',
+      title: 'Digitale Lösungen, die zu Ihrem Unternehmen passen',
       description:
-        'InnoWare IT Services entwickelt in NRW moderne Software, KI-Lösungen und digitale Plattformen für Unternehmen, die Prozesse beschleunigen, Kosten senken und nachhaltige Effizienz gewinnen wollen. Wir verbinden strategische Beratung, saubere Entwicklung und zuverlässigen IT-Support zu Lösungen, die im echten B2B-Alltag funktionieren und mit Ihrem Wachstum skalieren.',
+        'InnoWare IT Services unterstützt Unternehmen bei Websites, individueller Software, IT-Support und digitalen Vorhaben. Wir klären gemeinsam den Bedarf und entwickeln passende Lösungen für konkrete Aufgaben im Arbeitsalltag.',
       imageAlt: 'Digitale Lösungen von InnoWare',
-      visualBadge: 'Strategie, Code & Betrieb',
-      visualText: 'Von der Idee bis zum laufenden System: Wir bauen digitale Infrastruktur, die messbar entlastet und Vertrauen schafft.',
-      stats: [
-        { value: '100+', label: 'digitale Lösungen' },
-        { value: '10+', label: 'Branchen' },
-        { value: '24/7', label: 'Support-Fokus' },
-      ],
+      visualBadge: 'Beratung, Entwicklung & IT-Support',
+      visualText: 'Wir besprechen Ihre Anforderungen und arbeiten mit Ihnen an einer passenden digitalen oder technischen Lösung.',
       strengths: [
         {
           title: 'Skalierbare Lösungen',
-          description: 'Wir entwickeln Systeme, die nicht nur heute funktionieren, sondern mit Teams, Standorten und Geschäftsmodellen wachsen.',
+          description: 'Wir planen Lösungen passend zu Ihren heutigen Abläufen und berücksichtigen mögliche spätere Erweiterungen.',
         },
         {
           title: 'KI & Automatisierung',
-          description: 'Wir nutzen AI dort, wo sie Abläufe wirklich beschleunigt, Entscheidungen verbessert und manuelle Arbeit reduziert.',
+          description: 'Wir prüfen, ob KI wiederkehrende Aufgaben unterstützen kann und ob der Einsatz zu Ihrem konkreten Bedarf passt.',
         },
         {
           title: 'Individuelle Entwicklung',
-          description: 'Keine Standard-Schablonen: Jede Webanwendung und Softwarelösung wird passend zu Ihren Prozessen geplant.',
+          description: 'Webanwendungen und Softwarelösungen planen wir anhand der Aufgaben, die sie für Ihr Unternehmen erfüllen sollen.',
         },
         {
           title: 'Zuverlässiger Support',
-          description: 'Wir bleiben auch nach dem Launch an Ihrer Seite und sorgen für Stabilität, Sicherheit und klare Weiterentwicklung.',
+          description: 'Wir können Sie auch nach der Bereitstellung bei Fragen und den nächsten Entwicklungsschritten unterstützen.',
         },
       ],
       highlights: [
@@ -783,14 +671,14 @@ export const translations = {
     },
 
     contact: {
-      title: 'Kontakt',
-      description: 'Lassen Sie uns über Ihr nächstes Projekt sprechen – wir melden uns schnell und beraten Sie persönlich.',
+      title: 'Sprechen wir über Ihr Vorhaben',
+      description: 'Teilen Sie uns kurz mit, wobei Sie Unterstützung suchen. Wir besprechen gemeinsam, was als Nächstes sinnvoll ist.',
       cta: 'Nachricht senden',
       whatsappCta: 'Auf WhatsApp chatten',
       info: {
         kicker: 'Direkter Kontakt',
-        title: 'Sprechen wir über Ihre Idee',
-        description: 'Ob digitales Produkt, Website, Automatisierung oder IT-Support: Wir helfen Ihnen, den nächsten Schritt klar zu planen.',
+        title: 'Was möchten Sie angehen?',
+        description: 'Ob Website, Software, Automatisierung oder IT-Support: Beschreiben Sie Ihr Anliegen, damit wir es gemeinsam einordnen können.',
         email: 'E-Mail',
         phone: 'Telefon',
         whatsapp: 'WhatsApp',
@@ -852,7 +740,7 @@ export const translations = {
     },
 footer: {
   rights: 'Alle Rechte vorbehalten',
-  services: 'Services',
+  services: 'Leistungen',
   products: 'Produkte',
   contact: 'Kontakt',
   impressum: 'Impressum',
@@ -862,22 +750,24 @@ footer: {
 
   en: {
     nav: {
-      solutions: 'Solutions',
-      creative: 'Creative Studio',
-      infrastructure: 'Infrastructure',
+      solutions: 'Services',
       products: 'Products',
       about: 'About Us',
       contact: 'Contact',
+      openMenu: 'Open menu',
+      closeMenu: 'Close menu',
+      switchToEnglish: 'Switch to English',
+      switchToGerman: 'Switch to German',
     },
 
     hero: {
-      headline: 'Digital solutions that make growth visible',
-      subheadline: 'Web development, AI automation, and IT services for businesses that want to move faster, clearer, and smarter',
-      cta: 'Start Project',
+      headline: 'IT that makes everyday work easier',
+      subheadline: 'Custom software, dependable IT support, and practical digital solutions for businesses and entrepreneurs.',
+      cta: 'Discuss a project',
     },
 
     seo: {
-      defaultTitle: 'InnoWare IT Services | Web Development, AI Automation & Digital Solutions',
+      defaultTitle: 'InnoWare IT Services | Web Development, IT Support & Software',
       defaultDescription:
         'InnoWare IT Services builds modern websites, custom software, AI automation, and reliable IT services for ambitious businesses in Germany.',
       defaultKeywords: ['InnoWare IT Services', 'web development', 'digital solutions', 'IT services', 'AI automation', 'software development'],
@@ -895,24 +785,14 @@ footer: {
       },
       pages: {
         '/': {
-          title: 'InnoWare IT Services | Web Development, AI Automation & IT Services',
-          description: 'Premium digital solutions for businesses: modern web development, custom software, AI automation, design, marketing, and reliable IT support.',
-          keywords: ['web development Germany', 'IT services', 'digital solutions', 'AI automation', 'software development'],
+          title: 'InnoWare IT Services | Web Development, IT Support & Software',
+          description: 'InnoWare builds websites and online software, helps businesses with IT support, and develops practical AI solutions.',
+          keywords: ['web development', 'IT support', 'online software', 'AI solutions', 'IT consulting'],
         },
         '/services': {
-          title: 'Digital Services | Web Development, SaaS, AI & IT Consulting',
-          description: 'Explore InnoWare digital services: scalable web development, SaaS platforms, AI automation, and strategic IT consulting.',
-          keywords: ['digital services', 'web development', 'SaaS development', 'IT consulting', 'AI automation'],
-        },
-        '/creative': {
-          title: 'Creative Studio | Design, Branding & Digital Marketing',
-          description: 'Modern design, strong brand systems, and data-driven marketing for more visibility, trust, and conversion.',
-          keywords: ['web design', 'brand design', 'digital marketing', 'social media marketing', 'conversion optimization'],
-        },
-        '/infrastructure': {
-          title: 'IT Infrastructure & Support | Security, Hardware & Operations',
-          description: 'Reliable IT support, modern hardware, secure infrastructure, and responsive service for stable business operations.',
-          keywords: ['IT support', 'IT infrastructure', 'hardware procurement', 'IT security', 'system monitoring'],
+          title: 'IT Services | Software, IT Support, AI & Consulting',
+          description: 'Explore five InnoWare services: online software, IT support and hardware, web development, AI solutions, and IT consulting.',
+          keywords: ['IT services', 'software development', 'IT support', 'web development', 'AI solutions'],
         },
         '/products': {
           title: 'Digital Products | SaaS Tools by InnoWare',
@@ -920,8 +800,8 @@ footer: {
           keywords: ['SaaS products', 'digital products', 'product configurator', 'time tracking software'],
         },
         '/about': {
-          title: 'About InnoWare | Premium IT Services & Digital Product Development',
-          description: 'InnoWare combines strategy, design, and development to create premium digital solutions for growth-focused businesses.',
+          title: 'About InnoWare IT Services | Software & IT Support',
+          description: 'Learn about InnoWare IT Services and its work with software, IT support, and digital projects.',
           keywords: ['InnoWare', 'IT agency', 'digital product development', 'software agency'],
         },
         '/contact': {
@@ -944,359 +824,255 @@ footer: {
 
     services: {
       title: 'Our Services',
-      subtitle: 'Excellence in every detail',
-      viewDetails: 'View Details',
-      cardBadge: 'Service',
-      cardBadgeFeatured: 'Focus',
+      subtitle: 'Practical IT and digital solutions for your day-to-day business.',
+      viewDetails: 'Learn more',
+      previewProblems: 'What we help solve',
+      previewExamples: 'What we can provide',
       saas: {
-        name: 'SaaS Development',
-        summary:
-          'Scalable cloud solutions and subscription models for sustainable growth',
-        cardHighlights: ['Cloud-native', 'Subscription UX', 'Scalable'],
-        seoKeywords: ['SaaS development', 'scalable systems', 'cloud software', 'subscription platform', 'software as a service'],
-        hero: 'Software as a Service Excellence',
-        description:
-          'We develop cutting-edge SaaS platforms that unite scalability, security, and exceptional user experience.',
+        name: 'Custom Online Software',
+        summary: 'Web-based software shaped around your processes and available online without a traditional desktop installation.',
+        seoTitle: 'SaaS Development & Custom Online Software | InnoWare IT Services',
+        seoDescription: 'InnoWare develops custom SaaS products and web-based software that businesses can use online and shape around their workflows.',
+        seoKeywords: ['SaaS development', 'custom online software', 'web-based software', 'business software development'],
+        hero: 'Custom online software for your business',
+        description: 'We build web-based applications that people can access through a browser. Your staff or customers can use the software online without installing a traditional desktop program.',
+        detail: {
+          introTitle: 'Software built around the way you work',
+          intro: 'We plan and build online software for specific business needs. This can include different user accounts, relevant features, and a foundation that can be extended when required.',
+          problems: 'Manual work, disconnected tools, or off-the-shelf software that does not fit your workflows can waste time and make information harder to manage.',
+          examples: 'Customer and booking portals, internal work tools, and online platforms with user accounts and optional subscriptions.',
+        },
         features: [
-          'Multi-Tenant Architecture',
-          'Cloud-Native Infrastructure',
-          'Automated Scaling',
-          'Subscription Management',
-          'API-First Development',
-          'Real-Time Analytics',
+          'User accounts and access levels',
+          'Online access through a browser',
+          'Features shaped around your workflows',
+          'Optional subscriptions and payment models',
+          'Connections to suitable existing systems',
+          'Dashboards and reports',
         ],
         process: 'Our Development Process',
         processIntro:
-          'A SaaS platform has to do more than work. We build scalable systems that combine clean architecture, performance, and modern digital solutions into a product that grows with your business model.',
+          'We plan the application around your goals and build it in clear steps. The result is online software suited to your business and the tasks your users need to complete.',
         processSteps: [
           {
-            title: 'Product Logic',
-            description: 'We map users, roles, workflows, and subscription mechanics before development starts. This creates a focused foundation for a SaaS product with real business fit.',
+            title: 'Understand the need and users',
+            description: 'We discuss who will use the software and which tasks it needs to support.',
           },
           {
-            title: 'Scalable Architecture',
-            description: 'We plan multi-tenancy, APIs, data structures, and cloud infrastructure around growth. Your platform stays stable as users and requirements expand.',
+            title: 'Plan features and access',
+            description: 'We decide which areas and user accounts are needed and how people will access the application online.',
           },
           {
-            title: 'Agile Build',
-            description: 'We develop in focused iterations and make progress visible early. Feedback moves quickly without weakening the technical direction.',
+            title: 'Build in stages',
+            description: 'We deliver the agreed features in manageable stages and include your feedback along the way.',
           },
           {
-            title: 'Performance & Security',
-            description: 'Speed, access control, and reliable data handling are built in from the start. The result is a SaaS solution that feels trustworthy and premium.',
+            title: 'Test and protect the application',
+            description: 'We test the application on different devices, check access permissions, and handle data carefully.',
           },
           {
-            title: 'Launch & Growth',
-            description: 'After launch, we support optimization, new features, and scaling. Your platform becomes an active engine for sustainable business growth.',
+            title: 'Launch and improve',
+            description: 'We make the software available online and discuss useful updates or new features.',
           },
         ],
       },
       webdev: {
-        name: 'Web & Software Development',
-        summary:
-          'Custom enterprise applications and high-performance web platforms',
-        cardHighlights: ['Custom Code', 'Performance', 'Modern Web'],
-        seoKeywords: ['web development', 'software development', 'modern web applications', 'custom development', 'React development'],
-        hero: 'Custom Web & Software Solutions',
-        description:
-          'From complex enterprise applications to elegant web platforms – we realize digital visions with the highest quality standards.',
+        name: 'Websites & Custom Software',
+        summary: 'Modern websites and tailored web applications for your customers and internal workflows.',
+        seoTitle: 'Web Development & Custom Software | InnoWare IT Services',
+        seoDescription: 'InnoWare builds professional websites and custom web applications for businesses, shaped around their audience and workflows.',
+        seoKeywords: ['business web development', 'custom software', 'web applications', 'website development'],
+        hero: 'Websites and software built to fit',
+        description: 'We create websites and web-based applications that explain information clearly and make specific tasks easier. The scope and features depend on your goals and the people who will use the solution.',
+        detail: {
+          introTitle: 'A clear online presence and useful digital tools',
+          intro: 'From business websites to custom web applications, we plan and build digital solutions around your requirements.',
+          problems: 'Outdated websites, awkward workflows, or missing digital tools can make everyday tasks unnecessarily difficult for customers and teams.',
+          examples: 'Business websites, custom web applications, customer portals, and digital tools for recurring tasks.',
+        },
         features: [
-          'Full-Stack Development',
-          'Progressive Web Apps',
-          'Microservices Architecture',
-          'Performance Optimization',
-          'Security-First Approach',
-          'CI/CD Integration',
+          'Business websites',
+          'Web applications for specific tasks',
+          'Customer and service portals',
+          'Layouts for mobile devices',
+          'Secure forms and user areas',
+          'Ongoing updates and technical care',
         ],
         process: 'Our Development Process',
         processIntro:
-          'Custom development starts with clarity: what the application should do, who it serves, and which business outcome it should create. We build modern web applications that simplify workflows, engage users, and connect technical depth with refined design.',
+          'We start by agreeing what the website or application needs to do. Then we plan, build, and review the solution with you.',
         processSteps: [
           {
             title: 'Requirements Clarity',
             description: 'We translate goals, workflows, and user needs into a clear product structure. The result is software that does real work, not just a polished interface.',
           },
           {
-            title: 'Technical Concept',
-            description: 'We define the stack, integrations, data flows, and system logic. The architecture stays robust, maintainable, and ready for future expansion.',
+            title: 'Plan the structure and features',
+            description: 'We plan the required pages, features, and connections to the tools you already use.',
           },
           {
-            title: 'Iterative Development',
-            description: 'We build step by step and make progress visible early. This reduces risk and helps important decisions happen faster.',
+            title: 'Build in stages',
+            description: 'We develop the agreed features in stages and show you progress regularly.',
           },
           {
-            title: 'UX & Performance Polish',
-            description: 'Interactions, loading speed, and responsive details are refined with care. Your modern web application feels fast, clear, and premium.',
+            title: 'Review usability and display',
+            description: 'We check the application on computers and phones and improve clarity, ease of use, and loading speed.',
           },
           {
-            title: 'Deployment & Evolution',
-            description: 'We launch cleanly and support the next phases of improvement. A project becomes a durable digital system for growth.',
+            title: 'Launch and maintain',
+            description: 'We publish the website or application and discuss useful next updates.',
           },
         ],
       },
       ai: {
-        name: 'AI & Chatbots',
-        summary:
-          'AI-based applications and intelligent automation solutions',
-        cardHighlights: ['Automation', 'Chatbots', 'Smart Workflows'],
-        seoKeywords: ['AI automation', 'AI chatbots', 'intelligent automation', 'machine learning', 'digital workflows'],
-        hero: 'Artificial Intelligence & Automation',
-        description:
-          'Harness the power of AI and machine learning for intelligent automation and data-driven decisions.',
+        name: 'AI Solutions & Chatbots',
+        summary: 'AI can help answer common questions and support recurring tasks when used for the right purpose.',
+        seoTitle: 'AI Solutions & Chatbot Development | InnoWare IT Services',
+        seoDescription: 'InnoWare develops AI-powered chatbots and automations that can be connected to suitable business workflows.',
+        seoKeywords: ['AI solutions for businesses', 'chatbot development', 'AI automation', 'business process automation'],
+        hero: 'AI solutions and chatbots for business',
+        description: 'We identify where artificial intelligence could be useful in your day-to-day work. Possible solutions include chatbots and support for recurring tasks.',
+        detail: {
+          introTitle: 'Support recurring work with a clear use case',
+          intro: 'We develop AI-powered features and chatbots for a defined use case, then plan how they fit with your existing workflows.',
+          problems: 'Frequently asked questions and repetitive manual steps take time away from other work.',
+          examples: 'Chatbots for common questions, help finding information, and automation for clearly defined tasks.',
+        },
         features: [
-          'Custom ChatBot Development',
-          'Natural Language Processing',
-          'Machine Learning Models',
-          'Intelligent Automation',
-          'Predictive Analytics',
-          'System Integration',
+          'Chatbots for common questions',
+          'AI-assisted information search',
+          'Support for recurring tasks',
+          'Automation for defined steps',
+          'Connections to existing workflows',
+          'Review and improvement of results',
         ],
         process: 'Our Development Process',
         processIntro:
-          'AI projects create value when they are connected to real business workflows. We develop intelligent digital solutions that combine automation, data, and user experience into measurable impact.',
+          'We start with a specific task and check whether AI can genuinely help. Then we test a suitable solution and agree how it could fit into your work.',
         processSteps: [
           {
-            title: 'Use Case Focus',
-            description: 'We identify where AI can reduce effort, speed up work, or improve decisions. The focus stays on business value, not technology for its own sake.',
+            title: 'Choose a task',
+            description: 'We clarify which recurring task or common question needs support and what a useful result would look like.',
           },
           {
-            title: 'Data & System Review',
-            description: 'We assess data sources, existing tools, and integration points. This creates a realistic foundation for stable, useful AI applications.',
+            title: 'Review available information',
+            description: 'We check which information and software you already have and what the proposed solution would need.',
           },
           {
-            title: 'Rapid Prototyping',
-            description: 'We build testable chatbots, automations, or AI workflows quickly. You see early what works and where the strongest leverage sits.',
+            title: 'Test an early version',
+            description: 'We create a simple version of the chatbot or task flow so you can check whether it is useful.',
           },
           {
-            title: 'Smart Integration',
-            description: 'We connect AI features with your existing systems and processes. The result is a workflow that feels natural in daily operations.',
+            title: 'Fit it into daily work',
+            description: 'If the test is useful, we agree how the feature can connect with your existing software and routines.',
           },
           {
-            title: 'Optimization & Control',
-            description: 'We refine responses, automation logic, and safety mechanisms continuously. Your AI solution stays reliable, transparent, and business-relevant.',
+            title: 'Review and improve results',
+            description: 'We review the results together and adjust responses or steps when needed.',
           },
         ],
       },
       consulting: {
         name: 'IT Consulting',
-        summary:
-          'Strategic consulting for digital transformation and IT modernization',
-        cardHighlights: ['Strategy', 'Roadmaps', 'Transformation'],
-        seoKeywords: ['IT consulting', 'digital transformation', 'IT strategy', 'technology assessment', 'process optimization'],
-        hero: 'Strategic IT Consulting',
-        description:
-          'We accompany your company on the path of digital transformation with proven expertise and practical strategies.',
+        summary: 'Clear guidance on IT, software, and practical next steps for your business.',
+        seoTitle: 'IT Consulting for Businesses | InnoWare IT Services',
+        seoDescription: 'InnoWare advises businesses on IT strategy, software choices, and digital workflows, helping prioritize practical next steps.',
+        seoKeywords: ['IT consulting for businesses', 'IT strategy', 'digital transformation consulting', 'IT process improvement'],
+        hero: 'IT consulting with a clear next step',
+        description: 'We help you understand your current IT setup, compare options in plain language, and plan measures that support your goals.',
+        detail: {
+          introTitle: 'Make informed technology decisions',
+          intro: 'Together, we review your goals, existing tools, and workflows, then identify concrete and understandable next steps.',
+          problems: 'Unclear priorities, aging systems, and too many technical options can make decisions difficult and time-consuming.',
+          examples: 'IT reviews, software and system selection advice, prioritizing digital projects, and guidance during implementation.',
+        },
         features: [
-          'Digital Transformation',
-          'IT Strategy & Roadmap',
-          'Architecture Consulting',
-          'Technology Assessment',
-          'Change Management',
-          'Process Optimization',
+          'Review of your current IT setup',
+          'Planning practical next steps',
+          'Advice on software selection',
+          'Assessment of existing systems',
+          'Guidance through change',
+          'Simplifying digital workflows',
         ],
         process: 'Our Consulting Process',
         processIntro:
-          'Effective IT consulting turns complexity into clear decisions. We analyze your systems, processes, and opportunities to create a practical transformation strategy with measurable business impact.',
+          'We review your current IT setup and goals. From there, we make clear recommendations and organize them by need and priority.',
         processSteps: [
           {
-            title: 'Business & Tech Audit',
-            description: 'We review your current tools, workflows, infrastructure, and digital maturity. This reveals where technology slows you down and where it can unlock growth.',
+            title: 'Understand the current setup',
+            description: 'We discuss your workflows, existing software, and the challenges you are dealing with.',
           },
           {
-            title: 'Strategic Roadmap',
-            description: 'We translate findings into a clear, prioritized plan. Every recommendation is connected to business value, cost efficiency, or operational improvement.',
+            title: 'Agree on next steps',
+            description: 'We sort possible actions by benefit, effort, and urgency, then record the next steps.',
           },
           {
-            title: 'Architecture Guidance',
-            description: 'We help define the right systems, integrations, and platforms for your goals. The focus is on scalable systems that support long-term transformation.',
+            title: 'Choose suitable solutions',
+            description: 'We compare suitable software and systems and consider how well they match your requirements.',
           },
           {
-            title: 'Implementation Support',
-            description: 'We guide teams through execution with practical technical direction. Strategy stays connected to delivery, so decisions become real progress.',
+            title: 'Support implementation',
+            description: 'When needed, we help you put the agreed steps into practice in your day-to-day work.',
           },
           {
-            title: 'Impact Review',
-            description: 'We measure outcomes, refine priorities, and identify the next high-value move. Your digital transformation becomes structured, visible, and easier to scale.',
-          },
-        ],
-      },
-      marketing: {
-        name: 'Marketing & Social Media',
-        summary:
-          'Data-driven growth and premium brand positioning',
-        cardHighlights: ['Growth', 'Branding', 'Conversion'],
-        seoKeywords: ['digital marketing', 'social media marketing', 'performance marketing', 'brand positioning', 'business growth'],
-        hero: 'Digital Marketing Excellence',
-        description:
-          'Strategic brand communication and data-driven campaigns for sustainable success in the digital world.',
-        features: [
-          'Social Media Strategy',
-          'Performance Marketing',
-          'Content Marketing',
-          'Brand Positioning',
-          'Influencer Marketing',
-          'Analytics & Reporting',
-        ],
-        process: 'Our Marketing Process',
-        processIntro:
-          'Modern marketing is not noise. It is a focused growth system built from brand clarity, conversion strategy, and data-driven decisions that move the right audience to act.',
-        processSteps: [
-          {
-            title: 'Market Positioning',
-            description: 'We identify what makes your offer relevant, credible, and different. This creates the foundation for campaigns that feel sharp instead of generic.',
-          },
-          {
-            title: 'Audience Mapping',
-            description: 'We define who you need to reach and what motivates them. Messaging becomes more precise, more human, and more likely to convert.',
-          },
-          {
-            title: 'Campaign Strategy',
-            description: 'We build a channel and content plan around business growth, not vanity metrics. Every touchpoint has a role in moving users closer to action.',
-          },
-          {
-            title: 'Creative Execution',
-            description: 'We craft visuals, copy, and campaign assets that express your brand with confidence. The result is marketing that looks premium and performs with purpose.',
-          },
-          {
-            title: 'Optimization Loop',
-            description: 'We measure performance, learn from behavior, and refine campaigns continuously. Data becomes a creative advantage, not just a report.',
-          },
-        ],
-      },
-      design: {
-        name: 'Web & Graphic Design',
-        summary:
-          'Bespoke UI/UX and visual brand identity',
-        cardHighlights: ['UX/UI', 'Brand Design', 'Premium Look'],
-        seoKeywords: ['web design', 'UI UX design', 'graphic design', 'brand identity', 'design systems'],
-        hero: 'Design & Visual Identity',
-        description:
-          'We create unique visual experiences that bring your brand to life and inspire your target audience.',
-        features: [
-          'UI/UX Design',
-          'Brand Identity',
-          'Visual Design Systems',
-          'Responsive Design',
-          'Design Thinking',
-          'Prototyping & Testing',
-        ],
-        process: 'Our Design Process',
-        processIntro:
-          'Premium design is more than a beautiful interface. We create UX/UI systems and brand experiences that guide users naturally, build trust fast, and make digital solutions feel effortless.',
-        processSteps: [
-          {
-            title: 'Experience Strategy',
-            description: 'We define what users need to feel, understand, and do. This turns design into a strategic tool for clarity and conversion.',
-          },
-          {
-            title: 'UX Structure',
-            description: 'We map user journeys, content hierarchy, and interaction flows. The result is a digital experience that feels intuitive from the first click.',
-          },
-          {
-            title: 'Visual Identity',
-            description: 'We translate your brand into a refined visual language. Typography, color, spacing, and motion work together to create recognition and trust.',
-          },
-          {
-            title: 'Interface Design',
-            description: 'We design modern web applications and interfaces with precision and personality. Every component is built to feel polished, usable, and consistent.',
-          },
-          {
-            title: 'Design Handoff',
-            description: 'We prepare clean design systems and implementation-ready assets. Development becomes faster, clearer, and closer to the intended brand experience.',
-          },
-        ],
-      },
-      storytelling: {
-        name: 'Visual Storytelling',
-        summary:
-          'Cinematic videos, product and event photography',
-        cardHighlights: ['Video', 'Photo', 'Emotion'],
-        seoKeywords: ['visual storytelling', 'video production', 'product photography', 'event photography', 'corporate video'],
-        hero: 'Visual Content Excellence',
-        description:
-          'Captivating visual stories that evoke emotions and make your message unforgettable.',
-        features: [
-          'Product Photography',
-          'Event Documentation',
-          'Corporate Videos',
-          'Motion Graphics',
-          'Drone Cinematography',
-          'Post-Production',
-        ],
-        process: 'Our Production Process',
-        processIntro:
-          'Strong visual storytelling makes a brand easier to remember. We create cinematic content, photography, and motion assets that turn products, events, and ideas into emotional brand moments.',
-        processSteps: [
-          {
-            title: 'Story Concept',
-            description: 'We shape the core message, mood, and visual direction before production begins. This gives every scene a purpose and every asset a clear role.',
-          },
-          {
-            title: 'Creative Planning',
-            description: 'We organize shot lists, locations, timing, and production details with precision. The result is a smooth production day with space for creative energy.',
-          },
-          {
-            title: 'Cinematic Capture',
-            description: 'We produce visuals with attention to light, composition, movement, and emotion. Your brand gains content that feels intentional, premium, and alive.',
-          },
-          {
-            title: 'Post-Production',
-            description: 'We refine color, sound, pacing, and visual rhythm into a polished final story. Every edit is designed to hold attention and strengthen brand perception.',
-          },
-          {
-            title: 'Content Delivery',
-            description: 'We prepare assets for web, social media, campaigns, and presentations. Your visuals are ready to perform across every relevant digital channel.',
+            title: 'Review the results together',
+            description: 'We check what has improved and which further steps could be useful for your business.',
           },
         ],
       },
       infrastructure: {
         name: 'IT Support & Hardware',
-        summary:
-          'Professional IT support and modern hardware architecture',
-        cardHighlights: ['Security', 'Uptime', 'Support'],
-        seoKeywords: ['IT support', 'IT infrastructure', 'hardware', 'IT security', 'backup', 'system monitoring'],
-        hero: 'Executive IT Infrastructure',
-        description:
-          'Reliable IT infrastructure and first-class support for smooth business processes.',
+        summary: 'Practical help with IT issues and guidance on choosing and setting up hardware.',
+        seoTitle: 'Business IT Support & Hardware | InnoWare IT Services',
+        seoDescription: 'InnoWare helps businesses resolve IT issues, choose and set up hardware, and maintain their IT environment.',
+        seoKeywords: ['business IT support', 'IT help', 'business hardware', 'IT setup', 'IT infrastructure'],
+        hero: 'IT support and hardware for everyday work',
+        description: 'We help businesses with everyday IT questions, selecting suitable hardware, and setting up their work environment. We agree the scope and approach with you.',
+        detail: {
+          introTitle: 'Keep the technology your team relies on working',
+          intro: 'We help set up workstations and IT systems to suit your business needs, and work with you to find the next step when an issue arises.',
+          problems: 'IT issues interrupt work. Unsuitable or poorly configured equipment makes everyday tasks harder.',
+          examples: 'Help with IT issues, hardware selection advice, workstation setup, and assistance with networks and backups.',
+        },
         features: [
-          '24/7 Support',
-          'Hardware Procurement',
-          'Network Architecture',
-          'Cloud Migration',
-          'Security & Backup',
-          'System Monitoring',
+          'Support by arrangement',
+          'Advice on hardware selection',
+          'Workstation setup',
+          'Network assistance',
+          'Help with backups',
+          'Care and review of your IT environment',
         ],
         process: 'Our Support Process',
         processIntro:
-          'Reliable infrastructure is the quiet engine behind business growth. We build and support secure IT environments that improve uptime, reduce friction, and keep your team moving.',
+          'We review the devices and software your team uses and discuss where help is needed. Then we agree on suitable setup and support measures.',
         processSteps: [
           {
-            title: 'Infrastructure Review',
-            description: 'We assess your hardware, network, cloud setup, security posture, and support needs. This gives you a clear picture of risks, gaps, and opportunities.',
+            title: 'Review your current IT',
+            description: 'We look at your devices, network, and software, and discuss what support your team needs.',
           },
           {
-            title: 'Stability Plan',
-            description: 'We define the systems, processes, and safeguards needed for reliable daily operations. The goal is fewer interruptions and a stronger technical foundation.',
+            title: 'Agree on needs and approach',
+            description: 'Together, we decide which devices need to be set up or replaced and what support is required.',
           },
           {
-            title: 'Secure Implementation',
-            description: 'We configure infrastructure with security, access control, backup, and scalability in mind. Your environment becomes safer, cleaner, and easier to manage.',
+            title: 'Set up devices and access',
+            description: 'We set up workstations and user access, taking privacy and data backups into account.',
           },
           {
-            title: 'Responsive Support',
-            description: 'We provide practical, fast support when your team needs help. Issues are handled with clarity, so productivity does not get stuck.',
+            title: 'Help resolve IT issues',
+            description: 'When an IT issue occurs, we help identify the cause and find a suitable way forward.',
           },
           {
-            title: 'Continuous Monitoring',
-            description: 'We track performance, security, and system health over time. Small problems can be solved early before they become expensive downtime.',
+            title: 'Review your IT regularly',
+            description: 'For agreed support, we review the state of your IT and discuss any issues or improvements we identify.',
           },
         ],
       },
     },
 
     serviceDetail: {
-      featuresTitle: 'Features & Capabilities',
-      processPlaceholder: 'We align strategy, design, and implementation around your goal. The detailed process is shaped around your project in a personal consultation.',
+      featuresTitle: 'How we can help',
+      processPlaceholder: 'We shape the next steps around your requirements and project.',
     },
 
     products: {
@@ -1607,33 +1383,28 @@ footer: {
     },
 
     about: {
-      title: 'Building Digital Solutions That Scale With Your Business',
+      title: 'Digital solutions that fit your business',
       description:
-        'InnoWare IT Services builds modern software, AI solutions, and digital platforms for B2B companies in Germany and NRW that want faster processes, lower operational friction, and measurable business efficiency. We combine strategic consulting, clean software development, and reliable IT support into systems that perform in real operations and scale with your growth.',
+        'InnoWare IT Services helps businesses with websites, custom software, IT support, and digital projects. We clarify the need together and develop suitable solutions for practical tasks in your day-to-day work.',
       imageAlt: 'Digital Solutions by InnoWare',
-      visualBadge: 'Strategy, code & operations',
-      visualText: 'From first idea to running system: we build digital infrastructure that reduces friction and earns trust.',
-      stats: [
-        { value: '100+', label: 'digital solutions' },
-        { value: '10+', label: 'industries' },
-        { value: '24/7', label: 'support focus' },
-      ],
+      visualBadge: 'Consulting, development & IT support',
+      visualText: 'We discuss your requirements and work with you on a suitable digital or technical solution.',
       strengths: [
         {
           title: 'Scalable Solutions',
-          description: 'We build systems designed to grow with your teams, branches, workflows, and business model.',
+          description: 'We plan solutions for your current workflows and consider how they may need to change later.',
         },
         {
           title: 'AI & Automation',
-          description: 'We apply AI where it creates real leverage: faster processes, better decisions, and less manual work.',
+          description: 'We consider whether AI can support recurring tasks and whether it fits your specific needs.',
         },
         {
           title: 'Tailored Development',
-          description: 'No generic templates: every web application and software solution is shaped around your processes.',
+          description: 'We plan web applications and software around the tasks they need to support in your business.',
         },
         {
           title: 'Reliable Support',
-          description: 'We stay close after launch to keep your systems stable, secure, and ready for the next step.',
+          description: 'We can continue to help after delivery with questions and the next stages of development.',
         },
       ],
       highlights: [
@@ -1644,14 +1415,14 @@ footer: {
     },
 
     contact: {
-      title: 'Contact',
-      description: "Let's talk about your next project — we respond quickly and help you choose the right next step.",
+      title: 'Tell us what you are working on',
+      description: 'Briefly describe what you need help with. We can discuss the most useful next step together.',
       cta: 'Send Message',
       whatsappCta: 'Chat on WhatsApp',
       info: {
         kicker: 'Direct contact',
-        title: 'Tell us what you want to build',
-        description: 'From digital products and websites to automation and IT support, we help you turn the next step into a clear plan.',
+        title: 'What would you like to work on?',
+        description: 'Whether it is a website, software, automation, or IT support, tell us what you need so we can understand the request.',
         email: 'Email',
         phone: 'Phone',
         whatsapp: 'WhatsApp',

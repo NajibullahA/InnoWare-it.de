@@ -25,28 +25,8 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://innoware-it.de/services/marketing</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://innoware-it.de/services/design</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://innoware-it.de/services/storytelling</loc>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://innoware-it.de/services/infrastructure</loc>
     <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://innoware-it.de/creative</loc>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://innoware-it.de/infrastructure</loc>
-    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://innoware-it.de/products</loc>
@@ -67,5 +47,13 @@
   <url>
     <loc>https://innoware-it.de/contact</loc>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://innoware-it.de/impressum</loc>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://innoware-it.de/datenschutz</loc>
+    <priority>0.3</priority>
   </url>
 </urlset>

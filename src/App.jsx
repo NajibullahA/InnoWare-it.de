@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { LanguageProvider } from './contexts/LanguageContext';
 import Layout from './components/Layout';
 import Home from './pages/Home';
@@ -17,8 +17,8 @@ function App() {
           <Route element={<Layout />}>
             <Route path="/" element={<Home />} />
             <Route path="/services" element={<Home />} />
-            <Route path="/creative" element={<Home />} />
-            <Route path="/infrastructure" element={<Home />} />
+            <Route path="/creative" element={<Navigate to="/services" replace />} />
+            <Route path="/infrastructure" element={<Navigate to="/services" replace />} />
             <Route path="/products" element={<Home />} />
             <Route path="/about" element={<Home />} />
             <Route path="/contact" element={<Home />} />

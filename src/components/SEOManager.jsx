@@ -4,6 +4,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 
 const SITE_URL = 'https://innoware-it.de';
 const DEFAULT_IMAGE = `${SITE_URL}/favicon-64x64.png`;
+const SERVICE_IDS = new Set(['saas', 'infrastructure', 'webdev', 'ai', 'consulting']);
 
 function upsertMeta(selector, attributes) {
   let element = document.head.querySelector(selector);
@@ -60,7 +61,8 @@ export default function SEOManager() {
     const pathname = cleanPath(location.pathname);
     const pageSeo = t(`seo.pages.${pathname}`);
     const serviceId = params.serviceId || pathname.split('/services/')[1];
-    const isServicePage = pathname.startsWith('/services/') && serviceId;
+    const isServicePage = pathname.startsWith('/services/') && SERVICE_IDS.has(serviceId);
+    const service = isServicePage ? t(`services.${serviceId}`) : null;
     const isProductPage = pathname.startsWith('/products/');
     const productKey = pathname.includes('lettercraft-3d') ? 'lettercraft3d' : pathname.includes('ett') ? 'ett' : null;
 
@@ -69,11 +71,9 @@ export default function SEOManager() {
     let keywords = pageSeo?.keywords || t('seo.defaultKeywords');
 
     if (isServicePage) {
-      const serviceName = t(`services.${serviceId}.name`);
-      const serviceDescription = t(`services.${serviceId}.description`);
-      title = `${serviceName} | ${t('seo.serviceTitleSuffix')}`;
-      description = serviceDescription;
-      keywords = t(`services.${serviceId}.seoKeywords`) || t('seo.defaultKeywords');
+      title = service.seoTitle || `${service.name} | ${t('seo.serviceTitleSuffix')}`;
+      description = service.seoDescription || service.description;
+      keywords = service.seoKeywords || t('seo.defaultKeywords');
     }
 
     if (isProductPage && productKey) {
@@ -95,6 +95,7 @@ export default function SEOManager() {
     upsertMeta('meta[name="robots"]', { name: 'robots', content: 'index, follow' });
     upsertMeta('meta[name="author"]', { name: 'author', content: t('seo.organization.name') });
     upsertMeta('meta[property="og:type"]', { property: 'og:type', content: 'website' });
+    upsertMeta('meta[property="og:site_name"]', { property: 'og:site_name', content: t('seo.organization.name') });
     upsertMeta('meta[property="og:title"]', { property: 'og:title', content: title });
     upsertMeta('meta[property="og:description"]', { property: 'og:description', content: description });
     upsertMeta('meta[property="og:url"]', { property: 'og:url', content: canonicalUrl });
@@ -146,6 +147,23 @@ export default function SEOManager() {
     upsertJsonLd('organization-schema', organization);
     upsertJsonLd('website-schema', website);
     upsertJsonLd('local-business-schema', localBusiness);
+
+    if (isServicePage) {
+      upsertJsonLd('service-schema', {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: service.name,
+        description,
+        provider: {
+          '@type': 'Organization',
+          name: t('seo.organization.name'),
+          url: SITE_URL,
+        },
+        url: canonicalUrl,
+      });
+    } else {
+      document.getElementById('service-schema')?.remove();
+    }
   }, [language, location.pathname, params.serviceId, t]);
 
   return null;
