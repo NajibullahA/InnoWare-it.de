@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { preferredScrollBehavior } from './scrollBehavior';
 
 export default function ScrollToHash() {
   const { hash, pathname } = useLocation();
@@ -10,7 +11,6 @@ export default function ScrollToHash() {
       '/creative',
       '/infrastructure',
       '/products',
-      '/about',
       '/contact',
     ]);
 
@@ -18,7 +18,7 @@ export default function ScrollToHash() {
       const el = document.getElementById(hash.substring(1));
       if (el) {
         window.setTimeout(() => {
-          el.scrollIntoView({ behavior: 'smooth' });
+          el.scrollIntoView({ behavior: preferredScrollBehavior() });
         }, 50);
       }
       return;

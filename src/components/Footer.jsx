@@ -2,65 +2,20 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../contexts/LanguageContext';
 
-const Footer = () => {
+export default function Footer() {
   const { t } = useLanguage();
-
   return (
-    <footer className="bg-surface border-t border-primary/5">
-      <div className="max-w-7xl mx-auto px-6 lg:px-12 py-12">
-        <div className="flex flex-col md:flex-row justify-between items-center space-y-6 md:space-y-0">
-
-          {/* Company name */}
-          <div className="text-2xl font-serif font-bold text-primary">
-            InnoWare IT Services
-          </div>
-
-          {/* Footer links */}
-          <div className="flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm text-primary/60">
-            <Link
-              to="/services"
-              className="hover:text-primary transition-colors"
-            >
-              {t('footer.services')}
-            </Link>
-
-            <Link
-              to="/products"
-              className="hover:text-primary transition-colors"
-            >
-              {t('footer.products')}
-            </Link>
-
-            <Link
-              to="/contact"
-              className="hover:text-primary transition-colors"
-            >
-              {t('footer.contact')}
-            </Link>
-
-            <Link
-              to="/impressum"
-              className="hover:text-primary transition-colors"
-            >
-              {t('footer.impressum')}
-            </Link>
-
-            <Link
-              to="/datenschutz"
-              className="hover:text-primary transition-colors"
-            >
-              {t('footer.privacy')}
-            </Link>
-          </div>
-
-          {/* Copyright */}
-          <div className="text-sm text-primary/50">
-            © {new Date().getFullYear()} InnoWare IT Services. {t('footer.rights')}.
-          </div>
+    <footer className="border-t border-white/15 bg-background text-white">
+      <div className="site-container py-16">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_repeat(4,1fr)]">
+          <div><p className="text-xl font-bold">InnoWare IT Services</p><p className="mt-4 text-white/75">{t('impressum.address')}</p><p className="mt-1 text-white/75">{t('home.location')}</p><a className="mt-3 block text-white/75 hover:text-accent" href={`mailto:${t('impressum.email')}`}>{t('impressum.email')}</a><a className="mt-2 block text-white/75 hover:text-accent" href={`tel:${t('impressum.phone').replace(/\s/g, '')}`}>{t('impressum.phone')}</a></div>
+          <div><h2 className="font-semibold">{t('footer.services')}</h2><ul className="mt-4 space-y-3 text-sm text-white/75">{['saas', 'infrastructure', 'webdev', 'ai', 'consulting'].map(key => <li key={key}><Link className="hover:text-accent" to={`/services/${key}`}>{t(`services.${key}.name`)}</Link></li>)}</ul></div>
+          <div><h2 className="font-semibold">{t('footer.products')}</h2><ul className="mt-4 space-y-3 text-sm text-white/75"><li><Link className="hover:text-accent" to="/products/lettercraft-3d">LetterCraft 3D</Link></li><li><Link className="hover:text-accent" to="/products/ett">ETT</Link></li></ul></div>
+          <div><h2 className="font-semibold">{t('home.company')}</h2><ul className="mt-4 space-y-3 text-sm text-white/75"><li><Link className="hover:text-accent" to="/about">{t('nav.about')}</Link></li><li><Link className="hover:text-accent" to="/careers">{t('nav.careers')}</Link></li><li><Link className="hover:text-accent" to="/#technologies">{t('nav.technologies')}</Link></li><li><Link className="hover:text-accent" to="/contact">{t('nav.contact')}</Link></li></ul></div>
+          <div><h2 className="font-semibold">{t('home.legal')}</h2><ul className="mt-4 space-y-3 text-sm text-white/75"><li><Link className="hover:text-accent" to="/impressum">{t('footer.impressum')}</Link></li><li><Link className="hover:text-accent" to="/datenschutz">{t('footer.privacy')}</Link></li></ul></div>
         </div>
+        <p suppressHydrationWarning className="mt-14 border-t border-white/15 pt-6 text-sm text-white/75">© {new Date().getFullYear()} InnoWare IT Services. {t('footer.rights')}.</p>
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}

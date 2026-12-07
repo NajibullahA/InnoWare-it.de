@@ -1,0 +1,1 @@
+export const MAP_EMBED_URL = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2490.589322375552!2d7.459113177004584!3d51.37384607178321!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47b93d55a1dc463f%3A0xeb915a9d1113585b!2sInnoWare%20IT%20Services!5e0!3m2!1sen!2sde!4v1796640104335!5m2!1sen!2sde';

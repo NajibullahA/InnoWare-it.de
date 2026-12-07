@@ -27,7 +27,7 @@ const ServiceCard = ({ serviceKey, icon: Icon, isSelected, onSelect, variant = '
             {t(`services.${serviceKey}.name`)}
           </span>
           <ChevronDown
-            className={`h-5 w-5 shrink-0 text-accent transition-transform duration-200 ${isSelected ? 'rotate-180' : ''}`}
+            className={`h-5 w-5 shrink-0 text-primary transition-transform duration-200 ${isSelected ? 'rotate-180' : ''}`}
             aria-hidden="true"
           />
         </button>
@@ -71,7 +71,7 @@ const ServiceCard = ({ serviceKey, icon: Icon, isSelected, onSelect, variant = '
           : 'border-primary/10 bg-white text-primary hover:-translate-y-0.5 hover:border-accent hover:bg-primary hover:text-text-primary hover:shadow-md'
       }`}
     >
-      <span className={`mb-4 inline-flex h-10 w-10 items-center justify-center rounded-md ${isSelected ? 'bg-accent/15 text-accent' : 'bg-pale-blue text-secondary group-hover:bg-white/10 group-hover:text-accent'}`}>
+      <span className={`mb-4 inline-flex h-10 w-10 items-center justify-center rounded-md ${isSelected ? 'bg-accent/15 text-accent' : 'bg-pale-blue text-primary group-hover:bg-white/10 group-hover:text-accent'}`}>
         <Icon className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
       </span>
       <span className="text-base font-bold leading-snug">

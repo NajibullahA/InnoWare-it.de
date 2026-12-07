@@ -8,11 +8,12 @@ import LetterCraft3D from './pages/LetterCraft3D';
 import ETT from './pages/ETT';
 import Impressum from './pages/Impressum';
 import Datenschutz from './pages/Datenschutz';
+import About from './pages/About';
+import Careers from './pages/Careers';
+import { useLanguage } from './contexts/LanguageContext';
 
-function App() {
+export function AppRoutes() {
   return (
-    <LanguageProvider>
-      <Router>
         <Routes>
           <Route element={<Layout />}>
             <Route path="/" element={<Home />} />
@@ -20,7 +21,8 @@ function App() {
             <Route path="/creative" element={<Navigate to="/services" replace />} />
             <Route path="/infrastructure" element={<Navigate to="/services" replace />} />
             <Route path="/products" element={<Home />} />
-            <Route path="/about" element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/careers" element={<Careers />} />
             <Route path="/contact" element={<Home />} />
             <Route path="/services/:serviceId" element={<ServiceDetail />} />
             <Route path="/products/lettercraft-3d" element={<LetterCraft3D />} />
@@ -30,9 +32,16 @@ function App() {
             <Route path="*" element={<Home />} />
           </Route>
         </Routes>
-      </Router>
-    </LanguageProvider>
   );
+}
+
+function LocalizedRouter() {
+  const { language } = useLanguage();
+  return <Router basename={language === 'en' ? '/en' : '/'}><AppRoutes /></Router>;
+}
+
+function App() {
+  return <LanguageProvider><LocalizedRouter /></LanguageProvider>;
 }
 
 export default App;

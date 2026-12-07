@@ -27,7 +27,7 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import RevealOnScroll from './RevealOnScroll';
-import DynamicHeroBackground from './DynamicHeroBackground';
+import { preferredScrollBehavior } from './scrollBehavior';
 
 const featureIcons = [
   Zap,
@@ -46,12 +46,23 @@ const ettFeatureIcons = [Building2, Users, Clock3, ShieldCheck, BarChart3, Downl
 const ettDifferentiatorIcons = [Zap, Building2, Gauge, Sparkles, Store];
 const ettHrIcons = [CalendarDays, ShieldCheck, ClipboardList, FileText, Users];
 
+function RelatedService({ t, serviceId }) {
+  return <section className="bg-white py-16 text-primary"><div className="site-container">
+    <h2 className="section-heading">{t('stage2.labels.related')}</h2>
+    <div className="site-card mt-8 max-w-2xl p-7">
+      <h3 className="text-xl font-bold">{t(`services.${serviceId}.name`)}</h3>
+      <p className="mt-3 text-primary/75">{t(`services.${serviceId}.summary`)}</p>
+      <Link to={`/services/${serviceId}`} className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4">{t('stage2.labels.service')} <ArrowRight size={18} /></Link>
+    </div>
+  </div></section>;
+}
+
 function scrollToId(id) {
   const el = document.getElementById(id);
   if (!el) return;
   const yOffset = -80; // navbar height offset
   const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
-  window.scrollTo({ top: y, behavior: 'smooth' });
+  window.scrollTo({ top: y, behavior: preferredScrollBehavior() });
 }
 
 function ETTLanding({ t, scrollToHomeContact }) {
@@ -60,7 +71,7 @@ function ETTLanding({ t, scrollToHomeContact }) {
 
   return (
     <div className="pt-20 bg-surface text-primary">
-      <section className="relative overflow-hidden bg-background py-24 md:py-32">
+      <section className="relative overflow-hidden bg-gradient-to-br from-background to-secondary py-24 md:py-32">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute -top-32 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-accent/10 blur-3xl" />
           <div className="absolute bottom-0 right-0 h-80 w-80 rounded-full bg-accent/5 blur-3xl" />
@@ -74,7 +85,7 @@ function ETTLanding({ t, scrollToHomeContact }) {
                 <span>{landing.hero.badge}</span>
               </div>
 
-              <h1 className="font-serif text-4xl font-bold leading-tight text-text-primary md:text-6xl lg:text-7xl">
+              <h1 className="hero-heading text-text-primary">
                 {landing.hero.title}
               </h1>
 
@@ -90,7 +101,7 @@ function ETTLanding({ t, scrollToHomeContact }) {
                 <button
                   type="button"
                   onClick={scrollToHomeContact}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-accent px-8 py-4 text-sm font-semibold uppercase tracking-wider text-primary shadow-xl shadow-accent/10 transition-all hover:-translate-y-0.5 hover:shadow-2xl"
+                  className="site-button site-button-primary"
                 >
                   {landing.cta.requestDemo}
                   <ArrowRight className="h-4 w-4" />
@@ -98,7 +109,7 @@ function ETTLanding({ t, scrollToHomeContact }) {
                 <button
                   type="button"
                   onClick={scrollToHomeContact}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-accent/25 bg-accent/10 px-8 py-4 text-sm font-semibold uppercase tracking-wider text-text-primary transition-all hover:-translate-y-0.5 hover:border-accent/50"
+                  className="site-button site-button-outline"
                 >
                   {landing.cta.contactUs}
                 </button>
@@ -111,7 +122,7 @@ function ETTLanding({ t, scrollToHomeContact }) {
               <div className="rounded-2xl bg-surface p-6 text-primary">
                 <div className="mb-6 flex items-center justify-between">
                   <div>
-                    <div className="text-sm font-semibold uppercase tracking-wider text-primary/50">
+                    <div className="text-sm font-semibold uppercase tracking-wider text-primary/70">
                       {landing.hero.dashboardLabel}
                     </div>
                     <div className="mt-1 font-serif text-2xl font-bold">
@@ -151,7 +162,7 @@ function ETTLanding({ t, scrollToHomeContact }) {
         <div className="mx-auto max-w-7xl px-6 lg:px-12">
           <RevealOnScroll>
             <div className="mx-auto max-w-3xl text-center">
-              <p className="text-sm font-semibold uppercase tracking-wider text-primary/50">{landing.howItWorks.kicker}</p>
+              <p className="text-sm font-semibold uppercase tracking-wider text-primary/70">{landing.howItWorks.kicker}</p>
               <h2 className="mt-3 font-serif text-3xl font-bold md:text-5xl">{landing.howItWorks.title}</h2>
               <p className="mt-5 text-lg leading-relaxed text-primary/65">{landing.howItWorks.subtitle}</p>
             </div>
@@ -167,7 +178,7 @@ function ETTLanding({ t, scrollToHomeContact }) {
                       <div className="rounded-2xl bg-accent p-3 text-primary">
                         <Icon className="h-6 w-6" />
                       </div>
-                      <span className="text-sm font-bold text-primary/30">0{index + 1}</span>
+                      <span className="text-sm font-bold text-primary/70">0{index + 1}</span>
                     </div>
                     <h3 className="font-serif text-xl font-bold">{step.title}</h3>
                     <p className="mt-3 text-primary/65">{step.description}</p>
@@ -184,7 +195,7 @@ function ETTLanding({ t, scrollToHomeContact }) {
           <RevealOnScroll>
             <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.9fr_1.1fr]">
               <div>
-                <p className="text-sm font-semibold uppercase tracking-wider text-primary/50">{landing.audience.kicker}</p>
+                <p className="text-sm font-semibold uppercase tracking-wider text-primary/70">{landing.audience.kicker}</p>
                 <h2 className="mt-3 font-serif text-3xl font-bold md:text-5xl">{landing.audience.title}</h2>
                 <p className="mt-5 text-lg leading-relaxed text-primary/65">{landing.audience.subtitle}</p>
                 <div className="mt-8 rounded-2xl bg-primary p-6 text-lg font-semibold text-text-primary">
@@ -214,7 +225,7 @@ function ETTLanding({ t, scrollToHomeContact }) {
         <div className="mx-auto max-w-7xl px-6 lg:px-12">
           <RevealOnScroll>
             <div className="mx-auto max-w-3xl text-center">
-              <p className="text-sm font-semibold uppercase tracking-wider text-primary/50">{landing.features.kicker}</p>
+              <p className="text-sm font-semibold uppercase tracking-wider text-primary/70">{landing.features.kicker}</p>
               <h2 className="mt-3 font-serif text-3xl font-bold md:text-5xl">{landing.features.title}</h2>
               <p className="mt-5 text-lg text-primary/65">{landing.features.subtitle}</p>
             </div>
@@ -269,7 +280,7 @@ function ETTLanding({ t, scrollToHomeContact }) {
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-6 lg:grid-cols-[0.95fr_1.05fr] lg:px-12">
           <RevealOnScroll>
             <div>
-              <p className="text-sm font-semibold uppercase tracking-wider text-primary/50">{landing.hr.kicker}</p>
+              <p className="text-sm font-semibold uppercase tracking-wider text-primary/70">{landing.hr.kicker}</p>
               <h2 className="mt-3 font-serif text-3xl font-bold md:text-5xl">{landing.hr.title}</h2>
               <p className="mt-5 text-lg leading-relaxed text-primary/65">{landing.hr.subtitle}</p>
               <div className="mt-8 inline-flex rounded-2xl bg-primary px-6 py-4 font-semibold text-text-primary">
@@ -300,7 +311,7 @@ function ETTLanding({ t, scrollToHomeContact }) {
         <div className="mx-auto max-w-7xl px-6 lg:px-12">
           <RevealOnScroll>
             <div className="mx-auto max-w-3xl text-center">
-              <p className="text-sm font-semibold uppercase tracking-wider text-primary/50">{landing.pricing.kicker}</p>
+              <p className="text-sm font-semibold uppercase tracking-wider text-primary/70">{landing.pricing.kicker}</p>
               <h2 className="mt-3 font-serif text-3xl font-bold md:text-5xl">{landing.pricing.title}</h2>
               <p className="mt-5 text-lg text-primary/65">{landing.pricing.subtitle}</p>
             </div>
@@ -340,19 +351,20 @@ function ETTLanding({ t, scrollToHomeContact }) {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-background py-24 text-text-primary">
+      <RelatedService t={t} serviceId="saas" />
+      <section className="relative overflow-hidden bg-gradient-to-br from-background to-secondary py-24 text-text-primary">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute left-1/2 top-0 h-96 w-96 -translate-x-1/2 rounded-full bg-accent/10 blur-3xl" />
         </div>
         <div className="relative mx-auto max-w-4xl px-6 text-center">
           <RevealOnScroll>
-            <h2 className="font-serif text-4xl font-bold md:text-5xl">{landing.finalCta.title}</h2>
+            <h2 className="section-heading">{landing.finalCta.title}</h2>
             <p className="mt-5 text-xl text-text-secondary">{landing.finalCta.subtitle}</p>
             <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
-              <button type="button" onClick={scrollToHomeContact} className="rounded-xl bg-accent px-8 py-4 text-sm font-semibold uppercase tracking-wider text-primary">
+              <button type="button" onClick={scrollToHomeContact} className="site-button site-button-primary">
                 {landing.cta.requestDemo}
               </button>
-              <button type="button" onClick={scrollToHomeContact} className="rounded-xl border border-accent/25 px-8 py-4 text-sm font-semibold uppercase tracking-wider">
+              <button type="button" onClick={scrollToHomeContact} className="site-button site-button-outline">
                 {landing.cta.contactUs}
               </button>
               <a href={whatsappUrl} target="_blank" rel="noreferrer" className="rounded-xl border border-accent/50 bg-accent/10 px-8 py-4 text-sm font-semibold uppercase tracking-wider text-text-primary transition-colors hover:bg-accent/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
@@ -385,7 +397,7 @@ export default function ProductDetailLayout({ productKey, liveDemoUrl }) {
   return (
     <div className="pt-20">
       {/* 1) HERO */}
-      <DynamicHeroBackground variant="default" particles={true}>
+      <div className="bg-gradient-to-br from-background to-secondary">
         <section className="relative min-h-[75vh] flex items-center justify-center overflow-hidden">
           <div className="relative max-w-6xl mx-auto px-6 lg:px-12 text-center">
             <RevealOnScroll>
@@ -397,7 +409,7 @@ export default function ProductDetailLayout({ productKey, liveDemoUrl }) {
                 <div className="h-px w-10 bg-gradient-to-l from-transparent to-accent/30" />
               </div>
 
-              <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl font-bold text-text-primary leading-tight">
+              <h1 className="hero-heading text-text-primary">
                 {t(`products.${productKey}.name`)}
               </h1>
 
@@ -415,20 +427,19 @@ export default function ProductDetailLayout({ productKey, liveDemoUrl }) {
                     href={liveDemoUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="relative px-8 py-4 bg-accent text-primary font-sans font-semibold text-sm uppercase tracking-wider rounded group overflow-hidden hover:shadow-2xl transition-all hover:transform hover:scale-[1.02]"
+                    className="site-button site-button-primary"
                   >
                     <span className="relative z-10 inline-flex items-center justify-center gap-2">
                       <MonitorPlay className="w-4 h-4" />
                       {t('products.cta.liveDemo')}
                     </span>
-                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-accent/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 animate-shimmer" />
                   </a>
                 )}
 
                 <button
                   type="button"
                   onClick={() => scrollToId('pricing')}
-                  className="px-8 py-4 bg-accent/10 text-text-primary border border-accent/20 rounded font-sans font-semibold text-sm uppercase tracking-wider hover:bg-accent/15 hover:border-accent/40 transition"
+                  className="site-button site-button-outline"
                 >
                   {t('products.cta.viewPricing')}
                 </button>
@@ -436,7 +447,7 @@ export default function ProductDetailLayout({ productKey, liveDemoUrl }) {
                 <button
                   type="button"
                   onClick={scrollToHomeContact}
-                  className="px-8 py-4 bg-transparent text-text-primary border border-accent/30 rounded font-sans font-semibold text-sm uppercase tracking-wider hover:border-accent/60 transition"
+                  className="site-button site-button-outline"
                 >
                   {t('products.cta.contactUs')}
                 </button>
@@ -450,7 +461,7 @@ export default function ProductDetailLayout({ productKey, liveDemoUrl }) {
             </RevealOnScroll>
           </div>
         </section>
-      </DynamicHeroBackground>
+      </div>
 
       <div className="h-1 bg-gradient-to-r from-transparent via-accent/20 to-transparent" />
 
@@ -472,8 +483,8 @@ export default function ProductDetailLayout({ productKey, liveDemoUrl }) {
               </div>
             </div>
 
-            <div className="mt-10 rounded-xl bg-secondary border border-accent/5 overflow-hidden shadow-2xl shadow-primary/10">
-              <div className="aspect-video w-full flex items-center justify-center bg-[radial-gradient(120%_120%_at_50%_30%,rgba(255,255,255,0.10)_0%,rgba(255,255,255,0)_60%)]">
+            <div className="mt-10 rounded-xl bg-background border border-accent/5 overflow-hidden shadow-2xl shadow-primary/10">
+              <div className="aspect-video w-full flex items-center justify-center bg-gradient-to-br from-white/10 to-transparent">
                 <div className="text-center px-8">
                   <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-accent/10 border border-accent/20 mb-4">
                     <MonitorPlay className="w-6 h-6 text-text-primary" />
@@ -513,9 +524,9 @@ export default function ProductDetailLayout({ productKey, liveDemoUrl }) {
               {(Array.isArray(galleryItems) ? galleryItems : Array.from({ length: 6 })).map((_, idx) => (
                 <div
                   key={idx}
-                  className="group relative rounded-xl bg-secondary border border-accent/5 overflow-hidden shadow-2xl shadow-primary/10 hover:-translate-y-0.5 transition-all duration-500"
+                  className="group relative rounded-xl bg-background border border-accent/5 overflow-hidden shadow-2xl shadow-primary/10 hover:-translate-y-0.5 transition-all duration-500"
                 >
-                  <div className="aspect-[4/3] bg-[linear-gradient(135deg,rgba(255,255,255,0.10),rgba(255,255,255,0.02),rgba(255,255,255,0.08))]" />
+                  <div className="aspect-[4/3] bg-gradient-to-br from-white/10 via-white/[0.02] to-white/[0.08]" />
                   <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
                     <div className="absolute inset-0 bg-gradient-to-t from-primary/40 via-transparent to-transparent" />
                     <div className="absolute bottom-4 left-4 right-4 text-sm text-text-primary/90">
@@ -549,7 +560,7 @@ export default function ProductDetailLayout({ productKey, liveDemoUrl }) {
               </div>
 
               <div className="lg:col-span-7">
-                <div className="rounded-xl bg-secondary border border-accent/5 p-8 md:p-10 shadow-2xl shadow-primary/10 space-y-10">
+                <div className="rounded-xl bg-background border border-accent/5 p-8 md:p-10 shadow-2xl shadow-primary/10 space-y-10">
                   <div>
                     <h3 className="font-serif text-2xl font-bold text-text-primary">
                       {t('products.longDescription.overviewTitle')}
@@ -634,7 +645,7 @@ export default function ProductDetailLayout({ productKey, liveDemoUrl }) {
                 return (
                   <div
                     key={idx}
-                    className="group rounded-xl bg-secondary border border-accent/5 p-8 shadow-2xl shadow-primary/10 hover:-translate-y-0.5 transition-all duration-500"
+                    className="group rounded-xl bg-background border border-accent/5 p-8 shadow-2xl shadow-primary/10 hover:-translate-y-0.5 transition-all duration-500"
                   >
                     <div className="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-accent/10 border border-accent/20 mb-6">
                       <Icon className="w-5 h-5 text-text-primary" />
@@ -682,8 +693,8 @@ export default function ProductDetailLayout({ productKey, liveDemoUrl }) {
                   key={idx}
                   className={`relative rounded-xl border p-8 shadow-2xl transition-all duration-500 ${
                     plan.featured
-                      ? 'bg-secondary border-accent/30 ring-1 ring-accent/20'
-                      : 'bg-secondary border-accent/10'
+                      ? 'bg-background border-accent/30 ring-1 ring-accent/20'
+                      : 'bg-background border-accent/10'
                   }`}
                 >
                   {plan.featured && (
@@ -750,7 +761,7 @@ export default function ProductDetailLayout({ productKey, liveDemoUrl }) {
           <section className="relative py-24 bg-surface text-primary overflow-hidden">
             <div className="max-w-6xl mx-auto px-6 lg:px-12">
               <RevealOnScroll>
-                <div className="rounded-xl bg-secondary border border-accent/5 p-10 md:p-12 shadow-2xl shadow-primary/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+                <div className="rounded-xl bg-background border border-accent/5 p-10 md:p-12 shadow-2xl shadow-primary/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
                   <div>
                     <div className="text-sm font-sans uppercase tracking-wider text-text-secondary/80">
                       {t('products.liveDemo.kicker')}
@@ -782,8 +793,9 @@ export default function ProductDetailLayout({ productKey, liveDemoUrl }) {
 
       <div className="h-1 bg-gradient-to-r from-transparent via-accent/20 to-transparent" />
 
+      <RelatedService t={t} serviceId="webdev" />
       {/* 8) CONTACT CTA */}
-      <section className="relative py-24 bg-background overflow-hidden">
+      <section className="relative py-24 bg-gradient-to-br from-background to-secondary overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
           <div className="absolute top-0 left-1/4 w-96 h-96 bg-accent/3 rounded-full blur-3xl" />
           <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-accent/3 rounded-full blur-3xl" />
@@ -796,7 +808,7 @@ export default function ProductDetailLayout({ productKey, liveDemoUrl }) {
               <Sparkles className="w-5 h-5 text-text-primary/60" />
               <div className="h-px w-8 bg-gradient-to-l from-transparent to-accent/30" />
             </div>
-            <h2 className="font-serif text-4xl md:text-5xl font-bold text-text-primary mb-6">
+            <h2 className="section-heading text-text-primary mb-6">
               {t('products.contactCta.title')}
             </h2>
             <p className="text-xl text-text-secondary mb-10">
@@ -805,10 +817,9 @@ export default function ProductDetailLayout({ productKey, liveDemoUrl }) {
             <button
               type="button"
               onClick={scrollToHomeContact}
-              className="relative px-10 py-4 bg-accent text-primary font-sans font-semibold text-sm uppercase tracking-wider rounded group overflow-hidden hover:shadow-2xl transition-all hover:transform hover:scale-105"
+              className="site-button site-button-primary"
             >
               <span className="relative z-10">{t('products.contactCta.cta')}</span>
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-accent/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 animate-shimmer" />
             </button>
           </RevealOnScroll>
         </div>

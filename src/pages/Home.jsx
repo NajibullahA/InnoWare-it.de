@@ -1,31 +1,24 @@
 import React, { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import emailjs from 'emailjs-com';
 import { useLanguage } from '../contexts/LanguageContext';
 import RevealOnScroll from '../components/RevealOnScroll';
-import ServiceCard from '../components/ServiceCard';
-import DynamicHeroBackground from '../components/DynamicHeroBackground';
+import HomeSections from '../components/HomeSections';
+import ContactMap from '../components/ContactMap';
+import { preferredScrollBehavior } from '../components/scrollBehavior';
 import {
   AlertCircle,
-  ArrowRight,
-  Cloud,
-  Code,
-  Brain,
-  Check,
   CheckCircle2,
-  LineChart,
   Mail,
   MessageCircle,
   Phone,
   Send,
-  Server,
   Sparkles,
 } from 'lucide-react';
 
 const Home = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const location = useLocation();
-  const [selectedService, setSelectedService] = useState('saas');
   const [form, setForm] = useState({
     name: '',
     email: '',
@@ -40,6 +33,10 @@ const Home = () => {
   const contactEmail = 'info@innoware-it.de';
   const contactPhone = '+49 176 41527401';
   const whatsappUrl = 'https://wa.me/4917641527401';
+
+  useEffect(() => {
+    setErrors({});
+  }, [language]);
 
   useEffect(() => {
     const sectionByPath = {
@@ -57,7 +54,7 @@ const Home = () => {
       if (!el) return;
       const yOffset = -80;
       const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
-      window.scrollTo({ top: y, behavior: 'smooth' });
+      window.scrollTo({ top: y, behavior: preferredScrollBehavior() });
     }, 100);
 
     return () => window.clearTimeout(timeout);
@@ -135,358 +132,17 @@ const Home = () => {
         message: '',
       });
       setErrors({});
-      setStatus({ type: 'success', message: t('contact.form.success') });
+      setStatus({ type: 'success', message: 'success' });
     } catch (error) {
-      setStatus({ type: 'error', message: t('contact.form.error') });
+      setStatus({ type: 'error', message: 'error' });
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  const services = [
-    { key: 'saas', icon: Cloud },
-    { key: 'infrastructure', icon: Server },
-    { key: 'webdev', icon: Code },
-    { key: 'ai', icon: Brain },
-    { key: 'consulting', icon: LineChart },
-  ];
-  const selectedServiceDetails = t(`services.${selectedService}.detail`);
-
   return (
     <div id="top">
-      <DynamicHeroBackground variant="default" particles={true}>
-        <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-          <div className="relative max-w-5xl mx-auto px-6 text-center">
-            <RevealOnScroll>
-              <div className="flex items-center justify-center mb-6 space-x-2">
-                <div className="h-px w-12 bg-gradient-to-r from-transparent to-accent/30" />
-                <Sparkles className="w-5 h-5 text-text-primary/60" />
-                <div className="h-px w-12 bg-gradient-to-l from-transparent to-accent/30" />
-              </div>
-            </RevealOnScroll>
-
-            <RevealOnScroll delay={100}>
-              <h1 className="font-serif text-5xl md:text-6xl lg:text-7xl font-bold text-text-primary mb-6 leading-tight animate-slide-down">
-                {t('hero.headline')}
-              </h1>
-            </RevealOnScroll>
-
-            <RevealOnScroll delay={200}>
-              <p className="text-xl md:text-2xl text-text-secondary mb-12 font-light leading-relaxed">
-                {t('hero.subheadline')}
-              </p>
-            </RevealOnScroll>
-
-            <RevealOnScroll delay={400}>
-              <Link
-                to="/contact"
-                className="inline-block px-10 py-4 bg-accent text-primary font-sans font-semibold text-sm uppercase tracking-wider rounded group relative overflow-hidden hover:shadow-2xl transition-all hover:transform hover:scale-105"
-              >
-                <span className="relative z-10">{t('hero.cta')}</span>
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-accent/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 animate-shimmer" />
-              </Link>
-            </RevealOnScroll>
-          </div>
-
-          <div className="absolute bottom-12 left-1/2 transform -translate-x-1/2 animate-bounce">
-            <div className="w-6 h-10 border-2 border-accent/30 rounded-full flex items-start justify-center p-2">
-              <div className="w-1 h-3 bg-accent/50 rounded-full" />
-            </div>
-          </div>
-        </section>
-      </DynamicHeroBackground>
-
-      <div className="h-1 bg-gradient-to-r from-transparent via-accent/20 to-transparent" />
-
-      <section id="solutions" className="relative py-16 bg-surface text-primary overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-0 left-1/2 transform -translate-x-1/2 w-1/2 h-px bg-gradient-to-r from-transparent via-primary/10 to-transparent" />
-        </div>
-
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 relative">
-          <RevealOnScroll>
-            <div className="text-center mb-9">
-              <div className="inline-flex items-center justify-center space-x-2 mb-4">
-                <div className="h-px w-8 bg-gradient-to-r from-transparent to-primary/30" />
-                <span className="text-sm font-sans text-primary uppercase tracking-wider">{t('nav.solutions')}</span>
-                <div className="h-px w-8 bg-gradient-to-l from-transparent to-primary/30" />
-              </div>
-              <h2 className="font-serif text-3xl md:text-4xl font-bold text-primary mb-3">
-                {t('services.title')}
-              </h2>
-              <p className="text-lg text-primary/65">
-                {t('services.subtitle')}
-              </p>
-            </div>
-          </RevealOnScroll>
-
-          <ul className="divide-y divide-primary/10 overflow-hidden rounded-lg border border-primary/10 bg-white md:hidden" aria-label={t('services.title')}>
-            {services.map((service) => (
-              <li key={service.key}>
-                <ServiceCard
-                  serviceKey={service.key}
-                  icon={service.icon}
-                  variant="accordion"
-                  isSelected={selectedService === service.key}
-                  onSelect={() => setSelectedService((current) => current === service.key ? null : service.key)}
-                />
-              </li>
-            ))}
-          </ul>
-
-          <div className="hidden grid-cols-1 gap-3 md:grid md:grid-cols-2 lg:grid-cols-5">
-            {services.map((service) => (
-              <div key={service.key}>
-                <ServiceCard
-                  serviceKey={service.key}
-                  icon={service.icon}
-                  isSelected={selectedService === service.key}
-                  onSelect={() => setSelectedService(service.key)}
-                />
-              </div>
-            ))}
-          </div>
-
-          <section
-            className="mt-5 hidden rounded-xl border border-primary/10 bg-primary/[0.035] p-5 md:block md:p-7"
-            aria-labelledby="service-preview-title"
-            aria-live="polite"
-          >
-            {selectedServiceDetails && <>
-              <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
-              <div>
-                <p className="text-sm font-semibold uppercase text-primary/55">
-                  {t(`services.${selectedService}.name`)}
-                </p>
-                <h3 id="service-preview-title" className="mt-2 text-xl font-bold text-primary md:text-2xl">
-                  {selectedServiceDetails.introTitle}
-                </h3>
-                <p className="mt-3 max-w-3xl leading-relaxed text-primary/70">
-                  {selectedServiceDetails.intro}
-                </p>
-              </div>
-
-              <div className="grid gap-5 sm:grid-cols-2">
-                <div>
-                  <h4 className="font-semibold text-primary">{t('services.previewProblems')}</h4>
-                  <p className="mt-2 text-sm leading-relaxed text-primary/70">
-                    {selectedServiceDetails.problems}
-                  </p>
-                </div>
-                <div>
-                  <h4 className="font-semibold text-primary">{t('services.previewExamples')}</h4>
-                  <p className="mt-2 text-sm leading-relaxed text-primary/70">
-                    {selectedServiceDetails.examples}
-                  </p>
-                </div>
-              </div>
-              </div>
-
-              <Link
-                to={`/services/${selectedService}`}
-                className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-md bg-primary px-5 py-3 text-sm font-semibold text-text-primary transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-              >
-                <span>{t('services.viewDetails')}</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </>}
-          </section>
-        </div>
-      </section>
-
-      <div className="h-1 bg-gradient-to-r from-transparent via-accent/20 to-transparent" />
-
-      <section id="products" className="relative py-20 md:py-24 bg-surface text-primary overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-1/3 right-0 w-96 h-96 bg-primary/3 rounded-full blur-3xl" />
-        </div>
-
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 relative">
-          <RevealOnScroll>
-            <div className="text-center mb-20">
-              <div className="inline-flex items-center justify-center space-x-2 mb-4">
-                <div className="h-px w-8 bg-gradient-to-r from-transparent to-primary/30" />
-                <span className="text-sm font-sans text-primary uppercase tracking-wider">{t('nav.products')}</span>
-                <div className="h-px w-8 bg-gradient-to-l from-transparent to-primary/30" />
-              </div>
-              <h2 className="font-serif text-4xl md:text-5xl font-bold text-primary mb-4">
-                {t('products.title')}
-              </h2>
-            </div>
-          </RevealOnScroll>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <RevealOnScroll>
-              <Link
-                to="/products/lettercraft-3d"
-                className="group relative block h-full overflow-hidden rounded-2xl border border-primary/10 bg-white p-8 shadow-lg shadow-primary/5 transition-all duration-500 hover:-translate-y-1 hover:border-primary/20 hover:shadow-2xl hover:shadow-primary/10"
-              >
-                <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary via-primary/40 to-transparent opacity-70" />
-                <div className="pointer-events-none absolute -right-24 -top-24 h-56 w-56 rounded-full bg-primary/5 blur-3xl" />
-
-                <div className="relative z-10">
-                  <div className="mb-7 flex items-start justify-between gap-5">
-                    <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-accent text-primary shadow-sm transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105">
-                      <Sparkles className="h-7 w-7" aria-hidden="true" />
-                    </div>
-                    <span className="rounded-full border border-primary/10 bg-surface px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary/55">
-                      {t('products.homepageBadge')}
-                    </span>
-                  </div>
-
-                  <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-primary/50">
-                    {t('products.lettercraft3d.tagline')}
-                  </p>
-                  <h3 className="font-serif text-2xl md:text-3xl font-bold text-primary mb-4">
-                    {t('products.lettercraft3d.name')}
-                  </h3>
-                  <p className="text-primary/65 leading-relaxed">
-                    {t('products.lettercraft3d.description')}
-                  </p>
-
-                  <div className="mt-7 flex flex-wrap gap-2">
-                    {(t('products.lettercraft3d.homepageHighlights') || []).slice(0, 3).map((highlight) => (
-                      <span
-                        key={highlight}
-                        className="rounded-full bg-primary/5 px-3 py-1.5 text-xs font-medium text-primary/70 ring-1 ring-primary/10"
-                      >
-                        {highlight}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="mt-8 inline-flex items-center gap-2 rounded-md bg-accent px-5 py-3 text-sm font-semibold uppercase tracking-wider text-primary transition-all duration-300 group-hover:gap-4 group-hover:bg-primary group-hover:text-white">
-                    <span>{t('products.homepageCta')}</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </div>
-                </div>
-              </Link>
-            </RevealOnScroll>
-
-            <RevealOnScroll delay={100}>
-              <Link
-                to="/products/ett"
-                className="group relative block h-full overflow-hidden rounded-2xl border border-primary/10 bg-white p-8 shadow-lg shadow-primary/5 transition-all duration-500 hover:-translate-y-1 hover:border-primary/20 hover:shadow-2xl hover:shadow-primary/10"
-              >
-                <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-primary via-primary/40 to-transparent opacity-70" />
-                <div className="pointer-events-none absolute -right-24 -top-24 h-56 w-56 rounded-full bg-primary/5 blur-3xl" />
-
-                <div className="relative z-10">
-                  <div className="mb-7 flex items-start justify-between gap-5">
-                    <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-accent text-primary shadow-sm transition-transform duration-300 group-hover:-rotate-3 group-hover:scale-105">
-                      <LineChart className="h-7 w-7" aria-hidden="true" />
-                    </div>
-                    <span className="rounded-full border border-primary/10 bg-surface px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary/55">
-                      {t('products.homepageBadge')}
-                    </span>
-                  </div>
-
-                  <p className="mb-3 text-sm font-semibold uppercase tracking-wider text-primary/50">
-                    {t('products.ett.tagline')}
-                  </p>
-                  <h3 className="font-serif text-2xl md:text-3xl font-bold text-primary mb-4">
-                    {t('products.ett.name')}
-                  </h3>
-                  <p className="text-primary/65 leading-relaxed">
-                    {t('products.ett.description')}
-                  </p>
-
-                  <div className="mt-7 flex flex-wrap gap-2">
-                    {(t('products.ett.homepageHighlights') || []).slice(0, 3).map((highlight) => (
-                      <span
-                        key={highlight}
-                        className="rounded-full bg-primary/5 px-3 py-1.5 text-xs font-medium text-primary/70 ring-1 ring-primary/10"
-                      >
-                        {highlight}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="mt-8 inline-flex items-center gap-2 rounded-md bg-accent px-5 py-3 text-sm font-semibold uppercase tracking-wider text-primary transition-all duration-300 group-hover:gap-4 group-hover:bg-primary group-hover:text-white">
-                    <span>{t('products.homepageCta')}</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </div>
-                </div>
-              </Link>
-            </RevealOnScroll>
-          </div>
-        </div>
-      </section>
-
-      <div className="h-1 bg-gradient-to-r from-transparent via-accent/20 to-transparent" />
-
-      <section id="about" className="relative py-20 md:py-24 bg-surface text-primary overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute -top-24 -left-24 w-80 h-80 bg-primary/5 rounded-full blur-3xl" />
-          <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
-        </div>
-
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 relative">
-          <RevealOnScroll>
-            <div className="grid grid-cols-1 lg:grid-cols-[1.03fr_0.97fr] gap-12 lg:gap-16 items-center">
-              <div>
-                <div className="inline-flex items-center space-x-3 mb-6">
-                  <Sparkles className="w-5 h-5 text-accent" />
-                  <div className="h-px w-16 bg-gradient-to-r from-primary/30 to-transparent" />
-                </div>
-
-                <h2 className="font-serif text-4xl md:text-5xl font-bold text-primary tracking-tight">
-                  {t('about.title')}
-                </h2>
-
-                <p className="mt-6 text-lg md:text-xl text-primary/65 leading-relaxed max-w-3xl">
-                  {t('about.description')}
-                </p>
-
-                <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {(t('about.strengths') || []).map((item) => (
-                    <div
-                      key={item.title}
-                      className="group rounded-lg border border-primary/10 bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/60 hover:shadow-md"
-                    >
-                      <div className="mb-4 inline-flex h-9 w-9 items-center justify-center rounded-md bg-pale-blue">
-                        <Check className="h-4 w-4 text-accent" />
-                      </div>
-                      <h3 className="font-serif text-xl font-bold text-primary">
-                        {item.title}
-                      </h3>
-                      <p className="mt-2 text-primary/65 leading-relaxed">
-                        {item.description}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="relative">
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/15 via-primary/5 to-transparent blur-2xl" />
-                <div className="relative rounded-3xl border border-primary/10 bg-white/65 backdrop-blur-md p-4 shadow-2xl shadow-primary/10">
-                  <div className="overflow-hidden rounded-2xl border border-primary/10 bg-primary/5">
-                    <img
-                      src="/about-image.png"
-                      alt={t('about.imageAlt')}
-                      className="w-full h-auto rounded-xl object-cover"
-                      loading="lazy"
-                      width="1200"
-                      height="900"
-                    />
-                  </div>
-                  <div className="absolute -bottom-6 left-6 right-6 rounded-2xl border border-primary/10 bg-white/90 p-5 shadow-xl shadow-primary/10 backdrop-blur">
-                    <p className="text-sm font-semibold uppercase tracking-wider text-primary/50">
-                      {t('about.visualBadge')}
-                    </p>
-                    <p className="mt-2 text-primary/75 leading-relaxed">
-                      {t('about.visualText')}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </RevealOnScroll>
-        </div>
-      </section>
-
-      <div className="h-1 bg-gradient-to-r from-transparent via-accent/20 to-transparent" />
+      <HomeSections />
 
       <section id="contact" className="relative py-20 md:py-24 bg-background overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
@@ -508,10 +164,13 @@ const Home = () => {
               <p className="text-lg md:text-xl text-text-secondary leading-relaxed">
                 {t('contact.description')}
               </p>
+              <h3 className="mt-8 text-xl font-bold">{t('serviceArea.title')}</h3>
+              <p className="mt-3 text-lg leading-relaxed text-white/85">{t('serviceArea.description')}</p>
+              <a href="#contact-form" className="site-button site-button-primary mt-7">{t('contact.cta')}</a>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-[0.85fr_1.15fr] gap-8 lg:gap-10 items-stretch">
-              <div className="rounded-2xl border border-accent/10 bg-secondary/80 p-7 md:p-9 shadow-2xl shadow-primary/30 backdrop-blur">
+              <div className="rounded-2xl border border-accent/10 bg-white/5 p-7 md:p-9 shadow-2xl shadow-primary/30 backdrop-blur">
                 <div className="mb-8">
                   <p className="text-sm font-sans uppercase tracking-wider text-text-secondary mb-3">
                     {t('contact.info.kicker')}
@@ -567,12 +226,11 @@ const Home = () => {
                   </a>
                 </div>
 
-                <div className="mt-8 rounded-xl border border-accent/10 bg-accent/5 p-4 text-sm text-text-secondary">
-                  {t('contact.info.responseNote')}
-                </div>
+                <ContactMap />
               </div>
 
               <form
+                id="contact-form"
                 onSubmit={handleContactSubmit}
                 className="rounded-2xl border border-accent/10 bg-surface p-7 md:p-9 text-primary shadow-2xl shadow-primary/30"
                 noValidate
@@ -592,10 +250,10 @@ const Home = () => {
                       required
                       aria-invalid={Boolean(errors.name)}
                       aria-describedby={errors.name ? 'contact-name-error' : undefined}
-                      className="w-full rounded-xl border border-primary/10 bg-white px-4 py-3 text-primary shadow-sm transition-all duration-300 placeholder:text-primary/35 focus:border-primary/30 focus:outline-none focus:ring-4 focus:ring-primary/10"
+                      className="w-full rounded-xl border border-primary/10 bg-white px-4 py-3 text-primary shadow-sm transition-all duration-300 placeholder:text-primary/65 focus:border-primary/30 focus:outline-none focus:ring-4 focus:ring-primary/10"
                     />
                     {errors.name && (
-                      <p id="contact-name-error" className="mt-2 text-sm text-red-600">
+                      <p id="contact-name-error" className="mt-2 text-sm font-semibold text-primary">
                         {errors.name}
                       </p>
                     )}
@@ -615,10 +273,10 @@ const Home = () => {
                       required
                       aria-invalid={Boolean(errors.email)}
                       aria-describedby={errors.email ? 'contact-email-error' : undefined}
-                      className="w-full rounded-xl border border-primary/10 bg-white px-4 py-3 text-primary shadow-sm transition-all duration-300 placeholder:text-primary/35 focus:border-primary/30 focus:outline-none focus:ring-4 focus:ring-primary/10"
+                      className="w-full rounded-xl border border-primary/10 bg-white px-4 py-3 text-primary shadow-sm transition-all duration-300 placeholder:text-primary/65 focus:border-primary/30 focus:outline-none focus:ring-4 focus:ring-primary/10"
                     />
                     {errors.email && (
-                      <p id="contact-email-error" className="mt-2 text-sm text-red-600">
+                      <p id="contact-email-error" className="mt-2 text-sm font-semibold text-primary">
                         {errors.email}
                       </p>
                     )}
@@ -635,7 +293,7 @@ const Home = () => {
                       value={form.phone}
                       onChange={handleContactChange}
                       placeholder={t('contact.form.phonePlaceholder')}
-                      className="w-full rounded-xl border border-primary/10 bg-white px-4 py-3 text-primary shadow-sm transition-all duration-300 placeholder:text-primary/35 focus:border-primary/30 focus:outline-none focus:ring-4 focus:ring-primary/10"
+                      className="w-full rounded-xl border border-primary/10 bg-white px-4 py-3 text-primary shadow-sm transition-all duration-300 placeholder:text-primary/65 focus:border-primary/30 focus:outline-none focus:ring-4 focus:ring-primary/10"
                     />
                   </div>
 
@@ -650,7 +308,7 @@ const Home = () => {
                       value={form.company}
                       onChange={handleContactChange}
                       placeholder={t('contact.form.companyPlaceholder')}
-                      className="w-full rounded-xl border border-primary/10 bg-white px-4 py-3 text-primary shadow-sm transition-all duration-300 placeholder:text-primary/35 focus:border-primary/30 focus:outline-none focus:ring-4 focus:ring-primary/10"
+                      className="w-full rounded-xl border border-primary/10 bg-white px-4 py-3 text-primary shadow-sm transition-all duration-300 placeholder:text-primary/65 focus:border-primary/30 focus:outline-none focus:ring-4 focus:ring-primary/10"
                     />
                   </div>
                 </div>
@@ -669,10 +327,10 @@ const Home = () => {
                     required
                     aria-invalid={Boolean(errors.message)}
                     aria-describedby={errors.message ? 'contact-message-error' : undefined}
-                    className="w-full resize-none rounded-xl border border-primary/10 bg-white px-4 py-3 text-primary shadow-sm transition-all duration-300 placeholder:text-primary/35 focus:border-primary/30 focus:outline-none focus:ring-4 focus:ring-primary/10"
+                    className="w-full resize-none rounded-xl border border-primary/10 bg-white px-4 py-3 text-primary shadow-sm transition-all duration-300 placeholder:text-primary/65 focus:border-primary/30 focus:outline-none focus:ring-4 focus:ring-primary/10"
                   />
                   {errors.message && (
-                    <p id="contact-message-error" className="mt-2 text-sm text-red-600">
+                    <p id="contact-message-error" className="mt-2 text-sm font-semibold text-primary">
                       {errors.message}
                     </p>
                   )}
@@ -683,7 +341,7 @@ const Home = () => {
                     className={`mt-6 flex items-start gap-3 rounded-xl border p-4 text-sm ${
                       status.type === 'success'
                         ? 'border-accent/30 bg-pale-blue text-primary'
-                        : 'border-red-200 bg-red-50 text-red-700'
+                        : 'border-primary/30 bg-pale-blue text-primary'
                     }`}
                     role="status"
                     aria-live="polite"
@@ -693,7 +351,7 @@ const Home = () => {
                     ) : (
                       <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
                     )}
-                    <span>{status.message}</span>
+                    <span>{t(`contact.form.${status.message}`)}</span>
                   </div>
                 )}
 
@@ -701,7 +359,7 @@ const Home = () => {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="group relative inline-flex items-center justify-center gap-2 rounded-md bg-accent px-7 py-4 text-sm font-semibold uppercase tracking-wider text-primary shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-white focus:outline-none focus:ring-4 focus:ring-accent/25 disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0"
+                    className="group relative inline-flex items-center justify-center gap-2 rounded-md bg-accent px-7 py-4 text-sm font-semibold uppercase tracking-wider text-primary shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary hover:text-white focus:outline-none focus:ring-4 focus:ring-accent/25 disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0"
                   >
                     <Send className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
                     <span>{isSubmitting ? t('contact.form.sending') : t('contact.form.submit')}</span>

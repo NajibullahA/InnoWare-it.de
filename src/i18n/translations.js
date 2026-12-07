@@ -1,9 +1,14 @@
+import { stage2 } from './stage2.js';
+
 export const translations = {
   de: {
+    stage2: stage2.de,
     nav: {
       solutions: 'Leistungen',
+      technologies: 'Technologien',
       products: 'Produkte',
       about: 'Über uns',
+      careers: 'Karriere',
       contact: 'Kontakt',
       openMenu: 'Menü öffnen',
       closeMenu: 'Menü schließen',
@@ -12,15 +17,62 @@ export const translations = {
     },
 
     hero: {
-      headline: 'IT, die Ihren Arbeitsalltag einfacher macht',
-      subheadline: 'Individuelle Software, zuverlässiger IT-Support und passende digitale Lösungen für Unternehmen und Selbstständige.',
+      headline: 'Softwareentwicklung und IT-Services. Online und vor Ort.',
+      subheadline: 'Softwareentwicklung, KI und IT-Services für Unternehmen: Von unserem Standort Hagen aus arbeiten wir digital und vor Ort – in Europa und weltweit.',
       cta: 'Projekt besprechen',
     },
 
+    home: {
+      company: 'Unternehmen',
+      legal: 'Rechtliches',
+      location: 'Hagen, Nordrhein-Westfalen',
+      explore: 'Leistungen entdecken',
+      introduction: 'Technologie mit Blick auf Ihr Geschäft.',
+      technologiesTitle: 'Frameworks & Technologien',
+      technologiesIntro: 'Wir wählen Technologien passend zu den Anforderungen Ihres Projekts – nicht nach einem starren Baukasten.',
+      categories: ['Frontend & Web', 'Mobile', 'Backend & APIs', 'Datenbanken & Cloud', 'DevOps & Infrastruktur', 'E-Commerce & Plattformen'],
+      roles: [
+        ['Web-Anwendungen', 'Benutzeroberflächen', 'Interaktive Oberflächen', 'Web-Oberflächen', 'Typsichere Entwicklung', 'Templates für Webanwendungen'],
+        ['iOS-Anwendungen', 'Android-Anwendungen', 'Plattformübergreifende Apps', 'Hybride Apps'],
+        ['Serverseitige Anwendungen', 'Web-Backend', 'PHP-Anwendungen', 'Backend und Automatisierung', 'Flexible Datenschnittstellen'],
+        ['Relationale Datenbank', 'Cloud-Dienste und Daten'],
+        ['Containerisierung', 'Container-Orchestrierung'],
+        ['Online-Shops', 'E-Commerce-Plattform', 'Videokonferenzen'],
+      ],
+    },
+
+    careers: {
+      title: 'Karriere bei InnoWare',
+      intro: 'Schön, dass Sie sich für InnoWare IT Services interessieren.',
+      openings: 'Offene Stellen',
+      message: 'Aktuell haben wir keine offenen Stellen. Bitte schauen Sie regelmäßig auf dieser Seite vorbei.',
+      contact: 'Allgemeine Anfrage senden',
+    },
+    serviceArea: {
+      title: 'Zusammenarbeit ohne Grenzen',
+      description: 'Von Hagen aus arbeiten wir mit Unternehmen online und vor Ort zusammen – in Europa und weltweit.',
+    },
+    map: {
+      title: 'InnoWare IT Services auf Google Maps',
+      note: 'Beim Laden der Karte werden Inhalte von Google abgerufen.',
+      load: 'Karte laden',
+    },
+    deliveryFlow: {
+      title: 'Von der Idee bis zum Einsatz',
+      relatedService: 'Passende Leistung',
+      technologies: 'Mögliche Technologien – je nach Projekt',
+      stages: [
+        { title: 'Beratung', description: 'Wir sprechen über Ihre Ziele, die Ausgangslage und die Aufgaben, bei denen Sie Unterstützung benötigen.' },
+        { title: 'Konzept', description: 'Wir entwickeln ein passendes Konzept und stimmen Umfang und nächste Schritte mit Ihnen ab.' },
+        { title: 'Entwicklung', description: 'Wir setzen die vereinbarten Maßnahmen um und berücksichtigen Ihr Feedback.' },
+        { title: 'Launch', description: 'Wir stimmen die Bereitstellung ab und prüfen gemeinsam die nächsten Schritte.' },
+        { title: 'Betreuung & Weiterentwicklung', description: 'Bei Bedarf besprechen wir Unterstützung, Pflege und sinnvolle nächste Schritte.' },
+      ],
+    },
     seo: {
       defaultTitle: 'InnoWare IT Services | Webentwicklung, IT-Support & Software',
       defaultDescription:
-        'InnoWare IT Services entwickelt moderne Websites, individuelle Software, KI-Automatisierung und zuverlässige IT-Services für Unternehmen in Deutschland.',
+        'InnoWare IT Services aus Hagen entwickelt Websites, individuelle Software und KI-Lösungen und bietet IT-Services online und vor Ort.',
       defaultKeywords: ['InnoWare IT Services', 'Webentwicklung', 'digitale Lösungen', 'IT Services', 'KI Automatisierung', 'Softwareentwicklung'],
       primaryNavigation: 'Hauptnavigation',
       serviceTitleSuffix: 'InnoWare IT Services',
@@ -36,8 +88,8 @@ export const translations = {
       },
       pages: {
         '/': {
-          title: 'InnoWare IT Services | Webentwicklung, IT-Support & Software',
-          description: 'InnoWare entwickelt Websites und Online-Software, unterstützt Unternehmen bei IT-Fragen und setzt passende KI-Lösungen um.',
+          title: 'Softwareentwicklung & IT-Services aus Hagen | InnoWare',
+          description: 'InnoWare aus Hagen entwickelt Software und KI-Lösungen und bietet IT-Services für Unternehmen – online und vor Ort, weltweit.',
           keywords: ['Webentwicklung', 'IT-Support', 'Online-Software', 'KI-Lösungen', 'IT-Beratung'],
         },
         '/services': {
@@ -56,9 +108,14 @@ export const translations = {
           keywords: ['InnoWare', 'IT Agentur', 'digitale Produktentwicklung', 'Software Agentur'],
         },
         '/contact': {
-          title: 'Kontakt | Projektanfrage an InnoWare IT Services',
-          description: 'Kontaktieren Sie InnoWare für Webentwicklung, KI-Automatisierung, IT-Beratung oder digitale Produktentwicklung. Wir melden uns schnell zurück.',
+          title: 'Kontakt für Software & IT | InnoWare aus Hagen',
+          description: 'Kontaktieren Sie InnoWare aus Hagen für Softwareentwicklung, IT-Support, KI-Lösungen und IT-Beratung – online und vor Ort.',
           keywords: ['Kontakt IT Services', 'Webentwicklung Anfrage', 'Software Projekt', 'IT Beratung Kontakt'],
+        },
+        '/careers': {
+          title: 'Karriere bei InnoWare IT Services in Hagen',
+          description: 'Informationen zu offenen Stellen und Karrieremöglichkeiten bei InnoWare IT Services in Hagen.',
+          keywords: ['Karriere InnoWare', 'Stellen Hagen'],
         },
         '/impressum': {
           title: 'Impressum | InnoWare IT Services',
@@ -132,8 +189,8 @@ export const translations = {
       webdev: {
         name: 'Websites & individuelle Software',
         summary: 'Moderne Websites und maßgeschneiderte Webanwendungen für Ihre Kunden und internen Abläufe.',
-        seoTitle: 'Webentwicklung & individuelle Software | InnoWare IT Services',
-        seoDescription: 'InnoWare erstellt professionelle Websites und individuelle Webanwendungen für Unternehmen, abgestimmt auf Zielgruppe und Arbeitsabläufe.',
+        seoTitle: 'Webentwicklung & Individualsoftware aus Hagen | InnoWare',
+        seoDescription: 'InnoWare aus Hagen entwickelt Websites und individuelle Anwendungen für Unternehmen – online und vor Ort.',
         seoKeywords: ['Webentwicklung für Unternehmen', 'individuelle Software', 'Webanwendungen', 'Website erstellen lassen'],
         hero: 'Websites und Software nach Maß',
         description: 'Wir erstellen Websites und webbasierte Anwendungen, die Informationen verständlich vermitteln und konkrete Aufgaben erleichtern. Umfang und Funktionen richten sich nach Ihren Zielen und den Menschen, die die Lösung nutzen.',
@@ -230,8 +287,8 @@ export const translations = {
       consulting: {
         name: 'IT-Beratung',
         summary: 'Verständliche Orientierung zu IT, Software und den nächsten sinnvollen Schritten.',
-        seoTitle: 'IT-Beratung für Unternehmen | InnoWare IT Services',
-        seoDescription: 'InnoWare berät Unternehmen zu IT-Strategie, geeigneter Software und digitalen Abläufen und hilft, Maßnahmen sinnvoll zu priorisieren.',
+        seoTitle: 'IT-Beratung für Unternehmen | InnoWare aus Hagen',
+        seoDescription: 'InnoWare aus Hagen berät Unternehmen zu IT-Strategie, Software und digitalen Abläufen – online und vor Ort.',
         seoKeywords: ['IT-Beratung für Unternehmen', 'IT-Strategie', 'Digitalisierung Beratung', 'IT-Prozessoptimierung'],
         hero: 'IT-Beratung mit klarem nächsten Schritt',
         description: 'Wir helfen Ihnen, Ihre IT-Situation einzuordnen, Optionen verständlich abzuwägen und Maßnahmen passend zu Ihren Zielen zu planen.',
@@ -642,7 +699,8 @@ export const translations = {
       title: 'Digitale Lösungen, die zu Ihrem Unternehmen passen',
       description:
         'InnoWare IT Services unterstützt Unternehmen bei Websites, individueller Software, IT-Support und digitalen Vorhaben. Wir klären gemeinsam den Bedarf und entwickeln passende Lösungen für konkrete Aufgaben im Arbeitsalltag.',
-      imageAlt: 'Digitale Lösungen von InnoWare',
+      imageAlt: 'Illustration einer Softwareplattform mit Dashboard, Code, Chatbot, mobiler App und Cloud, verbunden mit Technologien.',
+      highlightTechnology: 'Technologie in der Illustration hervorheben',
       visualBadge: 'Beratung, Entwicklung & IT-Support',
       visualText: 'Wir besprechen Ihre Anforderungen und arbeiten mit Ihnen an einer passenden digitalen oder technischen Lösung.',
       strengths: [
@@ -749,10 +807,13 @@ footer: {
   },
 
   en: {
+    stage2: stage2.en,
     nav: {
       solutions: 'Services',
+      technologies: 'Technologies',
       products: 'Products',
       about: 'About Us',
+      careers: 'Careers',
       contact: 'Contact',
       openMenu: 'Open menu',
       closeMenu: 'Close menu',
@@ -761,15 +822,62 @@ footer: {
     },
 
     hero: {
-      headline: 'IT that makes everyday work easier',
-      subheadline: 'Custom software, dependable IT support, and practical digital solutions for businesses and entrepreneurs.',
+      headline: 'Software development and IT services. Online and on-site.',
+      subheadline: 'Software development, AI and IT services for businesses. Based in Hagen, we work remotely and on-site, across Europe and worldwide.',
       cta: 'Discuss a project',
     },
 
+    home: {
+      company: 'Company',
+      legal: 'Legal',
+      location: 'Hagen, North Rhine-Westphalia',
+      explore: 'Explore our services',
+      introduction: 'Technology with your business in mind.',
+      technologiesTitle: 'Frameworks & Technologies',
+      technologiesIntro: 'We choose technologies to suit the needs of each project, rather than relying on a fixed toolkit.',
+      categories: ['Frontend & Web', 'Mobile', 'Backend & APIs', 'Databases & Cloud', 'DevOps & Infrastructure', 'E-Commerce & Platforms'],
+      roles: [
+        ['Web applications', 'User interfaces', 'Interactive interfaces', 'Web interfaces', 'Type-safe development', 'Web application templates'],
+        ['iOS applications', 'Android applications', 'Cross-platform apps', 'Hybrid apps'],
+        ['Server-side applications', 'Web backends', 'PHP applications', 'Backend and automation', 'Flexible data APIs'],
+        ['Relational database', 'Cloud services and data'],
+        ['Containerization', 'Container orchestration'],
+        ['Online stores', 'E-commerce platform', 'Video conferencing'],
+      ],
+    },
+
+    careers: {
+      title: 'Careers at InnoWare',
+      intro: 'Thank you for your interest in InnoWare IT Services.',
+      openings: 'Open positions',
+      message: 'We currently have no open positions. Please check this page regularly.',
+      contact: 'Send a general enquiry',
+    },
+    serviceArea: {
+      title: 'Working together across borders',
+      description: 'From our base in Hagen, we work with businesses online and on-site, across Europe and worldwide.',
+    },
+    map: {
+      title: 'InnoWare IT Services on Google Maps',
+      note: 'Loading the map retrieves content from Google.',
+      load: 'Load map',
+    },
+    deliveryFlow: {
+      title: 'From idea to launch',
+      relatedService: 'Related service',
+      technologies: 'Possible technologies, depending on the project',
+      stages: [
+        { title: 'Consultation', description: 'We talk through your goals, current situation and the tasks you need help with.' },
+        { title: 'Concept', description: 'We develop a suitable concept and agree the scope and next steps with you.' },
+        { title: 'Development', description: 'We carry out the agreed work and take your feedback into account.' },
+        { title: 'Launch', description: 'We agree how to make the solution available and discuss the next steps together.' },
+        { title: 'Support & improvement', description: 'If needed, we discuss support, maintenance and useful next steps.' },
+      ],
+    },
     seo: {
       defaultTitle: 'InnoWare IT Services | Web Development, IT Support & Software',
       defaultDescription:
-        'InnoWare IT Services builds modern websites, custom software, AI automation, and reliable IT services for ambitious businesses in Germany.',
+        'Based in Hagen, InnoWare IT Services develops websites, custom software and AI solutions and provides IT services online and on-site.',
       defaultKeywords: ['InnoWare IT Services', 'web development', 'digital solutions', 'IT services', 'AI automation', 'software development'],
       primaryNavigation: 'Primary navigation',
       serviceTitleSuffix: 'InnoWare IT Services',
@@ -785,8 +893,8 @@ footer: {
       },
       pages: {
         '/': {
-          title: 'InnoWare IT Services | Web Development, IT Support & Software',
-          description: 'InnoWare builds websites and online software, helps businesses with IT support, and develops practical AI solutions.',
+          title: 'Software Development & IT Services from Hagen | InnoWare',
+          description: 'Based in Hagen, InnoWare develops software and AI solutions and provides IT services to businesses online and on-site worldwide.',
           keywords: ['web development', 'IT support', 'online software', 'AI solutions', 'IT consulting'],
         },
         '/services': {
@@ -805,9 +913,14 @@ footer: {
           keywords: ['InnoWare', 'IT agency', 'digital product development', 'software agency'],
         },
         '/contact': {
-          title: 'Contact | Start a Project with InnoWare IT Services',
-          description: 'Contact InnoWare for web development, AI automation, IT consulting, or digital product development. We usually respond quickly.',
+          title: 'Contact for Software & IT | InnoWare in Hagen',
+          description: 'Contact InnoWare in Hagen about software development, IT support, AI solutions and IT consulting online and on-site.',
           keywords: ['contact IT services', 'web development inquiry', 'software project', 'IT consulting contact'],
+        },
+        '/careers': {
+          title: 'Careers at InnoWare IT Services in Hagen',
+          description: 'Information about open positions and careers at InnoWare IT Services in Hagen, Germany.',
+          keywords: ['InnoWare careers', 'jobs Hagen'],
         },
         '/impressum': {
           title: 'Legal Notice | InnoWare IT Services',
@@ -879,8 +992,8 @@ footer: {
       webdev: {
         name: 'Websites & Custom Software',
         summary: 'Modern websites and tailored web applications for your customers and internal workflows.',
-        seoTitle: 'Web Development & Custom Software | InnoWare IT Services',
-        seoDescription: 'InnoWare builds professional websites and custom web applications for businesses, shaped around their audience and workflows.',
+        seoTitle: 'Web Development & Custom Software from Hagen | InnoWare',
+        seoDescription: 'Based in Hagen, InnoWare builds websites and custom applications for businesses, working online and on-site.',
         seoKeywords: ['business web development', 'custom software', 'web applications', 'website development'],
         hero: 'Websites and software built to fit',
         description: 'We create websites and web-based applications that explain information clearly and make specific tasks easier. The scope and features depend on your goals and the people who will use the solution.',
@@ -975,8 +1088,8 @@ footer: {
       consulting: {
         name: 'IT Consulting',
         summary: 'Clear guidance on IT, software, and practical next steps for your business.',
-        seoTitle: 'IT Consulting for Businesses | InnoWare IT Services',
-        seoDescription: 'InnoWare advises businesses on IT strategy, software choices, and digital workflows, helping prioritize practical next steps.',
+        seoTitle: 'IT Consulting for Businesses | InnoWare in Hagen',
+        seoDescription: 'Based in Hagen, InnoWare advises businesses on IT strategy, software and digital workflows, online and on-site.',
         seoKeywords: ['IT consulting for businesses', 'IT strategy', 'digital transformation consulting', 'IT process improvement'],
         hero: 'IT consulting with a clear next step',
         description: 'We help you understand your current IT setup, compare options in plain language, and plan measures that support your goals.',
@@ -1221,7 +1334,7 @@ footer: {
         tagline: 'Workforce management for multiple locations.',
         description: 'All-in-one attendance, HR, and reporting system with no hardware, no app, and no installation costs.',
         homepageHighlights: ['QR + PIN', 'Multi-location', 'HR & reports'],
-        seoKeywords: ['employee time tracking system Germany', 'workforce management software NRW', 'attendance tracking software', 'HR management system for businesses', 'time tracking for multiple locations'],
+        seoKeywords: ['employee time tracking system', 'workforce management software', 'attendance tracking software', 'HR management system for businesses', 'time tracking for multiple locations'],
         landing: {
           cta: {
             requestDemo: 'Request Demo',
@@ -1272,7 +1385,7 @@ footer: {
           features: {
             kicker: 'Features',
             title: 'Attendance, HR, and reporting in one system',
-            subtitle: 'ETT replaces scattered spreadsheets, manual checks, and disconnected tools with workforce management software built for NRW, Germany, and growing multi-location businesses.',
+            subtitle: 'ETT brings time tracking and employee information together for businesses with teams across multiple locations.',
             items: [
               { title: 'Multi-Branch Management', description: 'Manage branches, teams, and locations centrally with a clean structure.' },
               { title: 'Employee Management', description: 'Keep employees, PINs, roles, and profile data organized and easy to find.' },
@@ -1386,7 +1499,8 @@ footer: {
       title: 'Digital solutions that fit your business',
       description:
         'InnoWare IT Services helps businesses with websites, custom software, IT support, and digital projects. We clarify the need together and develop suitable solutions for practical tasks in your day-to-day work.',
-      imageAlt: 'Digital Solutions by InnoWare',
+      imageAlt: 'Illustration of a software platform with a dashboard, code, chatbot, mobile app and cloud, connected to technologies.',
+      highlightTechnology: 'Highlight technology in the illustration',
       visualBadge: 'Consulting, development & IT support',
       visualText: 'We discuss your requirements and work with you on a suitable digital or technical solution.',
       strengths: [
