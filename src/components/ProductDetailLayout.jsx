@@ -73,7 +73,7 @@ function ETTLanding({ t, scrollToHomeContact }) {
     <div className="pt-20 bg-surface text-primary">
       <section className="relative overflow-hidden bg-gradient-to-br from-background to-secondary py-24 md:py-32">
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute -top-32 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-accent/10 blur-3xl" />
+          <div className="absolute -top-32 left-1/2 h-96 w-96 max-w-full sm:max-w-none -translate-x-1/2 rounded-full bg-accent/10 blur-3xl" />
           <div className="absolute bottom-0 right-0 h-80 w-80 rounded-full bg-accent/5 blur-3xl" />
         </div>
 
@@ -354,7 +354,7 @@ function ETTLanding({ t, scrollToHomeContact }) {
       <RelatedService t={t} serviceId="saas" />
       <section className="relative overflow-hidden bg-gradient-to-br from-background to-secondary py-24 text-text-primary">
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute left-1/2 top-0 h-96 w-96 -translate-x-1/2 rounded-full bg-accent/10 blur-3xl" />
+          <div className="absolute left-1/2 top-0 h-96 w-96 max-w-full sm:max-w-none -translate-x-1/2 rounded-full bg-accent/10 blur-3xl" />
         </div>
         <div className="relative mx-auto max-w-4xl px-6 text-center">
           <RevealOnScroll>
@@ -669,7 +669,7 @@ export default function ProductDetailLayout({ productKey, liveDemoUrl }) {
       {/* 6) PRICING */}
       <section id="pricing" className="relative py-24 bg-background overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-0 left-1/4 w-96 h-96 bg-accent/3 rounded-full blur-3xl" />
+          <div className="absolute top-0 left-1/4 w-96 max-w-[75%] sm:max-w-none h-96 bg-accent/3 rounded-full blur-3xl" />
           <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-accent/3 rounded-full blur-3xl" />
         </div>
 
@@ -797,7 +797,7 @@ export default function ProductDetailLayout({ productKey, liveDemoUrl }) {
       {/* 8) CONTACT CTA */}
       <section className="relative py-24 bg-gradient-to-br from-background to-secondary overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-0 left-1/4 w-96 h-96 bg-accent/3 rounded-full blur-3xl" />
+          <div className="absolute top-0 left-1/4 w-96 max-w-[75%] sm:max-w-none h-96 bg-accent/3 rounded-full blur-3xl" />
           <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-accent/3 rounded-full blur-3xl" />
         </div>
 
