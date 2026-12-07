@@ -37,6 +37,8 @@ body {
   font-size: 1rem;
   line-height: 1.6;
   letter-spacing: 0;
+  overflow-wrap: break-word;
+  hyphens: auto;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   @apply bg-background text-text-primary;
@@ -53,7 +55,13 @@ section[id], #contact-form { scroll-margin-top: 6rem; }
 .site-section { padding-block: clamp(5rem, 9vw, 8rem); }
 .section-heading { font-size: clamp(2.25rem, 4vw, 4rem); line-height: 1.1; letter-spacing: -0.035em; font-weight: 700; }
 .hero-heading { font-size: clamp(3rem, 6vw, 5.75rem); line-height: 1.04; letter-spacing: -0.045em; font-weight: 700; }
-.site-button { display: inline-flex; min-height: 3rem; align-items: center; justify-content: center; gap: .6rem; border-radius: .5rem; padding: .8rem 1.25rem; font-weight: 600; transition: background-color .2s, color .2s, border-color .2s; }
+.site-button { display: inline-flex; min-height: 3rem; max-width: 100%; align-items: center; justify-content: center; gap: .6rem; border-radius: .5rem; padding: .8rem 1.25rem; text-align: center; white-space: normal; font-weight: 600; transition: background-color .2s, color .2s, border-color .2s; }
+@media (max-width: 767px) {
+  .hero-heading { font-size: clamp(1.75rem, 7.8vw, 3rem); }
+  .section-heading { font-size: clamp(1.75rem, 7vw, 2.25rem); }
+  :where(h1, h2, h3, h4) { overflow-wrap: break-word; hyphens: auto; }
+  :where(.grid, .flex) > * { min-width: 0; }
+}
 .site-button-primary { background: var(--accent); color: var(--navy); }
 .site-button-primary:hover { background: var(--white); }
 .site-button-primary.site-button-on-white:hover { background: var(--navy); color: var(--white); }

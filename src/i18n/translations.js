@@ -17,7 +17,7 @@ export const translations = {
     },
 
     hero: {
-      headline: 'Softwareentwicklung und IT-Services. Online und vor Ort.',
+      headline: 'Software\u00adentwicklung und IT-Services. Online und vor Ort.',
       subheadline: 'Softwareentwicklung, KI und IT-Services für Unternehmen: Von unserem Standort Hagen aus arbeiten wir digital und vor Ort – in Europa und weltweit.',
       cta: 'Projekt besprechen',
     },
@@ -66,7 +66,7 @@ export const translations = {
         { title: 'Konzept', description: 'Wir entwickeln ein passendes Konzept und stimmen Umfang und nächste Schritte mit Ihnen ab.' },
         { title: 'Entwicklung', description: 'Wir setzen die vereinbarten Maßnahmen um und berücksichtigen Ihr Feedback.' },
         { title: 'Launch', description: 'Wir stimmen die Bereitstellung ab und prüfen gemeinsam die nächsten Schritte.' },
-        { title: 'Betreuung & Weiterentwicklung', description: 'Bei Bedarf besprechen wir Unterstützung, Pflege und sinnvolle nächste Schritte.' },
+        { title: 'Betreuung & Weiter\u00adentwicklung', description: 'Bei Bedarf besprechen wir Unterstützung, Pflege und sinnvolle nächste Schritte.' },
       ],
     },
     seo: {

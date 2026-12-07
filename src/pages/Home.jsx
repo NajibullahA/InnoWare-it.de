@@ -146,7 +146,7 @@ const Home = () => {
 
       <section id="contact" className="relative py-20 md:py-24 bg-background overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-0 left-1/4 w-96 h-96 bg-accent/3 rounded-full blur-3xl" />
+          <div className="absolute top-0 left-1/4 w-96 max-w-[75%] sm:max-w-none h-96 bg-accent/3 rounded-full blur-3xl" />
           <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-accent/3 rounded-full blur-3xl" />
         </div>
 
