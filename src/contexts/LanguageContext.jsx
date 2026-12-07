@@ -1,5 +1,6 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useEffect, useState } from 'react';
 import { translations } from '../i18n/translations';
+import { languageForPath, localizedPath, withoutLanguage } from '../routes';
 
 const LanguageContext = createContext();
 
@@ -11,8 +12,14 @@ export const useLanguage = () => {
   return context;
 };
 
-export const LanguageProvider = ({ children }) => {
-  const [language, setLanguage] = useState('de');
+export const LanguageProvider = ({ children, initialLanguage }) => {
+  const [language, setLanguageState] = useState(() => initialLanguage || languageForPath(window.location.pathname));
+
+  useEffect(() => {
+    const syncLanguage = () => setLanguageState(languageForPath(window.location.pathname));
+    window.addEventListener('popstate', syncLanguage);
+    return () => window.removeEventListener('popstate', syncLanguage);
+  }, []);
 
   const t = (key) => {
     const keys = key.split('.');
@@ -25,9 +32,14 @@ export const LanguageProvider = ({ children }) => {
     return value || key;
   };
 
-  const toggleLanguage = () => {
-    setLanguage((prev) => (prev === 'de' ? 'en' : 'de'));
+  const setLanguage = (next) => {
+    if (next !== 'de' && next !== 'en') throw new Error(`Unsupported language: ${next}`);
+    const { pathname, search, hash } = window.location;
+    window.history.pushState(window.history.state, '', `${localizedPath(withoutLanguage(pathname), next)}${search}${hash}`);
+    setLanguageState(next);
+    window.dispatchEvent(new PopStateEvent('popstate'));
   };
+  const toggleLanguage = () => setLanguage(language === 'de' ? 'en' : 'de');
 
   return (
     <LanguageContext.Provider value={{ language, setLanguage, t, toggleLanguage }}>

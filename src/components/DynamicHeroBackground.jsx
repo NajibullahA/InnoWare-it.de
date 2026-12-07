@@ -21,6 +21,30 @@ const DynamicHeroBackground = ({ children, variant = 'default', particles = true
     const particlesArray = [];
     const mouse = { x: null, y: null };
 
+    const css = getComputedStyle(document.documentElement);
+    const themeBg = (css.getPropertyValue('--theme-background') || '').trim();
+    const themeAccent = (css.getPropertyValue('--theme-accent') || '').trim();
+
+    const hexToRgb = (hex) => {
+      const h = hex.replace('#', '').trim();
+      if (h.length === 3) {
+        const r = parseInt(h[0] + h[0], 16);
+        const g = parseInt(h[1] + h[1], 16);
+        const b = parseInt(h[2] + h[2], 16);
+        return { r, g, b };
+      }
+      if (h.length === 6) {
+        const r = parseInt(h.slice(0, 2), 16);
+        const g = parseInt(h.slice(2, 4), 16);
+        const b = parseInt(h.slice(4, 6), 16);
+        return { r, g, b };
+      }
+      return { r: 255, g: 255, b: 255 };
+    };
+
+    const { r: accentR, g: accentG, b: accentB } = hexToRgb(themeAccent);
+    const { r: bgR, g: bgG, b: bgB } = hexToRgb(themeBg);
+
     class Particle {
       constructor() {
         this.x = Math.random() * canvas.width;
@@ -56,7 +80,7 @@ const DynamicHeroBackground = ({ children, variant = 'default', particles = true
       }
 
       draw() {
-        ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+        ctx.fillStyle = `rgba(${accentR}, ${accentG}, ${accentB}, ${this.opacity})`;
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
         ctx.fill();
@@ -75,7 +99,7 @@ const DynamicHeroBackground = ({ children, variant = 'default', particles = true
           const distance = Math.sqrt(dx * dx + dy * dy);
 
           if (distance < 100) {
-            ctx.strokeStyle = `rgba(255, 255, 255, ${0.1 * (1 - distance / 100)})`;
+            ctx.strokeStyle = `rgba(${accentR}, ${accentG}, ${accentB}, ${0.1 * (1 - distance / 100)})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(particlesArray[i].x, particlesArray[i].y);
@@ -87,7 +111,7 @@ const DynamicHeroBackground = ({ children, variant = 'default', particles = true
     };
 
     const animate = () => {
-      ctx.fillStyle = 'rgba(10, 10, 10, 0.1)';
+      ctx.fillStyle = `rgba(${bgR}, ${bgG}, ${bgB}, 0.1)`;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       for (let i = 0; i < particlesArray.length; i++) {
@@ -122,9 +146,9 @@ const DynamicHeroBackground = ({ children, variant = 'default', particles = true
   }, [particles]);
 
   const bgVariants = {
-    default: 'from-charcoal-900 via-charcoal-800 to-charcoal-900',
-    accent: 'from-charcoal-800 via-charcoal-900 to-charcoal-800',
-    light: 'from-charcoal-700 via-charcoal-800 to-charcoal-700',
+    default: 'from-background via-secondary to-background',
+    accent: 'from-secondary via-background to-secondary',
+    light: 'from-secondary via-secondary to-background',
   };
 
   return (
@@ -138,9 +162,9 @@ const DynamicHeroBackground = ({ children, variant = 'default', particles = true
       )}
 
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-black/50 rounded-full blur-3xl animate-float" />
-        <div className="absolute bottom-1/4 left-1/4 w-96 h-96 bg-black/50 rounded-full blur-3xl animate-float-delayed" />
-        <div className="absolute top-1/2 right-1/3 w-72 h-72 bg-black/50 rounded-full blur-2xl animate-pulse" />
+        <div className="absolute top-1/4 right-1/4 w-96 h-96 bg-primary/50 rounded-full blur-3xl animate-float" />
+        <div className="absolute bottom-1/4 left-1/4 w-96 h-96 bg-primary/50 rounded-full blur-3xl animate-float-delayed" />
+        <div className="absolute top-1/2 right-1/3 w-72 h-72 bg-primary/50 rounded-full blur-2xl animate-pulse" />
       </div>
 
       <div className="relative z-10">{children}</div>

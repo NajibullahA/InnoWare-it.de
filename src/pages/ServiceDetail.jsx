@@ -1,140 +1,91 @@
 import React from 'react';
-import { useParams, Link } from 'react-router-dom';
-import { ArrowLeft, Check, Sparkles } from 'lucide-react';
+import { Link, Navigate, useParams } from 'react-router-dom';
+import { ArrowRight, Brain, Check, Cloud, Code, Layers, Lightbulb, LineChart, MessageCircle, Monitor, Network, Server, Settings, ShieldCheck, Workflow } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
+import { ButtonLink, Card, Container, Heading, Section } from '../components/Primitives';
 import RevealOnScroll from '../components/RevealOnScroll';
-import DynamicHeroBackground from '../components/DynamicHeroBackground';
 
-const ServiceDetail = () => {
+const serviceConfig = {
+  saas: { icon: Cloud, nodes: [Monitor, Layers, Server], technologies: ['NestJS', 'GraphQL', 'MariaDB', 'Firebase', 'Docker'], related: ['webdev', 'consulting'], product: 'ett' },
+  infrastructure: { icon: Server, nodes: [Monitor, Network, ShieldCheck], technologies: [], related: ['consulting', 'webdev'] },
+  webdev: { icon: Code, nodes: [Monitor, Code, Layers], technologies: ['Angular', 'React', 'Vue.js', 'Svelte', 'TypeScript', 'PHP', 'Symfony', 'Twig', 'NestJS', 'Shopify', 'Shopware'], related: ['saas', 'ai'], product: 'lettercraft3d' },
+  ai: { icon: Brain, nodes: [MessageCircle, Workflow, Settings], technologies: ['Python', 'NestJS', 'GraphQL'], related: ['saas', 'consulting'] },
+  consulting: { icon: LineChart, nodes: [Lightbulb, Workflow, Layers], technologies: [], related: ['infrastructure', 'webdev'] },
+};
+const benefitIcons = [Check, Layers, Lightbulb];
+
+function ServiceArtwork({ config, serviceId }) {
+  const Icon = config.icon;
+  return <div aria-hidden="true" className={`service-art service-art-${serviceId}`}>
+    <div className="service-art-frame">
+      <div className="service-art-top"><span /><span /><span /></div>
+      <div className="service-art-content">
+        <div className="service-art-main"><Icon size={48} strokeWidth={1.4} /></div>
+        <div className="service-art-lines"><span /><span /><span /></div>
+      </div>
+      <div className="service-art-nodes">{config.nodes.map((Node, index) => <div key={index}><Node size={24} strokeWidth={1.6} /></div>)}</div>
+    </div>
+  </div>;
+}
+
+export default function ServiceDetail() {
   const { serviceId } = useParams();
   const { t } = useLanguage();
+  const config = serviceConfig[serviceId];
+  if (!config) return <Navigate to="/services" replace />;
+  const service = t(`services.${serviceId}`);
+  const content = t(`stage2.services.${serviceId}`);
+  const labels = t('stage2.labels');
+  const productPath = config.product === 'ett' ? '/products/ett' : '/products/lettercraft-3d';
 
-  return (
-    <div className="pt-20">
-      <DynamicHeroBackground variant="default" particles={true}>
-        <section className="relative min-h-[60vh] flex items-center justify-center">
-          <div className="relative max-w-4xl mx-auto px-6 text-center">
-            <RevealOnScroll>
-              <Link
-                to="/"
-                className="inline-flex items-center space-x-2 text-gray-400 hover:text-white transition-colors mb-8 text-sm uppercase tracking-wider group"
-              >
-                <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
-                <span>{t('nav.solutions')}</span>
-              </Link>
-
-              <div className="flex items-center justify-center mb-6 space-x-2">
-                <div className="h-px w-12 bg-gradient-to-r from-transparent to-white/30" />
-                <Sparkles className="w-5 h-5 text-white/60" />
-                <div className="h-px w-12 bg-gradient-to-l from-transparent to-white/30" />
-              </div>
-
-              <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight">
-                {t(`services.${serviceId}.hero`)}
-              </h1>
-
-              <p className="text-xl text-gray-300 font-light leading-relaxed">
-                {t(`services.${serviceId}.description`)}
-              </p>
-            </RevealOnScroll>
-          </div>
-        </section>
-      </DynamicHeroBackground>
-
-      <div className="h-1 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-
-      <section className="relative py-24 bg-charcoal-900 overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-1/3 right-0 w-96 h-96 bg-white/3 rounded-full blur-3xl" />
+  return <div className="bg-white pt-20 text-primary">
+    <section className="overflow-hidden bg-gradient-to-br from-background to-secondary py-16 text-white md:py-24">
+      <Container className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+        <div><Link to="/services" className="inline-flex min-h-11 items-center font-semibold text-white/85 hover:text-accent">{t('nav.solutions')} <ArrowRight className="ml-2" size={17} /></Link>
+          <p className="mt-7 font-semibold text-accent">{service.name}</p>
+          <h1 className="hero-heading mt-4">{service.hero}</h1>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/85 md:text-xl">{service.description}</p>
+          <ButtonLink to="/contact" className="mt-8">{t('contact.cta')} <ArrowRight size={18} /></ButtonLink>
         </div>
+        <ServiceArtwork config={config} serviceId={serviceId} />
+      </Container>
+    </section>
 
-        <div className="max-w-6xl mx-auto px-6 lg:px-12 relative">
-          <RevealOnScroll>
-            <div className="inline-flex items-center justify-center space-x-2 mb-8 w-full">
-              <div className="h-px flex-1 bg-gradient-to-r from-transparent to-white/20" />
-              <h2 className="font-serif text-3xl md:text-4xl font-bold text-white whitespace-nowrap">
-                Features & Capabilities
-              </h2>
-              <div className="h-px flex-1 bg-gradient-to-l from-transparent to-white/20" />
-            </div>
-          </RevealOnScroll>
+    <Section className="bg-white"><Container className="grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
+      <div><p className="mb-4 text-sm font-semibold">{labels.challenge}</p><Heading>{service.detail.introTitle}</Heading></div>
+      <div className="max-w-3xl"><p className="text-xl leading-relaxed">{service.detail.problems}</p><p className="mt-5 text-lg leading-relaxed text-primary/75">{service.detail.intro}</p></div>
+    </Container></Section>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12">
-            {t(`services.${serviceId}.features`).map((feature, index) => (
-              <RevealOnScroll key={index} delay={index * 50}>
-                <div className="group flex items-start space-x-4 p-6 bg-charcoal-800 rounded-lg border border-white/5 hover:border-white/30 transition-all hover:bg-charcoal-700 hover:transform hover:translate-y-[-4px]">
-                  <div className="flex-shrink-0 w-6 h-6 rounded-full bg-white/10 flex items-center justify-center mt-1 group-hover:bg-white/20 transition-all">
-                    <Check className="w-4 h-4 text-white" />
-                  </div>
-                  <p className="text-gray-300 leading-relaxed group-hover:text-white transition-colors">{feature}</p>
-                </div>
-              </RevealOnScroll>
-            ))}
-          </div>
-        </div>
-      </section>
+    <Section className="bg-white pt-0"><Container>
+      <div className="grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
+        <div><Heading>{labels.deliverables}</Heading><p className="mt-5 max-w-lg text-lg leading-relaxed text-primary/75">{service.detail.examples}</p></div>
+        <ul className="grid gap-3 sm:grid-cols-2">{service.features.map(feature => <li key={feature} className="flex items-start gap-3 rounded-xl border border-primary/10 p-5"><Check aria-hidden="true" className="mt-0.5 shrink-0 text-primary" size={20} /><span className="font-medium">{feature}</span></li>)}</ul>
+      </div>
+    </Container></Section>
 
-      <div className="h-1 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+    <Section className="bg-pale-blue"><Container><Heading>{labels.benefits}</Heading><div className="mt-10 grid gap-5 md:grid-cols-3">
+      {content.benefits.map((benefit, index) => { const Icon = benefitIcons[index]; return <Card key={benefit.title} className="p-7 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg"><div className="inline-flex rounded-lg bg-primary p-3 text-accent"><Icon aria-hidden="true" size={22} /></div><h3 className="mt-6 text-xl font-bold">{benefit.title}</h3><p className="mt-3 leading-relaxed text-primary/75">{benefit.description}</p></Card>; })}
+    </div></Container></Section>
 
-      <section className="relative py-24 bg-charcoal-800 overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="w-96 h-96 bg-white/3 rounded-full blur-3xl animate-pulse" />
-          </div>
-        </div>
+    <Section className="bg-white"><Container><Heading>{labels.process}</Heading><p className="mt-5 max-w-3xl text-lg text-primary/75">{labels.processIntro}</p>
+      <ol className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">{t('stage2.process').map((step, index) => <li key={step.title} className="border-t-2 border-primary/20 pt-5"><span className="text-sm font-bold">{String(index + 1).padStart(2, '0')}</span><h3 className="mt-4 text-xl font-bold">{step.title}</h3><p className="mt-3 text-primary/75">{step.description}</p></li>)}</ol>
+    </Container></Section>
 
-        <div className="max-w-4xl mx-auto px-6 text-center relative">
-          <RevealOnScroll>
-            <div className="inline-flex items-center justify-center space-x-2 mb-8">
-              <div className="h-px w-8 bg-gradient-to-r from-transparent to-white/30" />
-              <Sparkles className="w-5 h-5 text-white/60" />
-              <div className="h-px w-8 bg-gradient-to-l from-transparent to-white/30" />
-            </div>
+    {config.technologies.length > 0 && <Section className="bg-pale-blue"><Container>
+      <Heading>{labels.technologies}</Heading><p className="mt-5 max-w-3xl text-lg text-primary/75">{labels.technologiesIntro}</p>
+      <ul className="mt-7 flex flex-wrap gap-3">{config.technologies.map(tech => <li key={tech} className="rounded-full border border-primary/15 bg-white px-4 py-2 font-semibold">{tech}</li>)}</ul>
+      <Link to="/#technologies" className="mt-7 inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4">{labels.allTechnologies} <ArrowRight size={18} /></Link>
+    </Container></Section>}
 
-            <h2 className="font-serif text-3xl md:text-4xl font-bold text-white mb-8">
-              {t(`services.${serviceId}.process`)}
-            </h2>
+    <Section className="bg-white"><Container className="grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
+      <Heading>{labels.faq}</Heading><div className="divide-y divide-primary/15 border-y border-primary/15">{content.faq.map(item => <article key={item.question} className="py-6"><h3 className="text-lg font-bold">{item.question}</h3><p className="mt-3 leading-relaxed text-primary/75">{item.answer}</p></article>)}</div>
+    </Container></Section>
 
-            <div className="bg-charcoal-900 rounded-lg p-12 border border-white/10 hover:border-white/20 transition-all hover:shadow-lg hover:shadow-white/5">
-              <p className="text-gray-400 text-lg">
-                Detailed process infographics coming soon...
-              </p>
-            </div>
-          </RevealOnScroll>
-        </div>
-      </section>
+    <Section className="bg-white pt-0"><Container><Heading>{labels.related}</Heading><div className="mt-8 grid gap-4 md:grid-cols-3">
+      {config.related.map(id => <Card key={id} className="p-6"><h3 className="text-xl font-bold">{t(`services.${id}.name`)}</h3><p className="mt-3 text-primary/75">{t(`services.${id}.summary`)}</p><Link className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4" to={`/services/${id}`}>{labels.service} <ArrowRight size={18} /></Link></Card>)}
+      {config.product && <Card className="p-6"><h3 className="text-xl font-bold">{t(`products.${config.product}.name`)}</h3><p className="mt-3 text-primary/75">{t(`products.${config.product}.description`)}</p><Link className="mt-4 inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4" to={productPath}>{labels.product} <ArrowRight size={18} /></Link></Card>}
+    </div></Container></Section>
 
-      <div className="h-1 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-
-      <section className="relative py-24 bg-charcoal-900 overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-0 left-1/4 w-96 h-96 bg-white/3 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-white/3 rounded-full blur-3xl" />
-        </div>
-
-        <div className="max-w-4xl mx-auto px-6 text-center relative">
-          <RevealOnScroll>
-            <div className="inline-flex items-center justify-center space-x-2 mb-6">
-              <div className="h-px w-8 bg-gradient-to-r from-transparent to-white/30" />
-              <Sparkles className="w-5 h-5 text-white/60" />
-              <div className="h-px w-8 bg-gradient-to-l from-transparent to-white/30" />
-            </div>
-
-            <h2 className="font-serif text-3xl md:text-4xl font-bold text-white mb-6">
-              {t('contact.title')}
-            </h2>
-            <p className="text-xl text-gray-300 mb-10">
-              {t('contact.description')}
-            </p>
-            <button className="relative px-10 py-4 bg-white text-charcoal-900 font-sans font-semibold text-sm uppercase tracking-wider rounded group overflow-hidden hover:shadow-2xl transition-all hover:transform hover:scale-105">
-              <span className="relative z-10">{t('contact.cta')}</span>
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 animate-shimmer" />
-            </button>
-          </RevealOnScroll>
-        </div>
-      </section>
-    </div>
-  );
-};
-
-export default ServiceDetail;
+    <Section className="bg-gradient-to-br from-background to-secondary text-white"><Container><RevealOnScroll><div className="flex flex-col gap-8 md:flex-row md:items-end md:justify-between"><div className="max-w-2xl"><Heading>{t('contact.title')}</Heading><p className="mt-5 text-lg text-white/85">{t('contact.description')}</p></div><ButtonLink to="/contact">{t('contact.cta')} <ArrowRight size={18} /></ButtonLink></div></RevealOnScroll></Container></Section>
+  </div>;
+}

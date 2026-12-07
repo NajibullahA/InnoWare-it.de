@@ -1,29 +1,26 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-  ],
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
       colors: {
-        charcoal: {
-          900: '#0a0a0a',
-          800: '#1a1a1a',
-          700: '#2a2a2a',
-          600: '#3a3a3a',
-        },
-        gallery: {
-          50: '#fafafa',
-          100: '#f5f5f5',
-          200: '#eeeeee',
-        },
+        primary: 'rgb(var(--navy-rgb) / <alpha-value>)',
+        secondary: 'rgb(var(--navy-mid-rgb) / <alpha-value>)',
+        accent: 'rgb(var(--accent-rgb) / <alpha-value>)',
+        background: 'rgb(var(--navy-rgb) / <alpha-value>)',
+        surface: 'rgb(var(--white-rgb) / <alpha-value>)',
+        'pale-blue': 'rgb(var(--tint-rgb) / <alpha-value>)',
+        'text-primary': 'rgb(var(--white-rgb) / <alpha-value>)',
+        'text-secondary': 'rgb(var(--white-rgb) / <alpha-value>)',
+        black: 'rgb(var(--navy-rgb) / <alpha-value>)',
+        charcoal: { 900: 'var(--navy)', 800: 'var(--navy)', 700: 'var(--navy)', 600: 'var(--navy)' },
+        gallery: { 50: 'var(--white)', 100: 'var(--tint)', 200: 'var(--tint)' },
       },
       fontFamily: {
-        serif: ['Playfair Display', 'Georgia', 'serif'],
+        serif: ['Inter', 'system-ui', 'sans-serif'],
         sans: ['Inter', 'system-ui', 'sans-serif'],
       },
     },
   },
   plugins: [],
-}
+};

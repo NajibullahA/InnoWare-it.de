@@ -7,55 +7,69 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- Primary SEO -->
-    <title>InnoWare IT Services – Premium Digital Solutions</title>
+    <title>InnoWare IT Services | Webentwicklung, IT-Support & Software</title>
     <meta
       name="description"
-      content="InnoWare IT Services provides premium digital solutions for visionary businesses. Where intelligence meets aesthetics."
+      content="InnoWare entwickelt Websites und Online-Software, unterstützt Unternehmen bei IT-Fragen und setzt passende KI-Lösungen um."
     />
     <meta
       name="keywords"
-      content="InnoWare, IT Services, Digital Solutions, Web Development, Software Development, UI UX Design, React Agency"
+      content="InnoWare IT Services, Webentwicklung, digitale Lösungen, IT Services, KI Automatisierung, Softwareentwicklung"
     />
     <meta name="author" content="InnoWare IT Services" />
     <meta name="robots" content="index, follow" />
 
-    <!-- Canonical (IMPORTANT: change to your real domain) -->
     <link rel="canonical" href="https://innoware-it.de/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
 
     <!-- Open Graph / Facebook / LinkedIn -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="InnoWare IT Services – Where Intelligence Meets Aesthetics" />
+    <meta property="og:title" content="InnoWare IT Services | Webentwicklung, IT-Support & Software" />
     <meta
       property="og:description"
-      content="Premium digital solutions for visionary businesses."
+      content="Websites, Online-Software, IT-Support und passende KI-Lösungen für Unternehmen."
     />
     <meta property="og:url" content="https://innoware-it.de/" />
-    <!-- Optional image (recommended 1200x630) -->
-    <!-- <meta property="og:image" content="https://innoware-it.de/og-image.jpg" /> -->
+    <meta property="og:image" content="https://innoware-it.de/og-image.png" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="InnoWare IT Services – Premium Digital Solutions" />
+    <meta name="twitter:title" content="InnoWare IT Services | Webentwicklung, IT-Support & Software" />
     <meta
       name="twitter:description"
-      content="Premium digital solutions for visionary businesses."
+      content="Websites, Online-Software, IT-Support und passende KI-Lösungen für Unternehmen."
     />
-    <!-- <meta name="twitter:image" content="https://www.your-domain.com/og-image.jpg" /> -->
+    <meta name="twitter:image" content="https://innoware-it.de/og-image.png" />
 
     <!-- Theme / Mobile -->
-    <meta name="theme-color" content="#0f172a" />
+    <meta name="theme-color" content="#000c38" />
 
-    <!-- Favicon (optional but recommended) -->
-    <!--
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64x64.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <script>
+      (function () {
+        var redirect = sessionStorage.redirect;
+        delete sessionStorage.redirect;
+        if (redirect && redirect !== location.href) {
+          history.replaceState(null, null, redirect);
+        }
+      })();
+    </script>
+   
   </head>
 
   <body>
     <noscript>
-      InnoWare IT Services – Premium digital solutions for visionary businesses.
+      InnoWare IT Services – Webentwicklung, KI-Automatisierung und digitale IT-Lösungen für Unternehmen.
     </noscript>
 
     <div id="root"></div>

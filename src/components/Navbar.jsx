@@ -1,127 +1,84 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
 import { useLanguage } from '../contexts/LanguageContext';
-import { useNavigate, useLocation } from 'react-router-dom';
+import logo from '../assets/logo.png';
+import { preferredScrollBehavior } from './scrollBehavior';
 
-const Navbar = () => {
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+export default function Navbar() {
   const { language, toggleLanguage, t } = useLanguage();
-
-  const navigate = useNavigate();
-  const location = useLocation();
+  const { pathname } = useLocation();
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const menuButtonRef = useRef(null);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const update = () => setScrolled(window.scrollY > 24);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
   }, []);
 
-  const scrollToSection = (id) => {
-    const scroll = () => {
-      const el = document.getElementById(id);
-      if (el) {
-        const yOffset = -80; // navbar height offset
-        const y =
-          el.getBoundingClientRect().top + window.pageYOffset + yOffset;
-        window.scrollTo({ top: y, behavior: 'smooth' });
+  useEffect(() => { setOpen(false); }, [pathname]);
+  useEffect(() => {
+    if (!open) return;
+    const closeOnEscape = event => {
+      if (event.key === 'Escape') {
+        setOpen(false);
+        menuButtonRef.current?.focus();
       }
     };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [open]);
 
-    if (location.pathname !== '/') {
-      navigate('/');
-      setTimeout(scroll, 150);
-    } else {
-      scroll();
-    }
-
-    setMobileMenuOpen(false);
-  };
-
-  const navItems = [
-    { key: 'solutions', id: 'solutions' },
-    { key: 'creative', id: 'creative' },
-    { key: 'infrastructure', id: 'infrastructure' },
-    { key: 'about', id: 'about' },
-    { key: 'contact', id: 'contact' },
+  const items = [
+    { key: 'solutions', path: '/services', id: 'solutions' },
+    { key: 'technologies', path: '/#technologies', id: 'technologies' },
+    { key: 'products', path: '/products', id: 'products' },
+    { key: 'about', path: '/about' },
+    { key: 'careers', path: '/careers' },
+    { key: 'contact', path: '/contact', id: 'contact' },
   ];
+  const select = (item) => {
+    setOpen(false);
+    if ((item.key === 'about' || item.key === 'careers') && pathname === item.path) {
+      window.scrollTo({ top: 0, behavior: preferredScrollBehavior() });
+    } else if (pathname === item.path || (item.key === 'technologies' && pathname === '/')) {
+      document.getElementById(item.id)?.scrollIntoView({ behavior: preferredScrollBehavior() });
+    }
+  };
+  const languageButton = (
+    <button type="button" onClick={toggleLanguage} className="min-h-11 rounded px-3 font-semibold text-white hover:text-accent" aria-label={language === 'de' ? t('nav.switchToEnglish') : t('nav.switchToGerman')}>
+      {language === 'de' ? 'EN' : 'DE'}
+    </button>
+  );
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled
-          ? 'bg-charcoal-900/95 backdrop-blur-md shadow-xl'
-          : 'bg-transparent'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-6 lg:px-12">
-        <div className="flex items-center justify-between h-20">
-          {/* Logo */}
-          <button
-            onClick={() => scrollToSection('top')}
-            className="text-2xl font-serif font-bold text-white"
-          >
-            AGENCY
-          </button>
-
-          {/* Desktop Nav */}
-          <div className="hidden lg:flex items-center space-x-2">
-            {navItems.map((item) => (
-              <button
-                key={item.key}
-                onClick={() => scrollToSection(item.id)}
-                className="px-3 py-2 text-sm text-gray-300 uppercase tracking-wider hover:text-white transition"
-              >
+    <header className={`fixed inset-x-0 top-0 z-50 bg-background text-white transition-shadow ${scrolled ? 'shadow-lg' : ''}`}>
+      <nav className="site-container" aria-label={t('seo.primaryNavigation')}>
+        <div className="flex h-20 items-center justify-between gap-5">
+          <Link to="/" onClick={() => { setOpen(false); if (pathname === '/') window.scrollTo({ top: 0, behavior: preferredScrollBehavior() }); }} aria-label="InnoWare IT Services" className="overflow-hidden rounded bg-white">
+            <img src={logo} alt="InnoWare IT Services" className="h-16 w-16 object-contain" width="64" height="64" />
+          </Link>
+          <div className="hidden items-center gap-1 lg:flex">
+            {items.map((item) => (
+              <Link key={item.key} to={item.path} onClick={() => select(item)} aria-current={pathname === item.path ? 'page' : undefined}
+                className={item.key === 'contact' ? 'site-button site-button-primary ml-3' : `rounded px-3 py-3 text-sm font-medium hover:text-accent ${pathname === item.path ? 'text-accent' : 'text-white'}`}>
                 {t(`nav.${item.key}`)}
-              </button>
+              </Link>
             ))}
-
-            <button
-              onClick={toggleLanguage}
-              className="ml-6 px-4 py-2 text-sm text-white border border-white/30 rounded hover:border-white/60 transition"
-            >
-              {language === 'de' ? 'EN' : 'DE'}
-            </button>
+            {languageButton}
           </div>
-
-          {/* Mobile Toggle */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden text-white"
-          >
-            {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          <button ref={menuButtonRef} type="button" onClick={() => setOpen(!open)} className="rounded p-3 lg:hidden" aria-label={open ? t('nav.closeMenu') : t('nav.openMenu')} aria-expanded={open} aria-controls="mobile-menu">
+            {open ? <X /> : <Menu />}
           </button>
         </div>
-      </div>
-
-      {/* Mobile Menu */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden bg-charcoal-900 border-t border-white/10">
-          <div className="px-6 py-6 space-y-4">
-            {navItems.map((item) => (
-              <button
-                key={item.key}
-                onClick={() => scrollToSection(item.id)}
-                className="block w-full text-left text-gray-300 hover:text-white uppercase tracking-wider transition"
-              >
-                {t(`nav.${item.key}`)}
-              </button>
-            ))}
-
-            <button
-              onClick={() => {
-                toggleLanguage();
-                setMobileMenuOpen(false);
-              }}
-              className="w-full mt-4 px-4 py-2 text-white border border-white/30 rounded"
-            >
-              {language === 'de' ? 'EN' : 'DE'}
-            </button>
-          </div>
-        </div>
-      )}
-    </nav>
+        {open && <div id="mobile-menu" className="border-t border-white/20 pb-5 lg:hidden">
+          {items.map((item) => <Link key={item.key} to={item.path} onClick={() => select(item)} className="block rounded px-3 py-3 font-medium hover:bg-white/10">{t(`nav.${item.key}`)}</Link>)}
+          {languageButton}
+        </div>}
+      </nav>
+    </header>
   );
-};
-
-export default Navbar;
+}

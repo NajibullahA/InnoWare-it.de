@@ -1,114 +1,86 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { ArrowRight, ChevronDown } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 
-const ServiceCard = ({ serviceKey, icon: Icon, featured = false }) => {
+const ServiceCard = ({ serviceKey, icon: Icon, isSelected, onSelect, variant = 'card' }) => {
   const { t } = useLanguage();
-  const [isHovering, setIsHovering] = useState(false);
+  const isAccordion = variant === 'accordion';
+  const panelId = `service-preview-${serviceKey}`;
+
+  if (isAccordion) {
+    const details = t(`services.${serviceKey}.detail`);
+
+    return (
+      <article>
+        <button
+          type="button"
+          aria-expanded={isSelected}
+          aria-controls={panelId}
+          onClick={onSelect}
+          className={`flex min-h-16 w-full items-center gap-3 border-l-4 px-4 py-3 text-left text-primary transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent ${isSelected ? 'border-accent bg-pale-blue' : 'border-transparent bg-white hover:bg-pale-blue/60'}`}
+        >
+          <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-accent/15 text-primary">
+            <Icon className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
+          </span>
+          <span className="min-w-0 flex-1 text-base font-semibold leading-snug">
+            {t(`services.${serviceKey}.name`)}
+          </span>
+          <ChevronDown
+            className={`h-5 w-5 shrink-0 text-primary transition-transform duration-200 ${isSelected ? 'rotate-180' : ''}`}
+            aria-hidden="true"
+          />
+        </button>
+
+        <div
+          id={panelId}
+          aria-hidden={!isSelected}
+          className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out ${isSelected ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
+        >
+          <div className="overflow-hidden">
+            <div className="border-t border-accent/20 bg-white px-4 pb-4 pt-3 pl-16">
+              <h3 className="text-sm font-bold text-primary">{details.introTitle}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-primary/70">{details.intro}</p>
+              <Link
+                to={`/services/${serviceKey}`}
+                tabIndex={isSelected ? 0 : -1}
+                className="mt-3 inline-flex min-h-11 items-center gap-2 rounded-md bg-accent px-4 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-accent/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              >
+                <span>{t('services.viewDetails')}</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </article>
+    );
+  }
 
   return (
-    <div
-      className={`group relative rounded-lg p-8 transition-all duration-500 cursor-pointer overflow-visible ${
-        featured ? 'md:col-span-2 lg:col-span-1' : ''
+    <button
+      type="button"
+      aria-pressed={isSelected}
+      onClick={onSelect}
+      onFocus={onSelect}
+      onPointerEnter={(event) => {
+        if (event.pointerType === 'mouse') onSelect();
+      }}
+      className={`group relative flex h-full min-h-44 w-full flex-col items-start rounded-lg border p-4 text-left transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 ${
+        isSelected
+          ? 'border-accent bg-primary text-text-primary shadow-md'
+          : 'border-primary/10 bg-white text-primary hover:-translate-y-0.5 hover:border-accent hover:bg-primary hover:text-text-primary hover:shadow-md'
       }`}
-      onMouseEnter={() => setIsHovering(true)}
-      onMouseLeave={() => setIsHovering(false)}
     >
-      {/* Soft 3D LED edge glow (no rotation) */}
-      <div className="pointer-events-none absolute -inset-[3px] rounded-lg opacity-0 transition-opacity duration-500 group-hover:opacity-100">
-        {/* Outer bloom (soft, wide) */}
-        <div
-          className="
-            absolute inset-0 rounded-lg blur-2xl opacity-60
-            bg-[radial-gradient(120%_140%_at_20%_10%,rgba(255,0,140,0.55)_0%,rgba(255,0,140,0)_55%),
-               radial-gradient(120%_140%_at_80%_20%,rgba(255,230,0,0.45)_0%,rgba(255,230,0,0)_55%),
-               radial-gradient(130%_150%_at_85%_85%,rgba(0,180,255,0.55)_0%,rgba(0,180,255,0)_60%),
-               radial-gradient(120%_140%_at_15%_85%,rgba(0,255,160,0.45)_0%,rgba(0,255,160,0)_60%)]
-          "
-        />
-        {/* Inner edge (tighter, sharper) */}
-        <div
-          className="
-            absolute inset-0 rounded-lg blur-lg opacity-70
-            bg-[linear-gradient(135deg,
-              rgba(255,0,140,0.55),
-              rgba(255,230,0,0.45),
-              rgba(0,255,160,0.45),
-              rgba(0,180,255,0.55),
-              rgba(122,92,255,0.55),
-              rgba(255,0,140,0.55))]
-          "
-        />
-      </div>
-
-      {/* Card surface (sits above glow, keeps interior clean) */}
-      <div
-        className={`
-          absolute inset-0 rounded-lg bg-charcoal-800 border border-white/5
-          transition-all duration-500
-          group-hover:-translate-y-0.5 group-hover:shadow-2xl group-hover:shadow-black/40
-        `}
-      />
-
-      {/* Subtle 3D rim highlight on hover (edge definition) */}
-      <div className="pointer-events-none absolute inset-0 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-        <div className="absolute inset-0 rounded-lg ring-1 ring-white/15" />
-        <div className="absolute inset-[1px] rounded-[7px] ring-1 ring-white/5" />
-      </div>
-
-      {/* Existing subtle sheen (optional, kept) */}
-      <div className="absolute inset-0 bg-gradient-to-br from-white/5 via-transparent to-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-lg" />
-
-      <div className="relative z-10">
-        <div className="mb-6 inline-block p-3 rounded-lg bg-white/5 group-hover:bg-white/10 transition-all duration-300">
-          <Icon
-            className={`w-12 h-12 text-white transition-all duration-300 ${
-              isHovering ? 'transform scale-110' : ''
-            }`}
-            strokeWidth={1.5}
-          />
-        </div>
-
-        <h3
-          className={`font-serif mb-4 text-white transition-all duration-300 ${
-            featured
-              ? `text-3xl lg:text-4xl font-extrabold`
-              : `text-2xl font-bold ${isHovering ? 'tracking-wider' : ''}`
-          }`}
-        >
+      <span className={`mb-4 inline-flex h-10 w-10 items-center justify-center rounded-md ${isSelected ? 'bg-accent/15 text-accent' : 'bg-pale-blue text-primary group-hover:bg-white/10 group-hover:text-accent'}`}>
+        <Icon className="h-5 w-5" strokeWidth={1.8} aria-hidden="true" />
+      </span>
+      <span className="text-base font-bold leading-snug">
           {t(`services.${serviceKey}.name`)}
-        </h3>
-
-        <p
-          className={`mb-6 leading-relaxed transition-all duration-300 ${
-            isHovering ? 'text-gray-200' : 'text-gray-400'
-          }`}
-        >
-          {t(`services.${serviceKey}.summary`)}
-        </p>
-
-        <Link
-          to={`/services/${serviceKey}`}
-          className="inline-flex items-center space-x-2 text-white font-sans text-sm uppercase tracking-wider group-hover:translate-x-2 transition-all duration-300 hover:space-x-4"
-        >
-          <span className="relative">
-            {t('services.viewDetails')}
-            <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-white group-hover:w-full transition-all duration-300" />
-          </span>
-          <ArrowRight
-            className={`w-4 h-4 transition-transform duration-300 ${
-              isHovering ? 'translate-x-1' : ''
-            }`}
-          />
-        </Link>
-      </div>
-
-      {/* Keep shimmer if you want; remove if it competes with the LED glow */}
-      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none">
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent animate-shimmer rounded-lg" />
-      </div>
-    </div>
+      </span>
+      <span className={`mt-2 text-sm leading-relaxed ${isSelected ? 'text-text-secondary' : 'text-primary/65 group-hover:text-text-secondary'}`}>
+        {t(`services.${serviceKey}.summary`)}
+      </span>
+    </button>
   );
 };
 
