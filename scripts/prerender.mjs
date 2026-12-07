@@ -20,6 +20,13 @@ try {
     server.ssrLoadModule('/src/routes.js'),
   ]);
   const template = await readFile('dist/index.html', 'utf8');
+  const manifest = JSON.parse(await readFile('dist/.vite/manifest.json', 'utf8'));
+  const resolvePrerenderAssets = html => html.replace(/\/?src\/[^\s"'<>?#)]+/g, asset => {
+    const source = asset.replace(/^\//, '');
+    const built = manifest[source]?.file;
+    if (!built) throw new Error(`Prerendered asset has no production manifest entry: ${asset}`);
+    return `/${built}`;
+  });
   const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
   const sitemap = [];
   for (const route of publicRoutes) {
@@ -30,7 +37,7 @@ try {
       const app = React.createElement(LanguageProvider, { initialLanguage: language },
         React.createElement(StaticRouter, { location: urlPath, basename: language === 'en' ? '/en' : '/' },
           React.createElement(AppRoutes)));
-      const content = renderToString(app);
+      const content = resolvePrerenderAssets(renderToString(app));
       const meta = [
         ['name', 'description', seo.description], ['name', 'keywords', seo.keywords],
         ['name', 'robots', 'index, follow'], ['name', 'author', t('seo.organization.name')],
