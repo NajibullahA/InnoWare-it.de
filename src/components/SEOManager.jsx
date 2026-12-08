@@ -35,7 +35,7 @@ export default function SEOManager() {
     upsert('link[rel="canonical"]', 'link', { rel: 'canonical', href: data.url });
     Object.entries(data.alternates).forEach(([hreflang, href]) =>
       upsert(`link[rel="alternate"][hreflang="${hreflang}"]`, 'link', { rel: 'alternate', hreflang, href }));
-    ['organization-schema', 'website-schema', 'local-business-schema', 'service-schema', 'faq-schema'].forEach(id => {
+    ['organization-schema', 'website-schema', 'local-business-schema', 'service-schema', 'faq-schema', 'product-schema'].forEach(id => {
       const schema = data.schemas[id];
       if (!schema) {
         document.getElementById(id)?.remove();

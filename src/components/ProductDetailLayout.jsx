@@ -383,7 +383,6 @@ export default function ProductDetailLayout({ productKey, liveDemoUrl }) {
   const navigate = useNavigate();
 
   const featureItems = t(`products.${productKey}.featureGrid`);
-  const galleryItems = t(`products.${productKey}.gallery`);
   const hasLiveDemo = Boolean(liveDemoUrl);
   const scrollToHomeContact = () => {
     navigate('/contact');
@@ -497,44 +496,6 @@ export default function ProductDetailLayout({ productKey, liveDemoUrl }) {
                   </div>
                 </div>
               </div>
-            </div>
-          </RevealOnScroll>
-        </div>
-      </section>
-
-      <div className="h-1 bg-gradient-to-r from-transparent via-accent/20 to-transparent" />
-
-      {/* 3) GALLERY */}
-      <section className="relative py-24 bg-surface text-primary overflow-hidden">
-        <div className="max-w-6xl mx-auto px-6 lg:px-12">
-          <RevealOnScroll>
-            <div>
-              <div className="text-sm font-sans uppercase tracking-wider text-primary/60">
-                {t('products.gallery.kicker')}
-              </div>
-              <h2 className="font-serif text-3xl md:text-4xl font-bold text-primary mt-2">
-                {t('products.gallery.title')}
-              </h2>
-              <p className="mt-4 text-primary/60 max-w-3xl">
-                {t('products.gallery.subtitle')}
-              </p>
-            </div>
-
-            <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {(Array.isArray(galleryItems) ? galleryItems : Array.from({ length: 6 })).map((_, idx) => (
-                <div
-                  key={idx}
-                  className="group relative rounded-xl bg-background border border-accent/5 overflow-hidden shadow-2xl shadow-primary/10 hover:-translate-y-0.5 transition-all duration-500"
-                >
-                  <div className="aspect-[4/3] bg-gradient-to-br from-white/10 via-white/[0.02] to-white/[0.08]" />
-                  <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                    <div className="absolute inset-0 bg-gradient-to-t from-primary/40 via-transparent to-transparent" />
-                    <div className="absolute bottom-4 left-4 right-4 text-sm text-text-primary/90">
-                      {t('products.gallery.placeholderCaption')} {idx + 1}
-                    </div>
-                  </div>
-                </div>
-              ))}
             </div>
           </RevealOnScroll>
         </div>

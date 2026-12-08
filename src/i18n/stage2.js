@@ -97,7 +97,7 @@ export const stage2 = {
       technologiesTitle: 'Technologien passend zum Projekt',
     },
     productSeo: {
-      lettercraft3d: { title: 'LetterCraft 3D | Konfigurator für Leuchtbuchstaben', description: 'LetterCraft 3D verbindet einen Online-Konfigurator für 3D-Leuchtbuchstaben mit Produktvorschau und Bestellprozess.' },
+      lettercraft3d: { title: 'LetterCraft 3D | Konfigurator für Leuchtbuchstaben', description: 'LetterCraft 3D: Online-Konfigurator für Leuchtbuchstaben mit Live-Vorschau, Preisberechnung und integriertem Checkout.' },
       ett: { title: 'ETT | Digitale Zeiterfassung für Unternehmen', description: 'ETT unterstützt Unternehmen bei digitaler Zeiterfassung und Personalverwaltung über mehrere Standorte hinweg.' },
     },
   },
@@ -199,7 +199,7 @@ export const stage2 = {
       technologiesTitle: 'Technologies chosen for the project',
     },
     productSeo: {
-      lettercraft3d: { title: 'LetterCraft 3D | Illuminated Letter Configurator', description: 'LetterCraft 3D combines an online configurator for 3D illuminated letters with a product preview and ordering process.' },
+      lettercraft3d: { title: 'LetterCraft 3D | Illuminated Letter Configurator', description: 'LetterCraft 3D is an online configurator for illuminated letters with live previews, price calculation and integrated checkout.' },
       ett: { title: 'ETT | Digital Employee Time Tracking', description: 'ETT helps businesses manage digital time tracking and employee administration across multiple locations.' },
     },
   },

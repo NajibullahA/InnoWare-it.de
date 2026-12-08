@@ -1,9 +1,11 @@
 import { stage2 } from './stage2.js';
 import { CONTACT_PHONE } from '../contact.js';
+import { lettercraft } from './lettercraft.js';
 
 export const translations = {
   de: {
     stage2: stage2.de,
+    lettercraft: lettercraft.de,
     nav: {
       solutions: 'Leistungen',
       technologies: 'Technologien',
@@ -413,13 +415,6 @@ export const translations = {
         placeholderHint: 'Hier kann später ein YouTube/Vimeo iframe eingebettet werden.',
       },
 
-      gallery: {
-        kicker: 'Galerie',
-        title: 'Screenshots & Einblicke',
-        subtitle: 'Platzhalter-Galerie für UI-Screenshots, Konfigurator-Ansichten oder Dashboards.',
-        placeholderCaption: 'Vorschau',
-      },
-
       longDescription: {
         kicker: 'Details',
         title: 'Mehr als nur ein Tool',
@@ -496,7 +491,6 @@ export const translations = {
           'Material- und Größenoptionen',
           'Echtzeit-Vorschau',
         ],
-        gallery: ['1', '2', '3', '4', '5', '6'],
         featureGrid: [
           { title: 'Echtzeit-Konfiguration', description: 'Änderungen sofort in der Vorschau sehen – schnell und intuitiv.' },
           { title: 'Shop & Bestellung', description: 'Ein integrierter Bestellprozess vom Entwurf bis zur Anfrage.' },
@@ -661,7 +655,6 @@ export const translations = {
           'Rollen & Berechtigungen',
           'Datenexport und Anbindungen',
         ],
-        gallery: ['1', '2', '3', '4', '5', '6'],
         featureGrid: [
           { title: 'Schnelle Erfassung', description: 'Arbeitszeiten in Sekunden erfassen – einfach und zuverlässig.' },
           { title: 'Übersichten und Berichte', description: 'Nachvollziehbare Auswertungen für Teams, Projekte und Zeiträume.' },
@@ -809,6 +802,7 @@ footer: {
 
   en: {
     stage2: stage2.en,
+    lettercraft: lettercraft.en,
     nav: {
       solutions: 'Services',
       technologies: 'Technologies',
@@ -1213,13 +1207,6 @@ footer: {
         placeholderHint: 'Embed a YouTube/Vimeo iframe here later.',
       },
 
-      gallery: {
-        kicker: 'Gallery',
-        title: 'Screenshots & previews',
-        subtitle: 'Placeholder gallery for UI screens, configurator views, or dashboards.',
-        placeholderCaption: 'Preview',
-      },
-
       longDescription: {
         kicker: 'Details',
         title: 'More than just a tool',
@@ -1296,7 +1283,6 @@ footer: {
           'Material and sizing options',
           'Real-time preview',
         ],
-        gallery: ['1', '2', '3', '4', '5', '6'],
         featureGrid: [
           { title: 'Real-time configuration', description: 'See changes instantly in a smooth, intuitive preview.' },
           { title: 'Shop & checkout', description: 'Built-in ordering flow designed for conversion.' },
@@ -1461,7 +1447,6 @@ footer: {
           'Roles & permissions',
           'Exports and integrations',
         ],
-        gallery: ['1', '2', '3', '4', '5', '6'],
         featureGrid: [
           { title: 'Fast tracking', description: 'Log work time in seconds — simple and reliable.' },
           { title: 'Dashboards & reports', description: 'Clear analytics for teams, projects, and time ranges.' },
