@@ -58,5 +58,13 @@ export function getSeoData(pathname, language, t) {
       })),
     };
   }
+  if (productKey === 'lettercraft3d') {
+    schemas['product-schema'] = {
+      '@context': 'https://schema.org', '@type': 'SoftwareApplication',
+      name: t('products.lettercraft3d.name'), description, url,
+      applicationCategory: 'BusinessApplication',
+      provider: { '@type': 'Organization', name: organization.name, url: SITE_URL },
+    };
+  }
   return { title, description, keywords: Array.isArray(keywords) ? keywords.join(', ') : keywords, url, alternates, schemas };
 }
