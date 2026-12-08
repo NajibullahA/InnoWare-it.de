@@ -26,6 +26,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
+import { WHATSAPP_URL } from '../contact';
 import RevealOnScroll from './RevealOnScroll';
 import { preferredScrollBehavior } from './scrollBehavior';
 
@@ -67,7 +68,6 @@ function scrollToId(id) {
 
 function ETTLanding({ t, scrollToHomeContact }) {
   const landing = t('products.ett.landing');
-  const whatsappUrl = 'https://wa.me/4917641527401';
 
   return (
     <div className="pt-20 bg-surface text-primary">
@@ -367,7 +367,7 @@ function ETTLanding({ t, scrollToHomeContact }) {
               <button type="button" onClick={scrollToHomeContact} className="site-button site-button-outline">
                 {landing.cta.contactUs}
               </button>
-              <a href={whatsappUrl} target="_blank" rel="noreferrer" className="rounded-xl border border-accent/50 bg-accent/10 px-8 py-4 text-sm font-semibold uppercase tracking-wider text-text-primary transition-colors hover:bg-accent/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+              <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="rounded-xl border border-accent/50 bg-accent/10 px-8 py-4 text-sm font-semibold uppercase tracking-wider text-text-primary transition-colors hover:bg-accent/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
                 {landing.cta.whatsapp}
               </a>
             </div>

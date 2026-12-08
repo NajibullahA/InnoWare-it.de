@@ -5,6 +5,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import RevealOnScroll from '../components/RevealOnScroll';
 import HomeSections from '../components/HomeSections';
 import ContactMap from '../components/ContactMap';
+import { CONTACT_PHONE, CONTACT_PHONE_URL, WHATSAPP_URL } from '../contact';
 import { preferredScrollBehavior } from '../components/scrollBehavior';
 import {
   AlertCircle,
@@ -31,8 +32,6 @@ const Home = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const contactEmail = 'info@innoware-it.de';
-  const contactPhone = '+49 176 41527401';
-  const whatsappUrl = 'https://wa.me/4917641527401';
 
   useEffect(() => {
     setErrors({});
@@ -198,7 +197,7 @@ const Home = () => {
                   </a>
 
                   <a
-                    href="tel:+4917641527401"
+                    href={CONTACT_PHONE_URL}
                     className="group flex items-center gap-4 rounded-xl border border-accent/10 bg-background/50 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/30 hover:bg-accent/10 focus:outline-none focus:ring-2 focus:ring-accent/50"
                   >
                     <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent text-primary transition-transform duration-300 group-hover:scale-105">
@@ -206,12 +205,12 @@ const Home = () => {
                     </span>
                     <span>
                       <span className="block text-sm text-text-secondary">{t('contact.info.phone')}</span>
-                      <span className="block font-medium text-text-primary">{contactPhone}</span>
+                      <span className="block font-medium text-text-primary">{CONTACT_PHONE}</span>
                     </span>
                   </a>
 
                   <a
-                    href={whatsappUrl}
+                    href={WHATSAPP_URL}
                     target="_blank"
                     rel="noreferrer"
                     className="group flex items-center gap-4 rounded-xl border border-accent/25 bg-accent/10 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/50 hover:bg-accent/15 focus:outline-none focus:ring-2 focus:ring-accent/50"
@@ -366,7 +365,7 @@ const Home = () => {
                   </button>
 
                   <a
-                    href={whatsappUrl}
+                    href={WHATSAPP_URL}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center justify-center gap-2 rounded-xl border border-primary/20 bg-white px-7 py-4 text-sm font-semibold uppercase tracking-wider text-primary transition-all duration-300 hover:-translate-y-0.5 hover:border-accent hover:bg-pale-blue focus:outline-none focus:ring-4 focus:ring-accent/25"
