@@ -3,17 +3,17 @@ import { Link } from 'react-router-dom';
 import { CheckCircle2, Download, Eye, Layers, Lightbulb, Play, Settings, ShoppingCart } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { ButtonLink, Card, Container, Heading, Section } from '../components/Primitives';
+import { LETTERCRAFT_PDF_URL } from '../lettercraftAssets';
 
 const videoUrl = 'https://res.cloudinary.com/dtkfmhknw/video/upload/v1796735392/LetterCraft-3D-Original-DE-Voiceover_kktmmd.mp4';
 const posterUrl = '/lettercraft-video-poster.svg';
-const pdfUrl = '/downloads/LetterCraft-3D-Praesentation.pdf';
 const icons = [Eye, Layers, Settings, Lightbulb, Download, ShoppingCart];
 
 function Actions({ copy, closing = false }) {
   return <div>
     <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
       <ButtonLink to="/contact#contact">{copy.demo}</ButtonLink>
-      <a href={pdfUrl} download className="site-button site-button-outline">{closing ? copy.downloadClosing : copy.download}</a>
+      <a href={LETTERCRAFT_PDF_URL} download className="site-button site-button-outline">{closing ? copy.downloadClosing : copy.download}</a>
     </div>
     <p className="mt-3 text-sm text-white/85">{copy.pdfNote}</p>
   </div>;

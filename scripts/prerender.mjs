@@ -1,10 +1,17 @@
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import React from 'react';
 import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom/server.js';
 import { createServer } from 'vite';
+import { LETTERCRAFT_PDF_URL } from '../src/lettercraftAssets.js';
 
+try {
+  await access(path.join('dist', LETTERCRAFT_PDF_URL.slice(1)));
+} catch (error) {
+  if (error.code !== 'ENOENT') throw error;
+  console.warn(`Warning: LetterCraft presentation is missing from dist${LETTERCRAFT_PDF_URL}; its download link will not work.`);
+}
 const server = await createServer({
   server: { middlewareMode: true },
   appType: 'custom',
