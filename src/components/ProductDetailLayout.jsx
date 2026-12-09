@@ -109,7 +109,7 @@ function ETTLanding({ t, scrollToHomeContact }) {
                 <button
                   type="button"
                   onClick={scrollToHomeContact}
-                  className="site-button site-button-outline"
+                  className="site-button site-button-outline text-white"
                 >
                   {landing.cta.contactUs}
                 </button>
@@ -367,7 +367,7 @@ function ETTLanding({ t, scrollToHomeContact }) {
               <button type="button" onClick={scrollToHomeContact} className="site-button site-button-outline">
                 {landing.cta.contactUs}
               </button>
-              <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="rounded-xl border border-accent/50 bg-accent/10 px-8 py-4 text-sm font-semibold uppercase tracking-wider text-text-primary transition-colors hover:bg-accent/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+              <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="site-button site-button-outline">
                 {landing.cta.whatsapp}
               </a>
             </div>

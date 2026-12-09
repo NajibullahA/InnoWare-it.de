@@ -65,8 +65,9 @@ section[id], #contact-form { scroll-margin-top: 6rem; }
 .site-button-primary { background: var(--accent); color: var(--navy); }
 .site-button-primary:hover { background: var(--white); }
 .site-button-primary.site-button-on-white:hover { background: var(--navy); color: var(--white); }
-.site-button-outline { border: 1px solid currentColor; }
+.site-button-outline { border: 1px solid currentColor; transition: none; }
 .site-button-outline:hover { background: var(--white); color: var(--navy); }
+.site-button-outline:focus-visible { outline-color: var(--white); }
 .site-card { border: 1px solid rgb(var(--navy-rgb) / .12); border-radius: 1rem; background: var(--white); }
 .reveal-visible { animation: slide-up .45s ease-out both; }
 
