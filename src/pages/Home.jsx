@@ -25,6 +25,7 @@ const Home = () => {
     email: '',
     phone: '',
     company: '',
+    source: '',
     message: '',
   });
   const [errors, setErrors] = useState({});
@@ -46,7 +47,7 @@ const Home = () => {
     };
     const sectionId = sectionByPath[location.pathname];
 
-    if (!sectionId) return;
+    if (!sectionId || location.hash) return;
 
     const timeout = window.setTimeout(() => {
       const el = document.getElementById(sectionId);
@@ -57,7 +58,7 @@ const Home = () => {
     }, 100);
 
     return () => window.clearTimeout(timeout);
-  }, [location.pathname]);
+  }, [location.pathname, location.hash]);
 
   const validateContactForm = () => {
     const nextErrors = {};
@@ -75,6 +76,10 @@ const Home = () => {
 
     if (!form.message.trim()) {
       nextErrors.message = t('contact.form.errors.message');
+    }
+
+    if (!form.source) {
+      nextErrors.source = t('contact.form.errors.source');
     }
 
     return nextErrors;
@@ -118,6 +123,7 @@ const Home = () => {
           email: form.email.trim(),
           phone: form.phone.trim(),
           company: form.company.trim(),
+          source: t(`contact.form.sourceOptions.${form.source}`),
           message: form.message.trim(),
         },
         'kAkhq0mgLJ_-Dlm3M'
@@ -128,6 +134,7 @@ const Home = () => {
         email: '',
         phone: '',
         company: '',
+        source: '',
         message: '',
       });
       setErrors({});
@@ -310,6 +317,26 @@ const Home = () => {
                       className="w-full rounded-xl border border-primary/10 bg-white px-4 py-3 text-primary shadow-sm transition-all duration-300 placeholder:text-primary/65 focus:border-primary/30 focus:outline-none focus:ring-4 focus:ring-primary/10"
                     />
                   </div>
+                </div>
+
+                <div className="mt-5">
+                  <label htmlFor="contact-source" className="mb-2 block text-sm font-semibold text-primary">
+                    {t('contact.form.sourceLabel')}
+                  </label>
+                  <select
+                    id="contact-source"
+                    name="source"
+                    value={form.source}
+                    onChange={handleContactChange}
+                    required
+                    aria-invalid={Boolean(errors.source)}
+                    aria-describedby={errors.source ? 'contact-source-error' : undefined}
+                    className="w-full rounded-xl border border-primary/10 bg-white px-4 py-3 text-primary shadow-sm transition-all duration-300 focus:border-primary/30 focus:outline-none focus:ring-4 focus:ring-primary/10"
+                  >
+                    <option value="">{t('contact.form.sourcePlaceholder')}</option>
+                    {Object.entries(t('contact.form.sourceOptions')).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                  </select>
+                  {errors.source && <p id="contact-source-error" className="mt-2 text-sm font-semibold text-primary">{errors.source}</p>}
                 </div>
 
                 <div className="mt-5">

@@ -20,9 +20,12 @@ export const translations = {
     },
 
     hero: {
-      headline: 'Software\u00adentwicklung und IT-Services. Online und vor Ort.',
+      headline: 'IT-Betreuung und Software\u00adentwicklung für Unternehmen',
       subheadline: 'Softwareentwicklung, KI und IT-Services für Unternehmen: Von unserem Standort Hagen aus arbeiten wir digital und vor Ort – in Europa und weltweit.',
       cta: 'Projekt besprechen',
+      homeIntro: 'Wir betreuen Ihre IT und entwickeln Software, Websites und KI-Lösungen. Von Hagen aus arbeiten wir digital und direkt bei Ihnen vor Ort.',
+      homeCta: 'Anfrage senden',
+      supportCta: 'IT-Betreuung ansehen',
     },
 
     home: {
@@ -91,8 +94,8 @@ export const translations = {
       },
       pages: {
         '/': {
-          title: 'Softwareentwicklung & IT-Services aus Hagen | InnoWare',
-          description: 'InnoWare aus Hagen entwickelt Software und KI-Lösungen und bietet IT-Services für Unternehmen – online und vor Ort, weltweit.',
+          title: 'IT-Betreuung & Softwareentwicklung in Hagen | InnoWare IT Services',
+          description: 'IT-Betreuung, IT-Support und Softwareentwicklung für Unternehmen. InnoWare IT Services aus Hagen: online und vor Ort.',
           keywords: ['Webentwicklung', 'IT-Support', 'Online-Software', 'KI-Lösungen', 'IT-Beratung'],
         },
         '/services': {
@@ -339,11 +342,15 @@ export const translations = {
       infrastructure: {
         name: 'IT-Support & Hardware',
         summary: 'Praktische Hilfe bei IT-Problemen sowie Unterstützung bei Auswahl und Einrichtung von Hardware.',
-        seoTitle: 'IT-Support & Hardware für Unternehmen | InnoWare IT Services',
-        seoDescription: 'InnoWare unterstützt Unternehmen bei IT-Problemen, Hardware-Auswahl und Einrichtung sowie bei der Pflege ihrer IT-Umgebung.',
+        seoTitle: 'IT-Betreuung für Unternehmen in Hagen | InnoWare IT Services',
+        seoDescription: 'IT-Betreuung, IT-Support und Hardware für Unternehmen in Hagen und Umgebung: online und vor Ort. Jetzt unverbindlich anfragen.',
         seoKeywords: ['IT-Support für Unternehmen', 'IT Hilfe', 'Hardware für Unternehmen', 'IT Einrichtung', 'IT Infrastruktur'],
-        hero: 'IT-Support und Hardware für den Arbeitsalltag',
-        description: 'Wir unterstützen Unternehmen bei alltäglichen IT-Fragen, der Auswahl passender Hardware und der Einrichtung ihrer Arbeitsumgebung. Umfang und Vorgehen stimmen wir mit Ihnen ab.',
+        hero: 'IT-Betreuung für Unternehmen',
+        description: 'Wir betreuen die IT Ihres Unternehmens: von IT-Support und Fehlerbehebung über Hardware bis zur Beratung. Online per Fernwartung und bei Bedarf direkt bei Ihnen vor Ort.',
+        careTitle: 'Was IT-Betreuung bei uns bedeutet',
+        careText: 'Wir unterstützen Sie online und vor Ort bei IT-Fragen, helfen bei der Auswahl und Einrichtung von Hardware und beraten Sie zu Ihrer IT.',
+        serviceArea: 'Online für Unternehmen überall, vor Ort in Hagen und Umgebung und nach Absprache auch darüber hinaus.',
+        inquiryCta: 'Unverbindlich anfragen',
         detail: {
           introTitle: 'IT, auf die Ihr Team im Alltag angewiesen ist',
           intro: 'Wir helfen dabei, Arbeitsplätze und IT-Systeme passend zum Bedarf Ihres Unternehmens einzurichten und bei konkreten Problemen den nächsten Schritt zu finden.',
@@ -745,6 +752,9 @@ export const translations = {
         phonePlaceholder: '+49 ...',
         companyLabel: 'Unternehmen (optional)',
         companyPlaceholder: 'Ihr Unternehmen',
+        sourceLabel: 'Wie haben Sie von uns erfahren?',
+        sourcePlaceholder: 'Bitte auswählen',
+        sourceOptions: { googleAd: 'Google-Anzeige', googleSearch: 'Google-Suche', recommendation: 'Empfehlung', socialMedia: 'Social Media', other: 'Sonstiges' },
         messageLabel: 'Nachricht',
         messagePlaceholder: 'Erzählen Sie uns kurz, wobei wir helfen können.',
         submit: 'Nachricht senden',
@@ -755,6 +765,7 @@ export const translations = {
           name: 'Bitte geben Sie Ihren Namen ein.',
           email: 'Bitte geben Sie Ihre E-Mail-Adresse ein.',
           emailInvalid: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
+          source: 'Bitte wählen Sie aus, wie Sie von uns erfahren haben.',
           message: 'Bitte schreiben Sie eine kurze Nachricht.',
         },
       },
@@ -817,9 +828,12 @@ footer: {
     },
 
     hero: {
-      headline: 'Software development and IT services. Online and on-site.',
+      headline: 'Ongoing IT support and software development for businesses',
       subheadline: 'Software development, AI and IT services for businesses. Based in Hagen, we work remotely and on-site, across Europe and worldwide.',
       cta: 'Discuss a project',
+      homeIntro: 'We look after your IT and build software, websites and AI solutions. Based in Hagen, we work remotely and on-site.',
+      homeCta: 'Get in touch',
+      supportCta: 'Explore IT support',
     },
 
     home: {
@@ -888,8 +902,8 @@ footer: {
       },
       pages: {
         '/': {
-          title: 'Software Development & IT Services from Hagen | InnoWare',
-          description: 'Based in Hagen, InnoWare develops software and AI solutions and provides IT services to businesses online and on-site worldwide.',
+          title: 'IT Support & Software Development in Hagen | InnoWare IT Services',
+          description: 'Ongoing IT support, software development and AI solutions for businesses. InnoWare IT Services from Hagen: remote and on-site.',
           keywords: ['web development', 'IT support', 'online software', 'AI solutions', 'IT consulting'],
         },
         '/services': {
@@ -1131,11 +1145,15 @@ footer: {
       infrastructure: {
         name: 'IT Support & Hardware',
         summary: 'Practical help with IT issues and guidance on choosing and setting up hardware.',
-        seoTitle: 'Business IT Support & Hardware | InnoWare IT Services',
-        seoDescription: 'InnoWare helps businesses resolve IT issues, choose and set up hardware, and maintain their IT environment.',
+        seoTitle: 'Ongoing IT Support for Businesses in Hagen | InnoWare IT Services',
+        seoDescription: 'Ongoing IT support, troubleshooting and hardware for businesses in and around Hagen: remote and on-site. Get in touch.',
         seoKeywords: ['business IT support', 'IT help', 'business hardware', 'IT setup', 'IT infrastructure'],
-        hero: 'IT support and hardware for everyday work',
-        description: 'We help businesses with everyday IT questions, selecting suitable hardware, and setting up their work environment. We agree the scope and approach with you.',
+        hero: 'Ongoing IT support for businesses',
+        description: "We look after your company's IT: from IT support and troubleshooting to hardware and advice. Remotely, and on-site when you need us.",
+        careTitle: 'What IT care means with us',
+        careText: 'We help with IT questions remotely and on-site, support you in choosing and setting up hardware, and provide IT advice.',
+        serviceArea: 'Remotely for businesses anywhere, on-site in and around Hagen and, by arrangement, beyond.',
+        inquiryCta: 'Get in touch',
         detail: {
           introTitle: 'Keep the technology your team relies on working',
           intro: 'We help set up workstations and IT systems to suit your business needs, and work with you to find the next step when an issue arises.',
@@ -1537,6 +1555,9 @@ footer: {
         phonePlaceholder: '+49 ...',
         companyLabel: 'Company (optional)',
         companyPlaceholder: 'Your company',
+        sourceLabel: 'How did you find us?',
+        sourcePlaceholder: 'Please select',
+        sourceOptions: { googleAd: 'Google ad', googleSearch: 'Google search', recommendation: 'Recommendation', socialMedia: 'Social Media', other: 'Other' },
         messageLabel: 'Message',
         messagePlaceholder: 'Tell us briefly how we can help.',
         submit: 'Send Message',
@@ -1547,6 +1568,7 @@ footer: {
           name: 'Please enter your name.',
           email: 'Please enter your email address.',
           emailInvalid: 'Please enter a valid email address.',
+          source: 'Please select how you found us.',
           message: 'Please write a short message.',
         },
       },
