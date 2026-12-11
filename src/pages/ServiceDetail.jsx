@@ -45,7 +45,7 @@ export default function ServiceDetail() {
           <p className="mt-7 font-semibold text-accent">{service.name}</p>
           <h1 className="hero-heading mt-4">{service.hero}</h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/85 md:text-xl">{service.description}</p>
-          <ButtonLink to="/contact" className="mt-8">{t('contact.cta')} <ArrowRight size={18} /></ButtonLink>
+          <ButtonLink to={serviceId === 'infrastructure' ? '/contact#contact-form' : '/contact'} className="mt-8">{serviceId === 'infrastructure' ? service.inquiryCta : t('contact.cta')} <ArrowRight size={18} /></ButtonLink>
         </div>
         <ServiceArtwork config={config} serviceId={serviceId} />
       </Container>
@@ -55,6 +55,12 @@ export default function ServiceDetail() {
       <div><p className="mb-4 text-sm font-semibold">{labels.challenge}</p><Heading>{service.detail.introTitle}</Heading></div>
       <div className="max-w-3xl"><p className="text-xl leading-relaxed">{service.detail.problems}</p><p className="mt-5 text-lg leading-relaxed text-primary/75">{service.detail.intro}</p></div>
     </Container></Section>
+
+    {serviceId === 'infrastructure' && <Section className="bg-pale-blue"><Container>
+      <Heading>{service.careTitle}</Heading><p className="mt-5 max-w-3xl text-lg leading-relaxed">{service.careText}</p>
+      <p className="mt-4 max-w-3xl text-lg leading-relaxed">{service.serviceArea}</p>
+      <ButtonLink to="/contact#contact-form" className="site-button-on-white mt-7">{service.inquiryCta} <ArrowRight size={18} /></ButtonLink>
+    </Container></Section>}
 
     <Section className="bg-white pt-0"><Container>
       <div className="grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
