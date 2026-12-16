@@ -1,5 +1,5 @@
 import { stage2 } from './stage2.js';
-import { CONTACT_PHONE } from '../contact.js';
+import { CONTACT_PHONES } from '../contact.js';
 import { lettercraft } from './lettercraft.js';
 
 export const translations = {
@@ -86,7 +86,7 @@ export const translations = {
       organization: {
         name: 'InnoWare IT Services',
         email: 'info@innoware-it.de',
-        phone: CONTACT_PHONE,
+        phone: CONTACT_PHONES,
         streetAddress: 'Brinkstraße 26',
         postalCode: '58097',
         addressLocality: 'Hagen',
@@ -782,7 +782,7 @@ export const translations = {
         phone: 'Telefon',
       },
       email: 'info@innoware-it.de',
-      phone: CONTACT_PHONE,
+      phone: CONTACT_PHONES,
       vat: 'Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: DE460991495',
       responsible:
         'Verantwortlich für den Inhalt gemäß § 55 Abs. 2 RStV: Najibullah Abassi, Brinkstraße 26, 58097 Hagen',
@@ -894,7 +894,7 @@ footer: {
       organization: {
         name: 'InnoWare IT Services',
         email: 'info@innoware-it.de',
-        phone: CONTACT_PHONE,
+        phone: CONTACT_PHONES,
         streetAddress: 'Brinkstraße 26',
         postalCode: '58097',
         addressLocality: 'Hagen',
@@ -1585,7 +1585,7 @@ footer: {
         phone: 'Phone',
       },
       email: 'info@innoware-it.de',
-      phone: CONTACT_PHONE,
+      phone: CONTACT_PHONES,
       vat: 'VAT identification number (according to § 27a UStG): DE460991495',
       responsible:
         'Responsible for content in accordance with § 55(2) RStV: Najibullah Abassi, Brinkstraße 26, 58097 Hagen',
