@@ -5,7 +5,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import RevealOnScroll from '../components/RevealOnScroll';
 import HomeSections from '../components/HomeSections';
 import ContactMap from '../components/ContactMap';
-import { CONTACT_PHONE, CONTACT_PHONE_URL, WHATSAPP_URL } from '../contact';
+import { CONTACT_PHONES, WHATSAPP_URL } from '../contact';
 import { preferredScrollBehavior } from '../components/scrollBehavior';
 import {
   AlertCircle,
@@ -203,8 +203,7 @@ const Home = () => {
                     </span>
                   </a>
 
-                  <a
-                    href={CONTACT_PHONE_URL}
+                  <div
                     className="group flex items-center gap-4 rounded-xl border border-accent/10 bg-background/50 p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent/30 hover:bg-accent/10 focus:outline-none focus:ring-2 focus:ring-accent/50"
                   >
                     <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent text-primary transition-transform duration-300 group-hover:scale-105">
@@ -212,9 +211,13 @@ const Home = () => {
                     </span>
                     <span>
                       <span className="block text-sm text-text-secondary">{t('contact.info.phone')}</span>
-                      <span className="block font-medium text-text-primary">{CONTACT_PHONE}</span>
+                      {CONTACT_PHONES.map((phone) => (
+                        <a key={phone} className="block font-medium text-text-primary hover:text-accent" href={`tel:${phone.replace(/\s/g, '')}`}>
+                          {phone}
+                        </a>
+                      ))}
                     </span>
-                  </a>
+                  </div>
 
                   <a
                     href={WHATSAPP_URL}

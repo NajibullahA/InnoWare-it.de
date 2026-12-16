@@ -1,5 +1,6 @@
 import React from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
+import { CONTACT_PHONES } from '../contact';
 
 const Impressum = () => {
   const { t } = useLanguage();
@@ -28,12 +29,17 @@ const Impressum = () => {
             {' · '}
             {t('impressum.labels.phone')}
             {': '}
-            <a
-              className="text-primary hover:text-primary/90 underline underline-offset-4"
-              href={`tel:${String(t('impressum.phone')).replace(/\s/g, '')}`}
-            >
-              {t('impressum.phone')}
-            </a>
+            {CONTACT_PHONES.map((phone, index) => (
+              <React.Fragment key={phone}>
+                {index > 0 && ' · '}
+                <a
+                  className="text-primary hover:text-primary/90 underline underline-offset-4"
+                  href={`tel:${phone.replace(/\s/g, '')}`}
+                >
+                  {phone}
+                </a>
+              </React.Fragment>
+            ))}
           </p>
           <p>{t('impressum.vat')}</p>
           <p>{t('impressum.responsible')}</p>
